@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unit 3: Free Time</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to content</a>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header dark-surface">
+    <div class="header-inner">
+      <div class="brand-mark">
+        <span class="brand-badge" aria-hidden="true">U3</span>
+        <h1 id="main-title" tabindex="-1" class="brand-title">Unit 3 · Free Time</h1>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="jp-hint-toggle" class="jp-toggle-btn" aria-pressed="false">
+          <span aria-hidden="true">🇯🇵</span>
+          <span lang="ja">日本語ヒント</span>
+          <span id="jp-toggle-state">OFF</span>
+        </button>
+        <span id="mastery-pill" class="mastery-pill">0%</span>
+      </div>
+    </div>
+
+    <div class="tab-bar-wrap">
+      <div class="tab-bar" role="tablist" aria-label="Unit 3 activities">
+        <button type="button" role="tab" id="tab-dialogue" class="tab-btn" aria-selected="true" aria-controls="panel-dialogue" data-tab="dialogue">
+          <span>1. Dialogue</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+        <button type="button" role="tab" id="tab-likes" class="tab-btn" aria-selected="false" aria-controls="panel-likes" data-tab="likes">
+          <span>2. Likes &amp; Can</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+        <button type="button" role="tab" id="tab-playdo" class="tab-btn" aria-selected="false" aria-controls="panel-playdo" data-tab="playdo">
+          <span>3. Play vs. Do</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+        <button type="button" role="tab" id="tab-submit" class="tab-btn" aria-selected="false" aria-controls="panel-submit" data-tab="submit">
+          <span>4. Submit</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- DAVID VOICE NOTE WELCOME STRIP -->
+    <section class="voice-intro-card" aria-label="Welcome message from David">
+      <img src="assets/images/prof-david-waving.png" alt="David waving" class="david-avatar">
+      <div class="voice-intro-body">
+        <div class="voice-intro-top">
+          <strong class="voice-intro-title">Message from David</strong>
+          <button type="button" id="david-intro-btn" class="audio-btn audio-btn-green">▶ Listen (0:18)</button>
+        </div>
+        <p class="voice-intro-copy">Listen first, finish all 3 practice tabs, and submit your 100% score before class.</p>
+        <p class="jp-hint" lang="ja">まずはDavidのメッセージを聴いて、3つのパートで100%を目指して提出しよう。</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 1: DIALOGUE (Amy & Ricardo + 5 Duolingo-Style Questions)
+         ================================================================== -->
+    <section id="panel-dialogue" role="tabpanel" aria-labelledby="tab-dialogue" class="tab-panel">
+      <div class="dialogue-hero">
+        <figure class="scene-figure">
+          <img src="assets/images/amy-ricardo-campus.jpg" alt="Amy holding a red electric guitar talking with Ricardo on a campus bench">
+        </figure>
+
+        <div class="player-card dark-surface">
+          <div class="card-heading-row">
+            <div>
+              <span class="kicker">Page 16 · Conversation</span>
+              <h2 class="section-title" style="color: #FFFFFF;">Amy &amp; Ricardo</h2>
+            </div>
+            <span id="listen-done-pill" class="dark-badge">0 / 15</span>
+          </div>
+
+          <div class="player-controls-row">
+            <button type="button" id="dialogue-play-btn" class="btn-duo btn-duo-green">▶ Play All</button>
+            <button type="button" id="dialogue-reset-btn" class="btn-ghost-dark" aria-label="Reset dialogue">⏮</button>
+            <div class="segmented" role="group" aria-label="Playback speed">
+              <button type="button" class="seg-btn speed-btn" data-speed="0.8" aria-pressed="false">0.8x</button>
+              <button type="button" class="seg-btn speed-btn" data-speed="1" aria-pressed="true">1.0x</button>
+              <button type="button" class="seg-btn speed-btn" data-speed="1.2" aria-pressed="false">1.2x</button>
+            </div>
+            <button type="button" id="hide-text-btn" class="btn-ghost-dark" aria-pressed="false">🙈 Hide Text</button>
+          </div>
+
+          <div class="player-controls-row">
+            <span id="dialogue-status" class="status-note">Tap Play or any line below</span>
+            <div class="segmented" role="group" aria-label="Practice mode">
+              <button type="button" class="seg-btn mode-btn" data-mode="all" aria-pressed="true">Listen All</button>
+              <button type="button" class="seg-btn mode-btn" data-mode="Amy" aria-pressed="false">Be Amy</button>
+              <button type="button" class="seg-btn mode-btn" data-mode="Ricardo" aria-pressed="false">Be Ricardo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="roleplay-banner" class="roleplay-banner" hidden>
+        <span id="roleplay-prompt" class="roleplay-prompt">Your turn! Say it aloud.</span>
+        <div class="btn-row">
+          <button type="button" id="rp-hear-btn" class="audio-btn">🔊 Hear Model</button>
+          <button type="button" id="rp-next-btn" class="btn-duo btn-duo-green">Next Line →</button>
+        </div>
+      </div>
+
+      <div id="dialogue-list" class="dialogue-list"></div>
+
+      <div class="sub-section">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Check Understanding</span>
+            <h2 class="section-title">Dialogue Check</h2>
+            <p class="section-lead">Tap an English choice to hear it, then tap <strong>Check</strong>.</p>
+            <p class="jp-hint" lang="ja">選択肢をタップすると英語が流れます。選んだら「Check」を押そう。</p>
+          </div>
+          <span id="quiz-score-pill" class="score-pill">0 / 5</span>
+        </div>
+
+        <div id="quiz-container" class="quiz-list"></div>
+      </div>
+
+      <div class="panel-footer">
+        <button type="button" class="btn-duo btn-duo-blue next-tab-btn" data-next-tab="likes">Next: Likes &amp; Can →</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 2: LIKES & ABILITIES (Language Box + Picture Listening + Word Tiles)
+         ================================================================== -->
+    <section id="panel-likes" role="tabpanel" aria-labelledby="tab-likes" class="tab-panel" hidden>
+      <!-- Compact Language Box -->
+      <div class="language-box">
+        <div class="language-box-header">
+          <span>Language Box · p. 16</span>
+          <span class="lb-sub">Tap any sentence to hear</span>
+        </div>
+        <p class="jp-hint" style="margin: 0.65rem 0.9rem 0;" lang="ja">
+          He / She のときは <strong>likes</strong>。<strong>likes to + 動詞</strong>（〜するのが好き）／ <strong>can / can't + 動詞の原形</strong>（〜できる・できない）。
+        </p>
+        <div id="language-box-grid" class="language-box-grid"></div>
+      </div>
+
+      <!-- Part A: Listen & Pick Picture -->
+      <div class="sub-section">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Part A · Listen &amp; Match</span>
+            <h2 class="section-title">Listen &amp; Pick the Picture</h2>
+            <p class="section-lead">Listen to the sentence, choose the matching picture, then tap <strong>Check</strong>.</p>
+            <p class="jp-hint" lang="ja">英語の文を聴いて、一番合うイラストを選んで「Check」を押そう。</p>
+          </div>
+          <span id="pic-listen-pill" class="score-pill">0 / 4</span>
+        </div>
+
+        <div id="pic-listen-stage" class="duo-stage"></div>
+      </div>
+
+      <!-- Part B: Picture -> Word-Tile Sentence Builder -->
+      <div class="sub-section">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Part B · Make the Sentence</span>
+            <h2 class="section-title">Look at the Picture &amp; Build It</h2>
+            <p class="section-lead">Tap the word tiles in order (each tile speaks!) and tap <strong>Check</strong>.</p>
+            <p class="jp-hint" lang="ja">イラストを見て、単語カード（音声つき）を正しい順番に並べよう。</p>
+          </div>
+          <span id="pic-build-pill" class="score-pill">0 / 4</span>
+        </div>
+
+        <div id="pic-build-stage" class="duo-stage"></div>
+      </div>
+
+      <div class="panel-footer">
+        <button type="button" class="btn-duo btn-duo-blue next-tab-btn" data-next-tab="playdo">Next: Play vs. Do →</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 3: PLAY VS. DO (Bilingual Why Card + Card Challenge)
+         ================================================================== -->
+    <section id="panel-playdo" role="tabpanel" aria-labelledby="tab-playdo" class="tab-panel" hidden>
+      <div class="section-head">
+        <div>
+          <span class="kicker">Page 17 · Sports Vocabulary</span>
+          <h2 class="section-title">PLAY vs. DO with Sports</h2>
+        </div>
+        <span id="arcade-progress-pill" class="score-pill">0 / 10</span>
+      </div>
+
+      <!-- Bilingual Japanese + English Explainer Card -->
+      <div class="explainer-card">
+        <div class="explainer-intro">
+          <strong>Why do we say <em>play</em> or <em>do</em>?</strong>
+          <span lang="ja" class="jp-sub-line">日本語では全部「〜をする」ですが、英語では<strong>スポーツの種類</strong>で2つに分かれます。</span>
+        </div>
+
+        <div class="explainer-grid">
+          <div class="rule-box rule-play">
+            <div class="rule-title">⚽ PLAY — Games with a ball, rules &amp; an opponent</div>
+            <p class="rule-ex">play soccer, play tennis, play golf <em>(+ play the guitar)</em></p>
+            <p class="rule-jp" lang="ja">ボールやラケットを使い、点を取り合って勝敗を決める競技・楽器は <strong>play</strong>。</p>
+          </div>
+
+          <div class="rule-box rule-do">
+            <div class="rule-title">🥋 DO — Exercise, martial arts &amp; individual training</div>
+            <p class="rule-ex">do yoga, do judo, do aerobics, do track and field</p>
+            <p class="rule-jp" lang="ja">武道・フィットネス・個人で体を鍛える運動は <strong>do</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arcade Deck -->
+      <div class="arcade-stage dark-surface">
+        <div id="arcade-active-wrap" class="arcade-active-wrap">
+          <div class="arcade-hud">
+            <span id="arcade-round-label" class="dark-badge">Card 1 / 10</span>
+            <div class="btn-row">
+              <span id="arcade-streak-badge" class="dark-badge">🔥 Streak: 0</span>
+              <span id="arcade-best-badge" class="dark-badge">Best: 0</span>
+            </div>
+          </div>
+
+          <div class="arcade-card">
+            <div id="arcade-icon" class="arcade-icon" aria-hidden="true">🏐</div>
+            <div id="arcade-sport" class="arcade-sport">volleyball</div>
+            <span id="arcade-gloss" class="arcade-gloss jp-gloss" lang="ja">バレーボール</span>
+
+            <div class="arcade-listen-row">
+              <button type="button" id="arcade-listen-btn" class="audio-btn">🔊 Listen</button>
+            </div>
+
+            <div class="arcade-controls">
+              <button type="button" id="btn-choose-play" class="btn-duo arcade-btn-play">⚽ PLAY</button>
+              <button type="button" id="btn-choose-do" class="btn-duo arcade-btn-do">🥋 DO</button>
+            </div>
+
+            <div id="arcade-feedback" class="duo-feedback" hidden></div>
+            <div id="arcade-next-wrap" class="arcade-next-wrap" hidden>
+              <button type="button" id="arcade-next-btn" class="btn-duo btn-duo-green">Next Card →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="arcade-summary" class="arcade-summary" hidden>
+          <div class="summary-hero">
+            <img src="assets/images/prof-david-celebrate.png" alt="David celebrating">
+            <div>
+              <h3 id="arcade-summary-title" class="summary-title">10 / 10 Complete!</h3>
+              <p id="arcade-summary-score" class="summary-sub"></p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="start-bonus-btn" class="btn-duo btn-duo-green">⚡ Try 4-Sport Bonus Round</button>
+            <button type="button" id="restart-arcade-btn" class="audio-btn">↻ Play Again</button>
+          </div>
+
+          <div class="cheatsheet-grid">
+            <div class="cheat-col">
+              <h3 style="color: #1D4ED8;">⚽ PLAY (Tap to hear)</h3>
+              <div id="cheatsheet-play" class="cheat-chips"></div>
+            </div>
+            <div class="cheat-col">
+              <h3 style="color: var(--green-dark);">🥋 DO (Tap to hear)</h3>
+              <div id="cheatsheet-do" class="cheat-chips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button type="button" class="btn-duo btn-duo-blue next-tab-btn" data-next-tab="submit">Next: Submit 100% Score →</button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 4: SUBMIT 100% SCORE TO DAVID
+         ================================================================== -->
+    <section id="panel-submit" role="tabpanel" aria-labelledby="tab-submit" class="tab-panel" hidden>
+      <div class="section-head">
+        <div>
+          <span class="kicker">Completion Credit</span>
+          <h2 class="section-title">Submit Your 100% Score to David</h2>
+          <p class="section-lead">Complete all 4 parts below to reach 100% and unlock your submission receipt.</p>
+          <p class="jp-hint" lang="ja">4つのパートをすべて完了（100%）して、名前と学籍番号を入力して提出しよう。</p>
+        </div>
+        <span id="submit-percent-badge" class="score-pill">0%</span>
+      </div>
+
+      <div class="mastery-track" aria-hidden="true">
+        <div id="mastery-bar-fill" class="mastery-bar-fill"></div>
+      </div>
+
+      <div id="milestone-grid" class="milestone-grid"></div>
+
+      <form id="submit-form" class="submit-form" novalidate>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="student-name" class="field-label">Full Name <span class="req">*</span></label>
+            <input type="text" id="student-name" class="field-input" autocomplete="name" placeholder="e.g. Yui Tanaka" required>
+          </div>
+          <div class="field-group">
+            <label for="student-id" class="field-label">Student ID <span class="req">*</span></label>
+            <input type="text" id="student-id" class="field-input" autocomplete="off" placeholder="e.g. BGU-2026-042" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="student-share" class="field-label">One sentence to share in class <span class="opt">(optional)</span></label>
+          <input type="text" id="student-share" class="field-input" placeholder="e.g. I like K-Pop and I can play tennis, but I can't ski.">
+        </div>
+
+        <p id="submit-blocker-msg" class="submit-blocker"></p>
+
+        <div class="submit-actions">
+          <button type="submit" id="submit-score-btn" class="btn-duo btn-duo-green">✓ Submit 100% Score to David</button>
+        </div>
+      </form>
+
+      <div id="receipt-card" class="receipt-card" hidden>
+        <div class="receipt-top">
+          <img src="assets/images/prof-david-bravo.png" alt="David applauding" class="receipt-avatar">
+          <div>
+            <span class="receipt-badge">✓ Submitted to David!</span>
+            <h3 id="receipt-headline" class="receipt-title">100% Credit Recorded</h3>
+            <p id="receipt-meta" class="receipt-meta"></p>
+          </div>
+        </div>
+        <p id="receipt-share-line" class="receipt-share" hidden></p>
+        <div class="btn-row" style="margin-top: 0.75rem;">
+          <button type="button" id="copy-receipt-btn" class="btn-duo btn-duo-blue">📋 Copy Receipt</button>
+          <span id="copy-receipt-status" class="copy-status"></span>
+        </div>
+      </div>
+
+      <div class="panel-footer footer-credits">
+        <span>Unit 3: Free Time · Breakthrough Plus 1</span>
+        <button type="button" id="reset-all-btn" class="reset-btn">Reset All Progress</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
