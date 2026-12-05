@@ -2,21 +2,22 @@
    Unit 3: Free Time — Sleek 4-Tab Interactive Companion
    ========================================================================== */
 
-const STORAGE_KEY = 'velume_free_time_u3_v4';
+const STORAGE_KEY = 'velume_free_time_u3_v5';
 
 const VOCAB_GLOSSARY = {
   racket: { term: 'tennis racket', jp: 'テニスラケット', audio: 'v_racket.m4a' },
-  free_time: { term: 'in my free time', jp: 'ひまなときに・自由な時間に', audio: 'v_free_time.m4a' },
-  problem: { term: "What's the problem?", jp: 'どうしたの？・何か問題があるの？', audio: 'v_problem.m4a' },
+  free_time: { term: 'in my free time', jp: '自由な時間（じゆうなじかん）に・ひまなときに', audio: 'v_free_time.m4a' },
+  problem: { term: "What's the problem?", jp: 'どうしたの？・何か困ったこと（こまったこと）？', audio: 'v_problem.m4a' },
   partner: { term: 'partner', jp: 'パートナー・相手（あいて）', audio: 'v_partner.m4a' },
   canceled: { term: 'canceled', jp: 'キャンセルした・中止（ちゅうし）にした', audio: 'v_canceled.m4a' },
-  exam: { term: 'big exam', jp: '大切なテスト・試験（しけん）', audio: 'v_exam.m4a' },
+  exam: { term: 'big exam', jp: '大切な試験（しけん）・テスト', audio: 'v_exam.m4a' },
   too_bad: { term: "That's too bad", jp: 'それは残念（ざんねん）だね', audio: 'v_too_bad.m4a' },
   pretty_well: { term: 'pretty well', jp: 'けっこう上手（じょうず）に', audio: 'v_pretty_well.m4a' },
   kidding: { term: 'Are you kidding?', jp: '冗談（じょうだん）でしょ？（もちろん！）', audio: 'v_kidding.m4a' },
   extra: { term: 'extra', jp: '予備（よび）の・もう1本の', audio: 'v_extra.m4a' },
   serve: { term: 'serve', jp: 'サーブを打つ（うつ）', audio: 'v_serve.m4a' },
-  pretty_good: { term: 'pretty good at', jp: '〜がけっこう得意（とくい）', audio: 'v_pretty_good.m4a' }
+  pretty_good: { term: 'pretty good at', jp: '〜がけっこう得意（とくい）', audio: 'v_pretty_good.m4a' },
+  coach: { term: 'coach', jp: 'コーチ・指導者（しどうしゃ）', audio: 'v_coach.m4a' }
 };
 
 const DIALOGUE_LINES = [
@@ -30,7 +31,7 @@ const DIALOGUE_LINES = [
   { speaker: 'Bill', text: 'Really?! Can you play right now?', file: 'bj_07.m4a' },
   { speaker: 'Jenny', text: 'Are you kidding? Of course! Do you have an extra racket?', file: 'bj_08.m4a', vocab: ['kidding', 'extra'], jpHint: 'Are you kidding? ＝ 冗談でしょ？（もちろん！）' },
   { speaker: 'Bill', text: 'Sure! Wait — can you serve?', file: 'bj_09.m4a', vocab: ['serve'] },
-  { speaker: 'Jenny', text: "Haha, I'm pretty good at serving, but I can't run very fast!", file: 'bj_10.m4a', vocab: ['pretty_good'], jpHint: 'pretty good at 〜 ＝ 〜がけっこう得意なんだ' },
+  { speaker: 'Jenny', text: "Yes! I'm pretty good at serving — my dad was a tennis coach!", file: 'bj_10.m4a?v=5', vocab: ['pretty_good', 'coach'], jpHint: 'my dad was a tennis coach ＝ 父がテニスコーチだったんだ' },
   { speaker: 'Bill', text: "No problem! Let's go play tennis!", file: 'bj_11.m4a' }
 ];
 
@@ -72,16 +73,16 @@ const QUIZ_QUESTIONS = [
     answer: 1
   },
   {
-    q: '4. What do Bill and Jenny decide to do?',
-    audio: 'bjq_04.m4a',
-    clue: 'bj_11.m4a',
-    clueLabel: 'Line 12',
+    q: '4. Why is Jenny good at tennis?',
+    audio: 'bjq_04.m4a?v=5',
+    clue: 'bj_10.m4a?v=5',
+    clueLabel: 'Line 11',
     options: [
-      { label: 'Study for an exam', audio: 'bjopt_3_0.m4a' },
-      { label: 'Buy a new racket', audio: 'bjopt_3_1.m4a' },
-      { label: 'Go play tennis together', audio: 'bjopt_3_2.m4a' }
+      { label: 'She watches tennis on TV', audio: 'bjopt_3_0.m4a?v=5' },
+      { label: 'Her dad was a tennis coach', audio: 'bjopt_3_1.m4a?v=5' },
+      { label: 'She plays at midnight', audio: 'bjopt_3_2.m4a?v=5' }
     ],
-    answer: 2
+    answer: 1
   }
 ];
 
