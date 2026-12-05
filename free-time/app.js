@@ -391,7 +391,7 @@ function initHeaderAndTabs() {
   });
 
   document.getElementById('david-intro-btn')?.addEventListener('click', (e) => {
-    AudioManager.playClip('david_intro.m4a', e.currentTarget, 1);
+    AudioManager.playClip('david_intro.m4a?v=4', e.currentTarget, 1);
   });
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
