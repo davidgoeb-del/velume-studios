@@ -1,18 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --navy: #0F172A;
-  --slate: #1E293B;
-  --slate-muted: #475569;
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --border: #E2E8F0;
-  --blue: #1D4ED8;
-  --blue-tint: #EFF6FF;
-  --green: #15803D;
-  --green-tint: #F0FDF4;
-  --gold: #B45309;
-  --gold-tint: #FEF3C7;
+  --navy: #1A2233;
+  --slate: #2B3445;
+  --slate-muted: #57534E;
+  --bg: #F3EFE7;
+  --surface: #FAF8F3;
+  --border: #E4DDD0;
+  --blue: #1E4E9A;
+  --blue-tint: #EAEFF8;
+  --green: #1D6F42;
+  --green-tint: #ECF5EF;
+  --gold: #A15C0B;
+  --gold-tint: #F8EED8;
   --radius-md: 0.9rem;
   --radius-lg: 1.25rem;
 }
@@ -44,10 +44,10 @@ html[data-lang="ja"] .section-tag {
 }
 
 .hero {
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #141C2E 0%, #202B40 100%);
+  color: #FAF8F3;
   padding: 1.15rem 1rem 1.35rem;
-  border-bottom: 4px solid #F59E0B;
+  border-bottom: 4px solid #D99B26;
 }
 
 .hero-inner {
@@ -117,8 +117,8 @@ html[data-lang="ja"] .reflection {
 
 .hero-avatar-wrap {
   flex-shrink: 0;
-  background: #F1F5F9;
-  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  background: #EDE8DE;
+  border: 2.5px solid rgba(250, 248, 243, 0.35);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   border-radius: 50%;
   inline-size: 4rem;
@@ -145,11 +145,11 @@ html[data-lang="ja"] .reflection {
 .lang-switch {
   display: inline-flex;
   background: var(--surface);
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D8D0C1;
   border-radius: 999px;
   padding: 0.2rem;
   gap: 0.15rem;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.05);
 }
 
 .lang-btn {
@@ -173,7 +173,7 @@ html[data-lang="ja"] .reflection {
 
 .lang-btn[aria-pressed="true"] {
   background: var(--navy);
-  color: #FFFFFF;
+  color: #FAF8F3;
 }
 
 .lang-btn:focus-visible {
@@ -241,12 +241,12 @@ html[data-lang="ja"] .reflection {
   flex-direction: column;
   gap: 0.4rem;
   min-inline-size: 0;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 10px rgba(28, 25, 23, 0.045);
 }
 
 .card-accent {
-  border-color: #86EFAC;
-  background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 36%);
+  border-color: #B4D7C0;
+  background: linear-gradient(180deg, #EEF6F0 0%, #FAF8F3 42%);
 }
 
 .card-badge {
@@ -281,9 +281,9 @@ html[data-lang="ja"] .reflection {
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
 }
 
-.badge-green { background: #DCFCE7; color: var(--green); }
+.badge-green { background: #E2F2E7; color: var(--green); }
 .badge-blue { background: var(--blue-tint); color: var(--blue); }
-.badge-slate { background: #F1F5F9; color: var(--slate); }
+.badge-slate { background: #EFECE4; color: var(--slate); }
 .badge-gold { background: var(--gold-tint); color: var(--gold); }
 
 .card h3 {
@@ -324,14 +324,14 @@ html[data-lang="ja"] .reflection {
 }
 
 .btn:hover { transform: translateY(-1px); }
-.btn-green { background: var(--green); color: #FFFFFF; }
-.btn-green:hover { background: #166534; }
-.btn-blue { background: var(--blue); color: #FFFFFF; }
-.btn-blue:hover { background: #1E40AF; }
-.btn-navy { background: var(--slate); color: #FFFFFF; }
+.btn-green { background: var(--green); color: #FAF8F3; }
+.btn-green:hover { background: #165934; }
+.btn-blue { background: var(--blue); color: #FAF8F3; }
+.btn-blue:hover { background: #173E7D; }
+.btn-navy { background: var(--slate); color: #FAF8F3; }
 .btn-navy:hover { background: var(--navy); }
-.btn-outline { background: #FFFFFF; color: var(--slate); border-color: #CBD5E1; }
-.btn-outline:hover { background: #F8FAFC; border-color: #94A3B8; }
+.btn-outline { background: #F6F3EC; color: var(--slate); border-color: #D5CDBE; }
+.btn-outline:hover { background: #ECE7DC; border-color: #B9AE9A; }
 
 .site-footer {
   border-top: 1px solid var(--border);
