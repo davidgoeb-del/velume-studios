@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /bunkyo/
+Disallow: /free-time/
