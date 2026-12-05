@@ -146,6 +146,15 @@ html, body {
   text-wrap: balance;
 }
 
+.heading-link {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.heading-link:hover {
+  text-decoration: underline;
+}
+
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
