@@ -276,6 +276,9 @@ const AudioManager = {
   clearVisual() {
     if (this.activeBtn) {
       this.activeBtn.classList.remove('is-playing');
+      if (this.activeBtn.id === 'david-intro-btn') {
+        this.activeBtn.textContent = '▶ Listen (0:35)';
+      }
       this.activeBtn = null;
     }
   },
@@ -391,8 +394,21 @@ function initHeaderAndTabs() {
     saveState();
   });
 
-  document.getElementById('david-intro-btn')?.addEventListener('click', (e) => {
-    AudioManager.playClip('david_intro.m4a?v=6', e.currentTarget, 1);
+  const introBtn = document.getElementById('david-intro-btn');
+  introBtn?.addEventListener('click', () => {
+    const el = AudioManager.el;
+    if (AudioManager.activeBtn === introBtn && !el.paused) {
+      el.pause();
+      introBtn.textContent = '▶ Resume';
+    } else if (AudioManager.activeBtn === introBtn && el.paused && el.currentTime > 0 && !el.ended) {
+      el.play().catch(() => {});
+      introBtn.textContent = '⏸ Pause';
+    } else {
+      AudioManager.playClip('david_intro.m4a?v=6', introBtn, 1, () => {
+        introBtn.textContent = '▶ Listen (0:35)';
+      });
+      introBtn.textContent = '⏸ Pause';
+    }
   });
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
