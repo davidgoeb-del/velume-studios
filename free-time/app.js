@@ -2,7 +2,7 @@
    Unit 3: Free Time — Sleek 4-Tab Interactive Companion
    ========================================================================== */
 
-const STORAGE_KEY = 'velume_free_time_u3_v3';
+const STORAGE_KEY = 'velume_free_time_u3_v4';
 
 const VOCAB_GLOSSARY = {
   racket: { term: 'tennis racket', jp: 'テニスラケット', audio: 'v_racket.m4a' },
@@ -20,54 +20,66 @@ const VOCAB_GLOSSARY = {
 };
 
 const DIALOGUE_LINES = [
-  { speaker: 'Alex', text: 'Hi, Kenji! How are you?', file: 'cafe_00.m4a' },
-  { speaker: 'Kenji', text: "Hey, Alex. I'm okay, thanks.", file: 'cafe_01.m4a' },
-  { speaker: 'Alex', text: 'Hey, I like your tennis racket! It looks new.', file: 'cafe_02.m4a', vocab: ['racket'] },
-  { speaker: 'Kenji', text: "Thanks! I like to play tennis in my free time, but I can't play today.", file: 'cafe_03.m4a', vocab: ['free_time'] },
-  { speaker: 'Alex', text: "Oh no! What's the problem?", file: 'cafe_04.m4a', vocab: ['problem'] },
-  { speaker: 'Kenji', text: 'My tennis partner, Taro, canceled. He has a big exam tomorrow.', file: 'cafe_05.m4a', vocab: ['partner', 'canceled', 'exam'], jpHint: 'Taro canceled. ＝ 太郎がキャンセルしたんだ。' },
-  { speaker: 'Alex', text: "That's too bad... Hey, I like tennis, too! I can play pretty well.", file: 'cafe_06.m4a', vocab: ['too_bad', 'pretty_well'], jpHint: "That's too bad... ＝ それは残念だね。" },
-  { speaker: 'Kenji', text: 'Really?! Can you play right now?', file: 'cafe_07.m4a' },
-  { speaker: 'Alex', text: 'Are you kidding? Of course! Do you have an extra racket?', file: 'cafe_08.m4a', vocab: ['kidding', 'extra'], jpHint: 'Are you kidding? ＝ 冗談でしょ？（もちろん！）' },
-  { speaker: 'Kenji', text: 'Sure! Wait — can you serve?', file: 'cafe_09.m4a', vocab: ['serve'] },
-  { speaker: 'Alex', text: "Haha, I'm pretty good at serving, but I can't run very fast!", file: 'cafe_10.m4a', vocab: ['pretty_good'], jpHint: 'pretty good at 〜 ＝ 〜がけっこう得意なんだ' },
-  { speaker: 'Kenji', text: "No problem! Let's go play tennis!", file: 'cafe_11.m4a' }
+  { speaker: 'Jenny', text: 'Hi, Bill! How are you?', file: 'bj_00.m4a' },
+  { speaker: 'Bill', text: "Hey, Jenny. I'm okay, thanks.", file: 'bj_01.m4a' },
+  { speaker: 'Jenny', text: 'Hey, I like your tennis racket! It looks new.', file: 'bj_02.m4a', vocab: ['racket'] },
+  { speaker: 'Bill', text: "Thanks! I like to play tennis in my free time, but I can't play today.", file: 'bj_03.m4a', vocab: ['free_time'] },
+  { speaker: 'Jenny', text: "Oh no! What's the problem?", file: 'bj_04.m4a', vocab: ['problem'] },
+  { speaker: 'Bill', text: 'My tennis partner, Taro, canceled. He has a big exam tomorrow.', file: 'bj_05.m4a', vocab: ['partner', 'canceled', 'exam'], jpHint: 'Taro canceled. ＝ 太郎がキャンセルしたんだ。' },
+  { speaker: 'Jenny', text: "That's too bad... Hey, I like tennis, too! I can play pretty well.", file: 'bj_06.m4a', vocab: ['too_bad', 'pretty_well'], jpHint: "That's too bad... ＝ それは残念だね。" },
+  { speaker: 'Bill', text: 'Really?! Can you play right now?', file: 'bj_07.m4a' },
+  { speaker: 'Jenny', text: 'Are you kidding? Of course! Do you have an extra racket?', file: 'bj_08.m4a', vocab: ['kidding', 'extra'], jpHint: 'Are you kidding? ＝ 冗談でしょ？（もちろん！）' },
+  { speaker: 'Bill', text: 'Sure! Wait — can you serve?', file: 'bj_09.m4a', vocab: ['serve'] },
+  { speaker: 'Jenny', text: "Haha, I'm pretty good at serving, but I can't run very fast!", file: 'bj_10.m4a', vocab: ['pretty_good'], jpHint: 'pretty good at 〜 ＝ 〜がけっこう得意なんだ' },
+  { speaker: 'Bill', text: "No problem! Let's go play tennis!", file: 'bj_11.m4a' }
 ];
 
 const QUIZ_QUESTIONS = [
   {
-    q: "1. Why can't Kenji play tennis with Taro today?",
-    audio: 'cq_01.m4a',
-    clue: 'cafe_05.m4a',
-    clueLabel: 'Line 6',
+    q: '1. Where do you think Bill and Jenny are?',
+    audio: 'bjq_01.m4a',
+    clue: 'bj_11.m4a',
+    clueLabel: 'Scene & Line 12',
     options: [
-      { label: 'Kenji forgot his racket.', audio: 'cqopt_0_1.m4a' },
-      { label: 'Taro has a big exam tomorrow.', audio: 'cqopt_0_0.m4a' },
-      { label: 'It is raining outside.', audio: 'cqopt_0_2.m4a' }
+      { label: 'At a restaurant', audio: 'bjopt_0_0.m4a' },
+      { label: 'At their university campus', audio: 'bjopt_0_1.m4a' },
+      { label: 'Inside a library', audio: 'bjopt_0_2.m4a' }
     ],
     answer: 1
   },
   {
-    q: '2. What does Alex like to do?',
-    audio: 'cq_02.m4a',
-    clue: 'cafe_06.m4a',
+    q: '2. What does Jenny like to do?',
+    audio: 'bjq_02.m4a',
+    clue: 'bj_06.m4a',
     clueLabel: 'Line 7',
     options: [
-      { label: 'Play tennis', audio: 'cqopt_1_0.m4a' },
-      { label: 'Play the guitar', audio: 'cqopt_1_1.m4a' },
-      { label: 'Go skiing', audio: 'cqopt_1_2.m4a' }
+      { label: 'Play tennis', audio: 'bjopt_1_0.m4a' },
+      { label: 'Play the guitar', audio: 'bjopt_1_1.m4a' },
+      { label: 'Go skiing', audio: 'bjopt_1_2.m4a' }
     ],
     answer: 0
   },
   {
-    q: "3. What can't Alex do very fast?",
-    audio: 'cq_03.m4a',
-    clue: 'cafe_10.m4a',
-    clueLabel: 'Line 11',
+    q: "3. Why can't Bill play tennis with Taro today?",
+    audio: 'bjq_03.m4a',
+    clue: 'bj_05.m4a',
+    clueLabel: 'Line 6',
     options: [
-      { label: 'Serve', audio: 'cqopt_2_1.m4a' },
-      { label: 'Swim', audio: 'cqopt_2_2.m4a' },
-      { label: 'Run', audio: 'cqopt_2_0.m4a' }
+      { label: 'Bill forgot his racket', audio: 'bjopt_2_0.m4a' },
+      { label: 'Taro has a big exam tomorrow', audio: 'bjopt_2_1.m4a' },
+      { label: 'It is raining outside', audio: 'bjopt_2_2.m4a' }
+    ],
+    answer: 1
+  },
+  {
+    q: '4. What do Bill and Jenny decide to do?',
+    audio: 'bjq_04.m4a',
+    clue: 'bj_11.m4a',
+    clueLabel: 'Line 12',
+    options: [
+      { label: 'Study for an exam', audio: 'bjopt_3_0.m4a' },
+      { label: 'Buy a new racket', audio: 'bjopt_3_1.m4a' },
+      { label: 'Go play tennis together', audio: 'bjopt_3_2.m4a' }
     ],
     answer: 2
   }
@@ -574,12 +586,12 @@ function renderDialogueList() {
 
   list.classList.toggle('is-text-hidden', state.hideText);
   list.innerHTML = DIALOGUE_LINES.map((line, i) => {
-    const isAlex = line.speaker === 'Alex';
+    const isJenny = line.speaker === 'Jenny';
     const isUserRole = state.mode !== 'all' && line.speaker === state.mode;
     const hint = line.jpHint ? `<span class="jp-hint" lang="ja">${line.jpHint}</span>` : '';
     return `
       <div class="dialogue-row ${isUserRole ? 'is-user-role' : ''}" data-idx="${i}">
-        <span class="speaker-tag ${isAlex ? 'speaker-alex' : 'speaker-kenji'}">${line.speaker}</span>
+        <span class="speaker-tag ${isJenny ? 'speaker-jenny' : 'speaker-bill'}">${line.speaker}</span>
         <div class="dialogue-body">
           <span class="dialogue-line-text">${formatDialogueLineHtml(line, i)}</span>
           ${hint}

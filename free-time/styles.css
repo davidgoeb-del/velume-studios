@@ -701,8 +701,8 @@ html.show-jp-hints .jp-hint {
   margin-top: 0.12rem;
 }
 
-.speaker-amy, .speaker-alex { background: #DBEAFE; color: #1E40AF; }
-.speaker-ricardo, .speaker-kenji { background: #EDE9FE; color: #5B21B6; }
+.speaker-amy, .speaker-alex, .speaker-jenny { background: #DBEAFE; color: #1E40AF; }
+.speaker-ricardo, .speaker-kenji, .speaker-bill { background: #EDE9FE; color: #5B21B6; }
 
 .line-play-btn {
   border: 0;
