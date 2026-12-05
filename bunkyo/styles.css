@@ -71,6 +71,7 @@ html, body {
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .subtitle {
@@ -78,6 +79,7 @@ html, body {
   color: #CBD5E1;
   font-size: 0.96rem;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .reflection {
@@ -85,15 +87,17 @@ html, body {
   color: #E2E8F0;
   font-size: 0.94rem;
   max-width: 44rem;
+  text-wrap: pretty;
 }
 
 .hero-avatar-wrap {
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.08);
-  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: #F1F5F9;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   border-radius: 50%;
-  inline-size: 6.25rem;
-  block-size: 6.25rem;
+  inline-size: 7rem;
+  block-size: 7rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,9 +105,10 @@ html, body {
 }
 
 .hero-avatar {
-  inline-size: 5.5rem;
-  block-size: 5.5rem;
-  object-fit: contain;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 15%;
 }
 
 .container {
@@ -138,6 +143,7 @@ html, body {
   font-size: 1.25rem;
   font-weight: 800;
   color: var(--slate);
+  text-wrap: balance;
 }
 
 .grid {
@@ -186,6 +192,7 @@ html, body {
   font-size: 1.08rem;
   font-weight: 800;
   color: var(--navy);
+  text-wrap: balance;
 }
 
 .card p {
@@ -193,6 +200,7 @@ html, body {
   font-size: 0.89rem;
   color: var(--slate-muted);
   flex: 1;
+  text-wrap: pretty;
 }
 
 .card-actions {
