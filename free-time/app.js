@@ -2,86 +2,74 @@
    Unit 3: Free Time — Sleek 4-Tab Interactive Companion
    ========================================================================== */
 
-const STORAGE_KEY = 'velume_free_time_u3_v2';
+const STORAGE_KEY = 'velume_free_time_u3_v3';
+
+const VOCAB_GLOSSARY = {
+  racket: { term: 'tennis racket', jp: 'テニスラケット', audio: 'v_racket.m4a' },
+  free_time: { term: 'in my free time', jp: 'ひまなときに・自由な時間に', audio: 'v_free_time.m4a' },
+  problem: { term: "What's the problem?", jp: 'どうしたの？・何か問題があるの？', audio: 'v_problem.m4a' },
+  partner: { term: 'partner', jp: 'パートナー・相手（あいて）', audio: 'v_partner.m4a' },
+  canceled: { term: 'canceled', jp: 'キャンセルした・中止（ちゅうし）にした', audio: 'v_canceled.m4a' },
+  exam: { term: 'big exam', jp: '大切なテスト・試験（しけん）', audio: 'v_exam.m4a' },
+  too_bad: { term: "That's too bad", jp: 'それは残念（ざんねん）だね', audio: 'v_too_bad.m4a' },
+  pretty_well: { term: 'pretty well', jp: 'けっこう上手（じょうず）に', audio: 'v_pretty_well.m4a' },
+  kidding: { term: 'Are you kidding?', jp: '冗談（じょうだん）でしょ？（もちろん！）', audio: 'v_kidding.m4a' },
+  extra: { term: 'extra', jp: '予備（よび）の・もう1本の', audio: 'v_extra.m4a' },
+  serve: { term: 'serve', jp: 'サーブを打つ（うつ）', audio: 'v_serve.m4a' },
+  pretty_good: { term: 'pretty good at', jp: '〜がけっこう得意（とくい）', audio: 'v_pretty_good.m4a' }
+};
 
 const DIALOGUE_LINES = [
-  { speaker: 'Amy', text: 'Hi, Ricardo. How are you?', file: 'turn_00.m4a' },
-  { speaker: 'Ricardo', text: "Hello, Amy. I'm fine, thanks. Hey, I like your guitar!", file: 'turn_01.m4a' },
-  { speaker: 'Amy', text: "Thanks! It's new. I have a band, you know.", file: 'turn_02.m4a' },
-  { speaker: 'Ricardo', text: "Wow, that's great! What music do you play?", file: 'turn_03.m4a' },
-  { speaker: 'Amy', text: 'Rock, of course.', file: 'turn_04.m4a' },
-  { speaker: 'Ricardo', text: "I like rock, too! So, how's the band? Are you good?", file: 'turn_05.m4a' },
-  { speaker: 'Amy', text: 'Sure ... We practice a lot. We can play pretty well, but ...', file: 'turn_06.m4a' },
-  { speaker: 'Ricardo', text: "What's the problem?", file: 'turn_07.m4a' },
-  { speaker: 'Amy', text: "Jason. He's the singer, but he can't sing. He's terrible!", file: 'turn_08.m4a', jpHint: 'He\'s terrible! ＝ すごく下手！' },
-  { speaker: 'Ricardo', text: "That's too bad ... I like to sing, you know. I'm pretty good.", file: 'turn_09.m4a', jpHint: 'That\'s too bad... ＝ それは残念だね。' },
-  { speaker: 'Amy', text: 'Really? Do you know any rock songs?', file: 'turn_10.m4a' },
-  { speaker: 'Ricardo', text: 'Are you kidding? I know hundreds!', file: 'turn_11.m4a', jpHint: 'Are you kidding? ＝ 冗談でしょ？（もちろん！）' },
-  { speaker: 'Amy', text: 'Do you want to sing in my band?', file: 'turn_12.m4a' },
-  { speaker: 'Ricardo', text: 'Sure, but what about Jason?', file: 'turn_13.m4a' },
-  { speaker: 'Amy', text: "Don't worry about him. He can't say no. It's my band!", file: 'turn_14.m4a', jpHint: 'Don\'t worry about him. ＝ 彼のことは気にしないで。' }
+  { speaker: 'Alex', text: 'Hi, Kenji! How are you?', file: 'cafe_00.m4a' },
+  { speaker: 'Kenji', text: "Hey, Alex. I'm okay, thanks.", file: 'cafe_01.m4a' },
+  { speaker: 'Alex', text: 'Hey, I like your tennis racket! It looks new.', file: 'cafe_02.m4a', vocab: ['racket'] },
+  { speaker: 'Kenji', text: "Thanks! I like to play tennis in my free time, but I can't play today.", file: 'cafe_03.m4a', vocab: ['free_time'] },
+  { speaker: 'Alex', text: "Oh no! What's the problem?", file: 'cafe_04.m4a', vocab: ['problem'] },
+  { speaker: 'Kenji', text: 'My tennis partner, Taro, canceled. He has a big exam tomorrow.', file: 'cafe_05.m4a', vocab: ['partner', 'canceled', 'exam'], jpHint: 'Taro canceled. ＝ 太郎がキャンセルしたんだ。' },
+  { speaker: 'Alex', text: "That's too bad... Hey, I like tennis, too! I can play pretty well.", file: 'cafe_06.m4a', vocab: ['too_bad', 'pretty_well'], jpHint: "That's too bad... ＝ それは残念だね。" },
+  { speaker: 'Kenji', text: 'Really?! Can you play right now?', file: 'cafe_07.m4a' },
+  { speaker: 'Alex', text: 'Are you kidding? Of course! Do you have an extra racket?', file: 'cafe_08.m4a', vocab: ['kidding', 'extra'], jpHint: 'Are you kidding? ＝ 冗談でしょ？（もちろん！）' },
+  { speaker: 'Kenji', text: 'Sure! Wait — can you serve?', file: 'cafe_09.m4a', vocab: ['serve'] },
+  { speaker: 'Alex', text: "Haha, I'm pretty good at serving, but I can't run very fast!", file: 'cafe_10.m4a', vocab: ['pretty_good'], jpHint: 'pretty good at 〜 ＝ 〜がけっこう得意なんだ' },
+  { speaker: 'Kenji', text: "No problem! Let's go play tennis!", file: 'cafe_11.m4a' }
 ];
 
 const QUIZ_QUESTIONS = [
   {
-    q: "1. What music does Amy's band play?",
-    audio: 'q_01.m4a',
-    clue: 'turn_04.m4a',
-    clueLabel: 'Line 5',
+    q: "1. Why can't Kenji play tennis with Taro today?",
+    audio: 'cq_01.m4a',
+    clue: 'cafe_05.m4a',
+    clueLabel: 'Line 6',
     options: [
-      { label: 'Jazz', audio: 'qopt_0_0.m4a' },
-      { label: 'Rock', audio: 'qopt_0_1.m4a' },
-      { label: 'Classical', audio: 'qopt_0_2.m4a' }
+      { label: 'Kenji forgot his racket.', audio: 'cqopt_0_1.m4a' },
+      { label: 'Taro has a big exam tomorrow.', audio: 'cqopt_0_0.m4a' },
+      { label: 'It is raining outside.', audio: 'cqopt_0_2.m4a' }
     ],
     answer: 1
   },
   {
-    q: "2. What is Amy's problem with her band?",
-    audio: 'q_02.m4a',
-    clue: 'turn_08.m4a',
-    clueLabel: 'Line 9',
+    q: '2. What does Alex like to do?',
+    audio: 'cq_02.m4a',
+    clue: 'cafe_06.m4a',
+    clueLabel: 'Line 7',
     options: [
-      { label: 'Her guitar is broken', audio: 'qopt_1_0.m4a' },
-      { label: "She doesn't have time", audio: 'qopt_1_1.m4a' },
-      { label: "Her singer Jason can't sing", audio: 'qopt_1_2.m4a' }
-    ],
-    answer: 2
-  },
-  {
-    q: '3. What does Ricardo like to do?',
-    audio: 'q_03.m4a',
-    clue: 'turn_09.m4a',
-    clueLabel: 'Line 10',
-    options: [
-      { label: 'Sing', audio: 'qopt_2_0.m4a' },
-      { label: 'Play drums', audio: 'qopt_2_1.m4a' },
-      { label: 'Dance', audio: 'qopt_2_2.m4a' }
+      { label: 'Play tennis', audio: 'cqopt_1_0.m4a' },
+      { label: 'Play the guitar', audio: 'cqopt_1_1.m4a' },
+      { label: 'Go skiing', audio: 'cqopt_1_2.m4a' }
     ],
     answer: 0
   },
   {
-    q: '4. Does Ricardo know many rock songs?',
-    audio: 'q_04.m4a',
-    clue: 'turn_11.m4a',
-    clueLabel: 'Line 12',
+    q: "3. What can't Alex do very fast?",
+    audio: 'cq_03.m4a',
+    clue: 'cafe_10.m4a',
+    clueLabel: 'Line 11',
     options: [
-      { label: 'No, only one or two', audio: 'qopt_3_0.m4a' },
-      { label: 'Yes, he knows hundreds', audio: 'qopt_3_1.m4a' },
-      { label: 'He only listens to pop', audio: 'qopt_3_2.m4a' }
+      { label: 'Serve', audio: 'cqopt_2_1.m4a' },
+      { label: 'Swim', audio: 'cqopt_2_2.m4a' },
+      { label: 'Run', audio: 'cqopt_2_0.m4a' }
     ],
-    answer: 1
-  },
-  {
-    q: "5. Why does Amy say Jason can't say no?",
-    audio: 'q_05.m4a',
-    clue: 'turn_14.m4a',
-    clueLabel: 'Line 15',
-    options: [
-      { label: 'Jason wants to quit', audio: 'qopt_4_0.m4a' },
-      { label: "It's Amy's band", audio: 'qopt_4_1.m4a' },
-      { label: 'Ricardo is the teacher', audio: 'qopt_4_2.m4a' }
-    ],
-    answer: 1
+    answer: 2
   }
 ];
 
@@ -429,7 +417,8 @@ function initHeaderAndTabs() {
 const dialoguePlayer = {
   isPlaying: false,
   currentIdx: 0,
-  rows: []
+  rows: [],
+  openVocab: null // { line: number, key: string } | null
 };
 
 AudioManager.stopSequence = () => {
@@ -448,7 +437,7 @@ function updateDialogueToolbar() {
     if (playBtn) playBtn.textContent = '⏸ Pause';
     if (statusEl) {
       const modeText = state.mode === 'all' ? 'Playing all lines' : `Role-Play: You are ${state.mode}`;
-      statusEl.textContent = `${modeText} · Line ${dialoguePlayer.currentIdx + 1} / 15`;
+      statusEl.textContent = `${modeText} · Line ${dialoguePlayer.currentIdx + 1} / ${DIALOGUE_LINES.length}`;
     }
   } else {
     if (playBtn) playBtn.textContent = state.mode === 'all' ? '▶ Play All' : `▶ Start (${state.mode})`;
@@ -465,7 +454,7 @@ function markLineHeard(idx) {
     state.heardLines.push(idx);
     saveState();
     const pill = document.getElementById('listen-done-pill');
-    if (pill) pill.textContent = `${state.heardLines.length} / 15`;
+    if (pill) pill.textContent = `${state.heardLines.length} / ${DIALOGUE_LINES.length}`;
   }
 }
 
@@ -510,30 +499,101 @@ function runDialogueStep(idx) {
   });
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function formatDialogueLineHtml(line, lineIdx) {
+  if (!line.vocab || !line.vocab.length) return escapeHtml(line.text);
+  const matches = [];
+  line.vocab.forEach((key) => {
+    const item = VOCAB_GLOSSARY[key];
+    if (!item) return;
+    const pos = line.text.indexOf(item.term);
+    if (pos !== -1) {
+      matches.push({ start: pos, end: pos + item.term.length, key, label: item.term });
+    }
+  });
+  matches.sort((a, b) => a.start - b.start);
+
+  let html = '';
+  let cursor = 0;
+  matches.forEach((m) => {
+    if (m.start < cursor) return;
+    html += escapeHtml(line.text.slice(cursor, m.start));
+    const isOpen = dialoguePlayer.openVocab && dialoguePlayer.openVocab.line === lineIdx && dialoguePlayer.openVocab.key === m.key;
+    html += `<button type="button" class="vocab-term" data-vocab="${m.key}" data-line="${lineIdx}" aria-expanded="${isOpen ? 'true' : 'false'}">${escapeHtml(line.text.slice(m.start, m.end))}</button>`;
+    cursor = m.end;
+  });
+  html += escapeHtml(line.text.slice(cursor));
+  return html;
+}
+
+function syncVocabCards() {
+  dialoguePlayer.rows.forEach((row, idx) => {
+    const card = row.querySelector('.vocab-card');
+    if (!card) return;
+    row.querySelectorAll('.vocab-term').forEach((btn) => {
+      const isOpen = Boolean(dialoguePlayer.openVocab && dialoguePlayer.openVocab.line === idx && dialoguePlayer.openVocab.key === btn.dataset.vocab);
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    if (dialoguePlayer.openVocab && dialoguePlayer.openVocab.line === idx) {
+      const item = VOCAB_GLOSSARY[dialoguePlayer.openVocab.key];
+      if (!item) return;
+      card.innerHTML = `
+        <span class="vocab-card-text">
+          <span class="vocab-card-en">${escapeHtml(item.term)}</span>
+          <span class="vocab-card-jp" lang="ja">${escapeHtml(item.jp)}</span>
+        </span>
+        <span class="vocab-card-actions">
+          <button type="button" class="vocab-mini-btn vocab-audio-btn" data-audio="${item.audio}">🔊 Listen</button>
+          <button type="button" class="vocab-mini-btn vocab-close-btn" aria-label="Close translation">✕</button>
+        </span>
+      `;
+      card.hidden = false;
+      card.querySelector('.vocab-audio-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        AudioManager.playClip(item.audio, e.currentTarget, 1);
+      });
+      card.querySelector('.vocab-close-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dialoguePlayer.openVocab = null;
+        syncVocabCards();
+      });
+    } else {
+      card.hidden = true;
+      card.innerHTML = '';
+    }
+  });
+}
+
 function renderDialogueList() {
   const list = document.getElementById('dialogue-list');
   if (!list) return;
 
   list.classList.toggle('is-text-hidden', state.hideText);
   list.innerHTML = DIALOGUE_LINES.map((line, i) => {
-    const isAmy = line.speaker === 'Amy';
+    const isAlex = line.speaker === 'Alex';
     const isUserRole = state.mode !== 'all' && line.speaker === state.mode;
     const hint = line.jpHint ? `<span class="jp-hint" lang="ja">${line.jpHint}</span>` : '';
     return `
-      <button type="button" class="dialogue-row ${isUserRole ? 'is-user-role' : ''}" data-idx="${i}">
-        <span class="speaker-tag ${isAmy ? 'speaker-amy' : 'speaker-ricardo'}">${line.speaker}</span>
-        <span class="dialogue-body">
-          <span class="dialogue-line-text">${line.text}</span>
+      <div class="dialogue-row ${isUserRole ? 'is-user-role' : ''}" data-idx="${i}">
+        <span class="speaker-tag ${isAlex ? 'speaker-alex' : 'speaker-kenji'}">${line.speaker}</span>
+        <div class="dialogue-body">
+          <span class="dialogue-line-text">${formatDialogueLineHtml(line, i)}</span>
           ${hint}
-        </span>
-        <span aria-hidden="true">🔊</span>
-      </button>
+          <div class="vocab-card" hidden></div>
+        </div>
+        <button type="button" class="line-play-btn" aria-label="Play ${line.speaker} line ${i + 1}">🔊</button>
+      </div>
     `;
   }).join('');
 
   dialoguePlayer.rows = Array.from(list.querySelectorAll('.dialogue-row'));
+
   dialoguePlayer.rows.forEach((row, idx) => {
-    row.addEventListener('click', () => {
+    const playThisLine = () => {
       dialoguePlayer.isPlaying = false;
       dialoguePlayer.currentIdx = idx;
       document.getElementById('roleplay-banner').hidden = true;
@@ -541,11 +601,32 @@ function renderDialogueList() {
       markLineHeard(idx);
       updateDialogueToolbar();
       AudioManager.playClip(DIALOGUE_LINES[idx].file, row, state.speed, () => highlightDialogueRow(-1));
+    };
+
+    row.addEventListener('click', playThisLine);
+    row.querySelector('.line-play-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playThisLine();
+    });
+
+    row.querySelectorAll('.vocab-term').forEach((vBtn) => {
+      vBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = vBtn.dataset.vocab;
+        const wasOpen = dialoguePlayer.openVocab && dialoguePlayer.openVocab.line === idx && dialoguePlayer.openVocab.key === key;
+        dialoguePlayer.openVocab = wasOpen ? null : { line: idx, key };
+        syncVocabCards();
+        if (!wasOpen && VOCAB_GLOSSARY[key]) {
+          announce(`${VOCAB_GLOSSARY[key].term}: ${VOCAB_GLOSSARY[key].jp}`);
+        }
+      });
     });
   });
 
+  syncVocabCards();
+
   const pill = document.getElementById('listen-done-pill');
-  if (pill) pill.textContent = `${state.heardLines.length} / 15`;
+  if (pill) pill.textContent = `${state.heardLines.length} / ${DIALOGUE_LINES.length}`;
   updateDialogueToolbar();
 }
 

@@ -666,11 +666,13 @@ html.show-jp-hints .jp-hint {
   align-items: flex-start;
   gap: 0.65rem;
   width: 100%;
+  min-inline-size: 0;
   text-align: left;
   padding: 0.55rem 0.75rem;
   background: var(--subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  cursor: pointer;
 }
 
 .dialogue-row:hover {
@@ -699,8 +701,112 @@ html.show-jp-hints .jp-hint {
   margin-top: 0.12rem;
 }
 
-.speaker-amy { background: #DBEAFE; color: #1E40AF; }
-.speaker-ricardo { background: #EDE9FE; color: #5B21B6; }
+.speaker-amy, .speaker-alex { background: #DBEAFE; color: #1E40AF; }
+.speaker-ricardo, .speaker-kenji { background: #EDE9FE; color: #5B21B6; }
+
+.line-play-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.15rem 0.25rem;
+  border-radius: 0.35rem;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.line-play-btn:hover {
+  background: rgba(28, 176, 246, 0.14);
+}
+
+.vocab-tip {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.vocab-sample {
+  border-bottom: 2px dotted var(--blue);
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+
+.vocab-term {
+  display: inline;
+  border: 0;
+  background: rgba(28, 176, 246, 0.1);
+  border-bottom: 2px dotted var(--blue);
+  border-radius: 0.28rem;
+  padding: 0.02rem 0.24rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--blue-dark);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.vocab-term:hover,
+.vocab-term[aria-expanded="true"] {
+  background: var(--blue-tint);
+  border-bottom-style: solid;
+}
+
+.vocab-card {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  background: #FFFBEB;
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+
+.vocab-card-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  font-size: 0.83rem;
+}
+
+.vocab-card-en {
+  font-weight: 800;
+  color: var(--slate-deep);
+}
+
+.vocab-card-jp {
+  font-weight: 600;
+  color: #78350F;
+}
+
+.vocab-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.vocab-mini-btn {
+  border: 1px solid var(--gold-border);
+  background: #FFFFFF;
+  color: var(--slate-deep);
+  border-radius: 0.35rem;
+  padding: 0.18rem 0.48rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vocab-mini-btn:hover {
+  background: var(--blue-tint);
+  border-color: var(--blue-border);
+}
 
 .dialogue-body { flex: 1; min-inline-size: 0; }
 
