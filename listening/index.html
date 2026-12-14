@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>David’s English Class: Listening Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7F2;
+      --surface: #FFFFFF;
+      --subtle: #F8FAFC;
+      --green: #58A700;
+      --green-dark: #438000;
+      --green-tint: #F1FAE5;
+      --green-border: #B7E47A;
+      --blue: #1CB0F6;
+      --blue-dark: #0F84BD;
+      --blue-tint: #EFF9FF;
+      --blue-border: #A5DDFB;
+      --coral: #D63A46;
+      --coral-dark: #AD2732;
+      --coral-tint: #FDF2F3;
+      --coral-border: #F5BCC1;
+      --slate: #1E293B;
+      --slate-deep: #0F172A;
+      --gold: #F59E0B;
+      --gold-tint: #FFFBEB;
+      --gold-border: #FCD34D;
+      --ink: #1A222D;
+      --ink-muted: #526071;
+      --border: #E2E7DF;
+      --radius-sm: 0.625rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.25rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-inline-size: 100%; block-size: auto; display: block; }
+    button, input { font: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .jp-hint {
+      display: none;
+      margin: 4px 0 0;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    body.show-jp .jp-hint { display: block; }
+
+    /* Sticky Dark Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .jp-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .jp-toggle-btn[aria-pressed="true"] {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #082F49;
+    }
+
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(88, 167, 0, 0.22);
+      border: 1.5px solid var(--green);
+      color: #DCFCE7;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* Accessible Single-Row Tab Bar */
+    .tab-bar-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar-wrap::-webkit-scrollbar { display: none; }
+
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      min-width: max-content;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: #FFFFFF; }
+
+    .tab-btn[aria-selected="true"] {
+      color: #FFFFFF;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0 8px;
+      border-bottom: 3px solid var(--blue);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tab-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .tab-check[hidden] { display: none; }
+
+    /* Page Shell */
+    .page-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Welcome Strip (Bunkyo Style) */
+    .welcome-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .david-avatar {
+      width: 58px;
+      height: 74px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .welcome-body { flex: 1; min-width: 0; }
+    .welcome-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+    }
+
+    .welcome-copy {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tab Panels */
+    .tab-panel[hidden] { display: none; }
+    .panel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero Player Card (Step 1) */
+    .listen-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .scene-figure {
+      margin: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #E2E8F0;
+    }
+
+    .scene-figure img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      max-height: 280px;
+      object-fit: cover;
+    }
+
+    .player-card {
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+    }
+
+    .player-title {
+      margin: 4px 0 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .player-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    audio.track-audio {
+      width: 100%;
+      height: 40px;
+      accent-color: var(--blue);
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--slate-deep);
+    }
+
+    .btn-ghost-dark {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost-dark[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1E293B;
+    }
+
+    .script-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .script-box[hidden] { display: none; }
+    .script-box p { margin: 0 0 10px; }
+    .script-box p:last-child { margin-bottom: 0; }
+    .script-legend { font-size: 0.78rem; color: var(--ink-muted); margin-top: 8px; }
+
+    .cs {
+      background: var(--blue-tint);
+      color: var(--blue-dark);
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .hl {
+      background: var(--gold-tint);
+      color: #92400E;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Section Card Wrapper */
+    .section-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 2px 0 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+    }
+
+    .section-lead {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .head-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1.5px solid var(--border);
+      color: var(--slate-deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .score-pill.done {
+      background: var(--green-tint);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-tint);
+      border: 1.5px solid var(--gold-border);
+      color: #92400E;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .btn-subtle {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--subtle);
+      color: var(--slate);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-subtle[aria-expanded="true"] {
+      background: var(--blue-tint);
+      border-color: var(--blue-border);
+      color: var(--blue-dark);
+    }
+
+    /* Match Game */
+    .round-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-col-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .match-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .audio-chip-btn {
+      min-width: 42px;
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      border-bottom-width: 3px;
+      background: var(--subtle);
+      color: var(--slate-deep);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .audio-chip-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-tint);
+    }
+
+    .audio-chip-btn.playing {
+      border-color: var(--blue-dark);
+      background: var(--blue-tint);
+    }
+
+    .match-tile {
+      flex: 1;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      border-bottom-width: 3px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+
+    .match-tile.meaning-tile {
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .match-tile:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-tint);
+    }
+
+    .match-tile.selected {
+      border-color: var(--blue-dark);
+      background: var(--blue-tint);
+      color: #082F49;
+    }
+
+    .match-tile.matched {
+      border-color: var(--green-border);
+      background: var(--green-tint);
+      color: var(--green-dark);
+      cursor: default;
+    }
+
+    .match-tile.wrong {
+      border-color: var(--coral);
+      background: var(--coral-tint);
+      color: var(--coral-dark);
+    }
+
+    .feedback-banner {
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .feedback-banner[hidden] { display: none; }
+
+    .feedback-banner.ok {
+      background: var(--green-tint);
+      border: 1.5px solid var(--green-border);
+      color: var(--green-dark);
+    }
+
+    .feedback-banner.bad {
+      background: var(--coral-tint);
+      border: 1.5px solid var(--coral-border);
+      color: var(--coral-dark);
+    }
+
+    .celebrate-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--green-tint);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .celebrate-strip[hidden] { display: none; }
+
+    .celebrate-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .celebrate-avatar {
+      width: 58px;
+      height: 76px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .celebrate-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .celebrate-sub {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    /* Key Phrases Review Grid */
+    .vocab-review[hidden] { display: none; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .vocab-card {
+      background: var(--subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vocab-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vocab-term {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+    }
+
+    .vocab-meaning {
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .vocab-ex {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Check Understanding (MC + Fill-in-Blank) */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .q-card.solved {
+      border-color: var(--green-border);
+      background: #FAFEF5;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .q-type {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue-dark);
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .q-opts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .q-opts.fitb-opts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .opt-btn {
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      border-bottom-width: 3px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .fitb-opts .opt-btn {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-tint);
+    }
+
+    .opt-btn.picked-wrong {
+      border-color: var(--coral);
+      background: var(--coral-tint);
+      color: var(--coral-dark);
+    }
+
+    .opt-btn.picked-right {
+      border-color: var(--green);
+      background: var(--green-tint);
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    /* Duo Buttons */
+    .btn-duo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-duo-green {
+      background: var(--green);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--green-dark);
+    }
+
+    .btn-duo-blue {
+      background: var(--blue);
+      color: #082F49;
+      border-bottom: 3px solid var(--blue-dark);
+    }
+
+    .btn-duo-ghost {
+      background: var(--surface);
+      color: var(--slate-deep);
+      border: 2px solid var(--border);
+      border-bottom-width: 3px;
+    }
+
+    .panel-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    /* Tab 4: Submit */
+    .mastery-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .mastery-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .milestone-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--subtle);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .milestone-item.done {
+      border-color: var(--green-border);
+      background: var(--green-tint);
+    }
+
+    .milestone-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .milestone-status {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .milestone-item.done .milestone-status {
+      color: var(--green-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #CBD5E1;
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+
+    .receipt-card {
+      border: 2px solid var(--green-border);
+      background: var(--green-tint);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .receipt-card[hidden] { display: none; }
+
+    .receipt-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .receipt-avatar {
+      width: 58px;
+      height: 76px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .receipt-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .receipt-title {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+    }
+
+    .receipt-meta {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .reset-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .listen-hero,
+      .match-board,
+      .vocab-grid,
+      .milestone-grid,
+      .form-grid,
+      .q-opts.fitb-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand-title">David’s English Class: Listening Practice</h1>
+      <div class="header-controls">
+        <button type="button" id="jp-hint-toggle" class="jp-toggle-btn" aria-pressed="false">
+          <span aria-hidden="true">🇯🇵</span>
+          <span lang="ja">日本語ヒント</span>
+          <span id="jp-toggle-state">OFF</span>
+        </button>
+        <span id="mastery-pill" class="mastery-pill" aria-label="Overall progress">0%</span>
+      </div>
+    </div>
+
+    <div class="tab-bar-wrap">
+      <div class="tab-bar" role="tablist" aria-label="Listening practice tabs">
+        <button type="button" role="tab" id="tab-story" class="tab-btn" aria-selected="true" data-tab="0" tabindex="0">
+          <span>1. Personal Story</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+        <button type="button" role="tab" id="tab-info" class="tab-btn" aria-selected="false" data-tab="1" tabindex="-1">
+          <span>2. Listening for Info</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+        <button type="button" role="tab" id="tab-howto" class="tab-btn" aria-selected="false" data-tab="2" tabindex="-1">
+          <span>3. Listening to Instructions</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+        <button type="button" role="tab" id="tab-submit" class="tab-btn" aria-selected="false" data-tab="3" tabindex="-1">
+          <span>4. Submit</span>
+          <span class="tab-check" hidden aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome-card" aria-label="Message from David">
+      <img src="stickers/prof-david-waving.png" alt="David waving" class="david-avatar" />
+      <div class="welcome-body">
+        <strong class="welcome-title">Message from David</strong>
+        <p class="welcome-copy">Listen first, match the key phrases, check your understanding, and submit your score before class.</p>
+        <p class="jp-hint" lang="ja">まず音声を聴いて、キーフレーズの意味を合わせ、理解度チェックを終わらせて授業前にスコアを提出しよう。</p>
+      </div>
+    </section>
+
+    <div id="tab-panels"></div>
+  </main>
+
+  <script>
+    const UNITS = [
+      {
+        id: "story",
+        tabLabel: "Personal Story",
+        kicker: "Track 1 · Personal Story · CEFR B1+",
+        title: "Ordering Coffee in the U.S.",
+        sub: "First week studying abroad: a surprise greeting at the counter.",
+        img: "images/scene_s6_story.jpg",
+        imgAlt: "A student at a U.S. coffee shop counter feeling surprised while people wait behind him in line.",
+        audio: "audio/main_story.mp3",
+        nextLabel: "Next: Listening for Info →",
+        scriptHtml: `
+          <p>During my first week studying abroad in the U.S., I walked into a small <span class="hl">neighborhood</span> coffee shop before my morning class. The barista looked up, smiled, and said, &ldquo;Hey there! How&rsquo;s it going? What can I get <span class="cs">for ya</span>?&rdquo;</p>
+          <p>Honestly, it completely <span class="hl">caught me off guard</span>. In my textbooks, &ldquo;How are you?&rdquo; was always a real question, so I <span class="cs">kinda</span> <span class="hl">froze up</span> trying to think of a <span class="hl">proper answer</span> about my week. <span class="hl">Meanwhile</span>, there were three people waiting behind me in line!</p>
+          <p>I <span class="hl">ended up</span> just smiling and saying, &ldquo;Good, thanks! Just a medium iced latte.&rdquo; The barista laughed warmly and said, &ldquo;Awesome, coming right up.&rdquo; Later, my American roommate told me it was <span class="hl">no big deal</span>. In the U.S., &ldquo;How&rsquo;s it going?&rdquo; at a counter is really just a friendly way to say hello. You can just say, &ldquo;Good, thanks!&rdquo; or &ldquo;Pretty good, how about you?&rdquo; Once I understood that, ordering coffee became my favorite part of the morning.</p>
+          <p class="script-legend"><strong>Blue</strong> = natural fast speech (<em>kind of &rarr; kinda</em>, <em>for you &rarr; for ya</em>) &bull; <strong>Amber</strong> = key phrase</p>
+        `,
+        vocab: [
+          {
+            id: "caught_off_guard",
+            phrase: "caught off guard",
+            audio: "audio/vocab/v1_caught_off_guard.mp3",
+            en: "surprised or unprepared for something",
+            jp: "ふいに驚かされた・油断していた",
+            clue: "Hint: Think about how you feel when someone asks a question you did not expect.",
+            clueJp: "ヒント：予想外の質問をされたときの気持ち。",
+            ex: "\"The barista's casual greeting caught me off guard.\""
+          },
+          {
+            id: "kinda_froze_up",
+            phrase: "kinda froze up",
+            audio: "audio/vocab/v1_kinda_froze_up.mp3",
+            en: "stopped nervously and could not speak right away",
+            jp: "ちょっと緊張して固まってしまった",
+            clue: "Hint: \"Froze\" comes from \"freeze\" (stop moving or speaking).",
+            clueJp: "ヒント：「freeze（固まる）」の過去形。緊張して言葉が出ない様子。",
+            ex: "\"I kinda froze up trying to think of an answer.\""
+          },
+          {
+            id: "ended_up",
+            phrase: "ended up",
+            audio: "audio/vocab/v1_ended_up.mp3",
+            en: "finally did or reached a result",
+            jp: "結局〜することになった",
+            clue: "Hint: Used for what finally happened in the end after hesitation.",
+            clueJp: "ヒント：迷った末に「最終的にどうしたか」を表す言い方。",
+            ex: "\"I ended up just smiling and saying, Good, thanks!\""
+          },
+          {
+            id: "no_big_deal",
+            phrase: "no big deal",
+            audio: "audio/vocab/v1_no_big_deal.mp3",
+            en: "not a problem; do not worry about it",
+            jp: "大したことないよ・気にしないで",
+            clue: "Hint: A friendly way to tell someone not to feel embarrassed.",
+            clueJp: "ヒント：「気にしなくて大丈夫だよ」と安心させる表現。",
+            ex: "\"My roommate told me it was no big deal.\""
+          },
+          {
+            id: "neighborhood",
+            phrase: "neighborhood",
+            audio: "audio/vocab/v1_neighborhood.mp3",
+            en: "a local area near where people live",
+            jp: "近所の・地元の",
+            clue: "Hint: A small local shop close to your apartment.",
+            clueJp: "ヒント：家やアパートの近くのエリア。",
+            ex: "\"I walked into a small neighborhood coffee shop.\""
+          },
+          {
+            id: "proper_answer",
+            phrase: "proper answer",
+            audio: "audio/vocab/v1_proper_answer.mp3",
+            en: "a correct, complete, or polite reply",
+            jp: "きちんとした答え",
+            clue: "Hint: In textbooks, students feel they must give a full, formal sentence.",
+            clueJp: "ヒント：教科書どおりの丁寧でちゃんとした返事。",
+            ex: "\"Trying to think of a proper answer about my week.\""
+          },
+          {
+            id: "meanwhile",
+            phrase: "meanwhile",
+            audio: "audio/vocab/v1_meanwhile.mp3",
+            en: "at the exact same time",
+            jp: "その間に・一方で",
+            clue: "Hint: Connects two things happening together in the same moment.",
+            clueJp: "ヒント：同じ時間に別のことが起きていることをつなぐ言葉。",
+            ex: "\"Meanwhile, three people were waiting behind me!\""
+          },
+          {
+            id: "for_ya",
+            phrase: "for ya",
+            audio: "audio/vocab/v1_for_ya.mp3",
+            en: "casual fast speech for \"for you\"",
+            jp: "あなたに（速い自然な発音）",
+            clue: "Hint: Americans blend \"you\" into \"ya\" when speaking fast.",
+            clueJp: "ヒント：「for you」を速く発音すると「for ya」になる。",
+            ex: "\"What can I get for ya?\""
+          }
+        ],
+        checks: [
+          {
+            type: "mc",
+            prompt: "1. Why did the barista's greeting surprise the speaker?",
+            opts: [
+              "He did not want to buy any coffee that morning.",
+              "His textbooks taught \"How are you?\" as a real question.",
+              "The barista spoke in a very angry voice."
+            ],
+            ans: 1,
+            wrongHints: [
+              "Not quite. Listen again to the first paragraph: he walked in to order before class.",
+              "",
+              "Not quite. The story says the barista looked up, smiled, and later laughed warmly."
+            ],
+            wrongHintsJp: [
+              "違います。第1段落で、授業前にコーヒーを買いに入ったと言っています。",
+              "",
+              "違います。店員は笑顔で優しく話しかけています。"
+            ],
+            exp: "His textbooks treated \"How are you?\" as a real question, so hearing it as a fast greeting surprised him.",
+            expJp: "教科書では「How are you?」が本当の質問として習うため、店員の気軽な挨拶に驚きました。"
+          },
+          {
+            type: "mc",
+            prompt: "2. Why did he feel nervous while trying to reply?",
+            opts: [
+              "Three people were waiting behind him in line.",
+              "The coffee shop was closing in two minutes.",
+              "He left his wallet back in his dorm room."
+            ],
+            ans: 0,
+            wrongHints: [
+              "",
+              "Re-listen carefully: it was morning before class, not closing time.",
+              "Nothing about losing a wallet is mentioned. Listen for who was behind him!"
+            ],
+            wrongHintsJp: [
+              "",
+              "よく聴き直してみましょう。朝の授業前の出来事です。",
+              "財布を忘れたという話はありません。後ろに並んでいた人に注目！"
+            ],
+            exp: "He felt rushed because three customers were waiting behind him in line while he was still thinking.",
+            expJp: "返事を考えている間に、後ろに3人のお客さんが並んでいたからです。"
+          },
+          {
+            type: "mc",
+            prompt: "3. What should you say when a U.S. cashier asks \"How's it going?\"",
+            opts: [
+              "Give a full story about your entire week.",
+              "Say \"Good, thanks!\" or \"Pretty good, how about you?\"",
+              "Wait silently until your drink is ready."
+            ],
+            ans: 1,
+            wrongHints: [
+              "Wait! That is the textbook trap that made him freeze up at the counter.",
+              "",
+              "In the U.S., a short friendly reply keeps things warm and quick!"
+            ],
+            wrongHintsJp: [
+              "それが教科書どおりに考えすぎて固まってしまった原因です。",
+              "",
+              "アメリカでは短く明るく返事をするのが自然です。"
+            ],
+            exp: "\"How's it going?\" at a counter is just a friendly hello. A quick \"Good, thanks!\" or \"Pretty good, how about you?\" is perfect.",
+            expJp: "レジでの「How's it going?」は気軽な挨拶なので、\"Good, thanks!\" などでOKです。"
+          },
+          {
+            type: "fitb",
+            prompt: "4. Fill in the blank: The sudden greeting completely ______ me off guard.",
+            opts: ["caught", "ended", "froze"],
+            ans: 0,
+            wrongHints: [
+              "",
+              "\"Ended up\" means what happened finally in the end. Here we need the idiom with \"off guard\".",
+              "\"Froze up\" works by itself (\"I froze up\"), not before \"me off guard\"."
+            ],
+            wrongHintsJp: [
+              "",
+              "ended up は「結局〜した」。ここでは \"off guard\" とセットになる動詞を選びます。",
+              "froze up は「固まった」で単体で使います。\"catch someone off guard\" がセットです。"
+            ],
+            exp: "\"Caught me off guard\" (from catch off guard) means surprised or unprepared.",
+            expJp: "\"caught me off guard\" で「不意を突かれて驚いた」という意味です。"
+          },
+          {
+            type: "fitb",
+            prompt: "5. Fill in the blank: Don't worry about small mistakes when ordering. It's ______!",
+            opts: ["for ya", "no big deal", "meanwhile"],
+            ans: 1,
+            wrongHints: [
+              "\"For ya\" is casual fast speech for \"for you\", not \"don't worry\".",
+              "",
+              "\"Meanwhile\" means \"at the same time\"."
+            ],
+            wrongHintsJp: [
+              "\"for ya\" は \"for you\" の速い発音です。",
+              "",
+              "\"meanwhile\" は「その間に」という意味です。"
+            ],
+            exp: "His roommate reassured him with \"no big deal\", meaning \"don't worry about it\".",
+            expJp: "ルームメイトが言ったように、\"no big deal\" は「全然気にしないで大丈夫」です。"
+          }
+        ]
+      },
+      {
+        id: "info",
+        tabLabel: "Listening for Info",
+        kicker: "Track 2 · Listening for Information · CEFR B1",
+        title: "Why Americans Celebrate July 4th",
+        sub: "History behind Independence Day and how families celebrate today.",
+        img: "images/scene_july4.jpg",
+        imgAlt: "American backyard BBQ on the Fourth of July with fireworks glowing in the evening sky.",
+        audio: "audio/4th_of_july.mp3",
+        nextLabel: "Next: Listening to Instructions →",
+        scriptHtml: `
+          <p>Every year on July fourth, the night sky across America lights up with <span class="hl">fireworks</span>. It&rsquo;s Independence Day, America&rsquo;s birthday. Back in the 1770s, Britain ruled the thirteen American <span class="hl">colonies</span> and charged high <span class="hl">taxes</span>. The problem? Americans <span class="hl">had no voice</span> in the British government.</p>
+          <p>So on July fourth, 1776, American leaders <span class="hl">declared independence</span> and <span class="hl">broke away from</span> Britain. Britain didn&rsquo;t just let them go. Americans <span class="hl">fought a long, tough war</span>, the Revolutionary War, to win their freedom.</p>
+          <p>Today, July fourth feels a bit like a big summer matsuri. Families grill burgers, watch parades, and <span class="hl">hang out</span> together under the fireworks. If you&rsquo;re in the U.S. in July, go check it out!</p>
+        `,
+        vocab: [
+          {
+            id: "colonies",
+            phrase: "colonies",
+            audio: "audio/vocab/v2_colonies.mp3",
+            en: "areas controlled and ruled by another country",
+            jp: "植民地",
+            clue: "Hint: Before 1776, there were thirteen of these ruled by Britain.",
+            clueJp: "ヒント：1776年以前、イギリスに支配されていた13の地域。",
+            ex: "\"Britain ruled the thirteen American colonies.\""
+          },
+          {
+            id: "taxes",
+            phrase: "taxes",
+            audio: "audio/vocab/v2_taxes.mp3",
+            en: "money people must pay to the government",
+            jp: "税金",
+            clue: "Hint: Britain charged high ones on everyday goods, which angered Americans.",
+            clueJp: "ヒント：国に納めるお金。高すぎたことが不満の原因でした。",
+            ex: "\"Britain ruled the colonies and charged high taxes.\""
+          },
+          {
+            id: "had_no_voice",
+            phrase: "had no voice",
+            audio: "audio/vocab/v2_had_no_voice.mp3",
+            en: "had no say or power in making rules",
+            jp: "発言権がなかった",
+            clue: "Hint: Here \"voice\" means political power or a chance to vote on laws.",
+            clueJp: "ヒント：ここでの voice は「意見や政治的な発言権」のこと。",
+            ex: "\"Americans had no voice in the British government.\""
+          },
+          {
+            id: "declared_independence",
+            phrase: "declared independence",
+            audio: "audio/vocab/v2_declared_independence.mp3",
+            en: "officially announced freedom as a new nation",
+            jp: "独立を宣言した",
+            clue: "Hint: What American leaders did officially on July 4, 1776.",
+            clueJp: "ヒント：1776年7月4日にアメリカの指導者たちが公式に発表したこと。",
+            ex: "\"On July 4, 1776, American leaders declared independence.\""
+          },
+          {
+            id: "broke_away_from",
+            phrase: "broke away from",
+            audio: "audio/vocab/v2_broke_away_from.mp3",
+            en: "separated from and left a group or ruler",
+            jp: "〜から離脱・独立した",
+            clue: "Hint: Phrasal verb meaning split off from British rule.",
+            clueJp: "ヒント：イギリスの支配から切り離れて離れたことを表す句動詞。",
+            ex: "\"American leaders declared independence and broke away from Britain.\""
+          },
+          {
+            id: "fought_a_tough_war",
+            phrase: "fought a tough war",
+            audio: "audio/vocab/v2_fought_a_tough_war.mp3",
+            en: "battled hard over a long conflict",
+            jp: "厳しい戦争を戦った",
+            clue: "Hint: Britain did not just let them go, so armies had to battle.",
+            clueJp: "ヒント：イギリスが簡単には手放さなかったため起きた戦い。",
+            ex: "\"Americans fought a long, tough war to win their freedom.\""
+          },
+          {
+            id: "fireworks",
+            phrase: "fireworks",
+            audio: "audio/vocab/v2_fireworks.mp3",
+            en: "bright explosions of color lighting up the night sky",
+            jp: "花火",
+            clue: "Hint: Seen in the sky every July 4th night, just like at a Japanese summer festival.",
+            clueJp: "ヒント：日本の夏祭りでも夜空に打ち上がるもの。",
+            ex: "\"The night sky across America lights up with fireworks.\""
+          },
+          {
+            id: "hang_out",
+            phrase: "hang out",
+            audio: "audio/vocab/v2_hang_out.mp3",
+            en: "relax and spend casual time together",
+            jp: "のんびり一緒に過ごす",
+            clue: "Hint: Casual everyday verb for chilling with friends or family.",
+            clueJp: "ヒント：家族や友達と気軽に楽しく時間を過ごす意味。",
+            ex: "\"Families grill burgers and hang out together under the fireworks.\""
+          }
+        ],
+        checks: [
+          {
+            type: "mc",
+            prompt: "1. Why were Americans angry with Britain in the 1770s?",
+            opts: [
+              "Britain charged high taxes while giving them no voice in government.",
+              "Britain banned summer parades and barbecues.",
+              "The weather in all thirteen colonies was too cold."
+            ],
+            ans: 0,
+            wrongHints: [
+              "",
+              "Not quite! Parades and burgers are part of modern July 4th celebrations, not 1770s rules.",
+              "Listen to paragraph 1 again: the problem was taxes and government."
+            ],
+            wrongHintsJp: [
+              "",
+              "違います。パレードやバーベキューは現代のお祝いの話です。",
+              "第1段落を聴き直してみよう。高い税金と発言権の問題でした。"
+            ],
+            exp: "Britain charged high taxes to the thirteen colonies, but Americans had no voice in the British government.",
+            expJp: "高い税金を課されながら、イギリス政府に発言権がなかったことが理由です。"
+          },
+          {
+            type: "mc",
+            prompt: "2. How did America actually win its freedom after July 4, 1776?",
+            opts: [
+              "Britain simply smiled and gave freedom away immediately.",
+              "Americans fought the Revolutionary War to win it.",
+              "Everyone moved away from the thirteen colonies."
+            ],
+            ans: 1,
+            wrongHints: [
+              "Careful! The audio specifically says, \"Britain didn't just let them go.\"",
+              "",
+              "Listen to paragraph 2 again: they stayed and fought a long war."
+            ],
+            wrongHintsJp: [
+              "音声では「イギリスは簡単には手放さなかった（Britain didn't just let them go）」と言っています。",
+              "",
+              "第2段落を聴き直してみましょう。独立戦争（Revolutionary War）を戦いました。"
+            ],
+            exp: "Britain did not let them go easily, so Americans fought the long Revolutionary War to win their freedom.",
+            expJp: "宣言の後、イギリスと厳しい独立戦争（Revolutionary War）を戦って自由を勝ち取りました。"
+          },
+          {
+            type: "mc",
+            prompt: "3. What does the speaker compare modern July 4th to?",
+            opts: [
+              "A quiet afternoon in a university library.",
+              "A big summer matsuri with food, parades, and fireworks.",
+              "A serious history exam."
+            ],
+            ans: 1,
+            wrongHints: [
+              "No, July 4th is loud, bright, and social!",
+              "",
+              "Listen to the final paragraph: it is fun and festive for families."
+            ],
+            wrongHintsJp: [
+              "図書館のように静かではなく、にぎやかなお祭りです！",
+              "",
+              "最後の段落で、家族で楽しむ夏のイベントに例えています。"
+            ],
+            exp: "The speaker compares it to a big summer matsuri where families grill burgers, watch parades, and hang out under fireworks.",
+            expJp: "バーガーを焼き、パレードや花火を楽しむ「大きな夏祭り（summer matsuri）」のようだと話しています。"
+          },
+          {
+            type: "fitb",
+            prompt: "4. Fill in the blank: Because they had no ______, leaders decided to break away from Britain.",
+            opts: ["fireworks", "voice", "burgers"],
+            ans: 1,
+            wrongHints: [
+              "Fireworks are for celebration today, not political power in 1776.",
+              "",
+              "\"Had no burgers\" would not cause a revolution!"
+            ],
+            wrongHintsJp: [
+              "fireworks（花火）はお祝いで使うもので、政治的な意味はありません。",
+              "",
+              "ハンバーガーがなかったから独立したわけではありません！"
+            ],
+            exp: "\"Had no voice\" means having no political say in government decisions.",
+            expJp: "\"had no voice\" は「（政治への）発言権がなかった」という意味です。"
+          },
+          {
+            type: "fitb",
+            prompt: "5. Fill in the blank: On Saturday night, let's ______ together and watch the fireworks.",
+            opts: ["hang out", "broke away", "charge taxes"],
+            ans: 0,
+            wrongHints: [
+              "",
+              "\"Broke away\" means separated from someone, like leaving Britain.",
+              "\"Charge taxes\" is what governments do, not friends on a weekend."
+            ],
+            wrongHintsJp: [
+              "",
+              "broke away は「〜から離れた・独立した」という意味です。",
+              "charge taxes は「税金を課す」という意味です。"
+            ],
+            exp: "\"Hang out\" means to relax and spend fun, casual time with friends or family.",
+            expJp: "\"hang out\" は家族や友達と気軽に楽しく過ごす表現です。"
+          }
+        ]
+      },
+      {
+        id: "howto",
+        tabLabel: "Listening to Instructions",
+        kicker: "Track 3 · Listening to Instructions · CEFR B1",
+        title: "How to Tip in the U.S.",
+        sub: "Step-by-step advice so you never stress out about tipping.",
+        img: "images/scene_tipping.jpg",
+        imgAlt: "A smiling restaurant server in the U.S. holding a digital payment tablet showing 15%, 18%, and 20% tip options.",
+        audio: "audio/how_to_tip.mp3",
+        nextLabel: "Next: Submit Score →",
+        scriptHtml: `
+          <p>For a lot of Japanese students, tipping in America is the <span class="hl">weirdest</span> part of <span class="hl">eating out</span>. In Japan, leaving extra money on the table feels strange. In the U.S., it&rsquo;s how <span class="hl">servers</span> actually <span class="hl">make their living</span>.</p>
+          <p>Here&rsquo;s the <span class="hl">cheat code</span> so you don&rsquo;t <span class="hl">stress out</span>. At a sit-down restaurant, wait for the bill, check the <span class="hl">subtotal</span> before tax, and add around 18 to 20 percent for good service. If you&rsquo;re paying by card, the screen usually gives you easy percentage buttons.</p>
+          <p>At a coffee shop, tipping is <span class="hl">totally optional</span>. Drop a dollar in the jar if you feel like it, or just <span class="hl">skip it</span>. <span class="hl">No big deal</span>!</p>
+        `,
+        vocab: [
+          {
+            id: "weirdest",
+            phrase: "weirdest",
+            audio: "audio/vocab/v3_weirdest.mp3",
+            en: "strangest or most unusual",
+            jp: "一番不思議な・変な",
+            clue: "Hint: Superlative form of \"weird\" (feeling strange compared to Japan).",
+            clueJp: "ヒント：日本と比べて一番「不思議・奇妙だ」と感じること。",
+            ex: "\"Tipping in America is the weirdest part of eating out.\""
+          },
+          {
+            id: "eating_out",
+            phrase: "eating out",
+            audio: "audio/vocab/v3_eating_out.mp3",
+            en: "having a meal at a restaurant instead of home",
+            jp: "外食すること",
+            clue: "Hint: Not cooking at home, going out to a restaurant.",
+            clueJp: "ヒント：家ではなくレストランで食事をすること。",
+            ex: "\"Tipping is the hardest part of eating out in the U.S.\""
+          },
+          {
+            id: "servers",
+            phrase: "servers",
+            audio: "audio/vocab/v3_servers.mp3",
+            en: "waiters and waitresses who bring your food",
+            jp: "レストランの店員",
+            clue: "Hint: People who serve your food and drinks at a table.",
+            clueJp: "ヒント：テーブルまで料理を運んでくれるスタッフ（ウェイター）。",
+            ex: "\"It's how servers actually make their living.\""
+          },
+          {
+            id: "make_a_living",
+            phrase: "make a living",
+            audio: "audio/vocab/v3_make_a_living.mp3",
+            en: "earn enough money to pay for daily life",
+            jp: "生計を立てる・生活費を稼ぐ",
+            clue: "Hint: Refers to earning income to pay rent, food, and bills.",
+            clueJp: "ヒント：生活していくためのお金を稼ぐこと。",
+            ex: "\"Tips are how servers make their living.\""
+          },
+          {
+            id: "cheat_code",
+            phrase: "cheat code",
+            audio: "audio/vocab/v3_cheat_code.mp3",
+            en: "a simple trick or shortcut that makes things easy",
+            jp: "裏ワザ・簡単なコツ",
+            clue: "Hint: Comes from video games, now used for any easy life hack.",
+            clueJp: "ヒント：もともとはゲームの裏ワザ。日常の便利なコツのこと。",
+            ex: "\"Here's the cheat code so you don't stress out.\""
+          },
+          {
+            id: "stress_out",
+            phrase: "stress out",
+            audio: "audio/vocab/v3_stress_out.mp3",
+            en: "worry too much or feel anxious",
+            jp: "焦る・悩みすぎる",
+            clue: "Hint: Feeling panicked when looking at the bill.",
+            clueJp: "ヒント：お会計のときに「どうしよう！」と焦ったり悩んだりすること。",
+            ex: "\"Follow these steps so you don't stress out.\""
+          },
+          {
+            id: "subtotal",
+            phrase: "subtotal",
+            audio: "audio/vocab/v3_subtotal.mp3",
+            en: "the food total before sales tax is added",
+            jp: "小計（税抜き金額）",
+            clue: "Hint: Comes just above tax and the final total on a U.S. receipt.",
+            clueJp: "ヒント：レシートの「税金（Tax）」が足される前の合計金額。",
+            ex: "\"Check the subtotal before tax and add 18 to 20 percent.\""
+          },
+          {
+            id: "totally_optional",
+            phrase: "totally optional",
+            audio: "audio/vocab/v3_totally_optional.mp3",
+            en: "completely your choice; okay to skip",
+            jp: "完全に任意・しなくてもOK",
+            clue: "Hint: At a cafe counter, nobody forces you to leave a tip.",
+            clueJp: "ヒント：カフェでは払っても払わなくても完全に自由という意味。",
+            ex: "\"At a coffee shop, tipping is totally optional.\""
+          }
+        ],
+        checks: [
+          {
+            type: "mc",
+            prompt: "1. Why is tipping so important at sit-down restaurants in the U.S.?",
+            opts: [
+              "It is how servers actually make their living.",
+              "Customers must pay extra for ice water.",
+              "A special city law checks every single receipt."
+            ],
+            ans: 0,
+            wrongHints: [
+              "",
+              "Water is usually free in the U.S.! Listen to the end of paragraph 1.",
+              "It is a cultural norm and wage system, not a city fine."
+            ],
+            wrongHintsJp: [
+              "",
+              "水は無料なことが多いです！第1段落の終わりを聴いてみよう。",
+              "法律の罰則ではなく、アメリカの賃金と文化の仕組みです。"
+            ],
+            exp: "Waitstaff in the U.S. earn low base pay, so tips are how servers make their living.",
+            expJp: "アメリカのレストランではチップが店員（servers）の大切な収入源になっています。"
+          },
+          {
+            type: "mc",
+            prompt: "2. Which number on the bill should you use to calculate the tip?",
+            opts: [
+              "The subtotal before tax.",
+              "Your table number at the top.",
+              "The final total after tax."
+            ],
+            ans: 0,
+            wrongHints: [
+              "",
+              "Careful! Table number has nothing to do with the price.",
+              "Listen closely to paragraph 2: do you tip on the amount BEFORE or AFTER tax?"
+            ],
+            wrongHintsJp: [
+              "",
+              "テーブル番号は値段とは関係ありません！",
+              "第2段落をよく聴いてみよう。「税の前（before tax）」か後かに注目。"
+            ],
+            exp: "The speaker says to check the subtotal before tax and add 18 to 20 percent.",
+            expJp: "税金が足される前の金額「subtotal（小計）」を基準に18〜20%を計算します。"
+          },
+          {
+            type: "mc",
+            prompt: "3. What does the speaker say about tipping at a coffee shop?",
+            opts: [
+              "You must always tip 20 percent.",
+              "It is totally optional: drop a dollar or skip it.",
+              "Only Americans are allowed to leave a tip."
+            ],
+            ans: 1,
+            wrongHints: [
+              "20 percent is for sit-down restaurants, not coffee shop counters!",
+              "",
+              "Anyone can leave a dollar in the jar if they want, or skip it."
+            ],
+            wrongHintsJp: [
+              "18〜20%はフルサービスのレストランの話です。カフェでは違います！",
+              "",
+              "カフェのチップは誰でも自由に入れられます。"
+            ],
+            exp: "At a coffee shop, tipping is totally optional. You can drop a dollar in the jar or skip it.",
+            expJp: "カフェでは完全に任意（totally optional）なので、1ドル入れてもスキップしても大丈夫です。"
+          },
+          {
+            type: "fitb",
+            prompt: "4. Fill in the blank: Don't ______ when the bill arrives! Just tap 18% on the card screen.",
+            opts: ["stress out", "make a living", "eat out"],
+            ans: 0,
+            wrongHints: [
+              "",
+              "\"Make a living\" is earning money to live, not worrying.",
+              "\"Eat out\" means dining at a restaurant."
+            ],
+            wrongHintsJp: [
+              "",
+              "\"make a living\" は「生計を立てる」という意味です。",
+              "\"eat out\" は「外食する」という意味です。"
+            ],
+            exp: "\"Don't stress out\" means don't panic or worry too much.",
+            expJp: "\"stress out\" は「焦る・悩みすぎる」。慌てなくてOKという意味です。"
+          },
+          {
+            type: "fitb",
+            prompt: "5. Fill in the blank: At a casual cafe counter, leaving a tip is ______.",
+            opts: ["subtotal", "weirdest", "totally optional"],
+            ans: 2,
+            wrongHints: [
+              "\"Subtotal\" is the pre-tax price on a receipt.",
+              "\"Weirdest\" means strangest, not \"your choice\".",
+              ""
+            ],
+            wrongHintsJp: [
+              "\"subtotal\" はレシートの「小計」のことです。",
+              "\"weirdest\" は「一番変な」という意味です。",
+              ""
+            ],
+            exp: "\"Totally optional\" means it is completely your choice whether to add a dollar or skip it.",
+            expJp: "\"totally optional\" で「完全に任意（しなくてもOK）」という意味です。"
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "kgu_listening_v3";
+    const appState = loadState();
+    let activeTab = 0;
+    let activeVocabAudio = null;
+    let activeAudioBtn = null;
+
+    function loadState() {
+      let raw = {};
+      try {
+        raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+      } catch (e) {
+        raw = {};
+      }
+      const next = {
+        showJp: Boolean(raw.showJp),
+        tracks: {},
+        student: raw.student || { name: "", id: "", share: "" },
+        submitted: Boolean(raw.submitted),
+        submittedAt: raw.submittedAt || ""
+      };
+      for (const u of UNITS) {
+        const prev = (raw.tracks && raw.tracks[u.id]) || {};
+        next.tracks[u.id] = {
+          speed: prev.speed || 1,
+          scriptOpen: Boolean(prev.scriptOpen),
+          vocabOpen: Boolean(prev.vocabOpen),
+          round: typeof prev.round === "number" ? prev.round : 0,
+          matched: Array.isArray(prev.matched) ? prev.matched : [],
+          streak: typeof prev.streak === "number" ? prev.streak : 0,
+          matchAllDone: Boolean(prev.matchAllDone),
+          checkSolved: Array.isArray(prev.checkSolved) ? prev.checkSolved : [],
+          checkLastPick: prev.checkLastPick || {},
+          roundOrder: prev.roundOrder || buildShuffledRounds(u)
+        };
+      }
+      return next;
+    }
+
+    function buildShuffledRounds(unit) {
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+      const r0 = unit.vocab.slice(0, 4).map((_, i) => i);
+      const r1 = unit.vocab.slice(4, 8).map((_, i) => i + 4);
+      return [
+        { left: r0.slice(), right: shuffle(r0) },
+        { left: r1.slice(), right: shuffle(r1) }
+      ];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function announce(text) {
+      const el = document.getElementById("sr-announcer");
+      if (el) el.textContent = text;
+    }
+
+    function playVocabAudio(src, btn) {
+      if (activeVocabAudio) {
+        activeVocabAudio.pause();
+        activeVocabAudio = null;
+      }
+      if (activeAudioBtn) {
+        activeAudioBtn.classList.remove("playing");
+        activeAudioBtn = null;
+      }
+      const a = new Audio(src);
+      activeVocabAudio = a;
+      if (btn) {
+        btn.classList.add("playing");
+        activeAudioBtn = btn;
+      }
+      a.addEventListener("ended", () => {
+        if (activeAudioBtn) activeAudioBtn.classList.remove("playing");
+        activeAudioBtn = null;
+      });
+      a.play().catch(() => {
+        if (btn) btn.classList.remove("playing");
+      });
+    }
+
+    function unitComplete(uId) {
+      const t = appState.tracks[uId];
+      const u = UNITS.find((x) => x.id === uId);
+      return t.matched.length >= u.vocab.length && t.checkSolved.length >= u.checks.length;
+    }
+
+    function calcMastery() {
+      let earned = 0;
+      let total = 0;
+      for (const u of UNITS) {
+        const t = appState.tracks[u.id];
+        total += u.vocab.length + u.checks.length;
+        earned += t.matched.length + t.checkSolved.length;
+      }
+      return total ? Math.round((earned / total) * 100) : 0;
+    }
+
+    function renderAll() {
+      document.body.classList.toggle("show-jp", appState.showJp);
+      const jpBtn = document.getElementById("jp-hint-toggle");
+      const jpState = document.getElementById("jp-toggle-state");
+      jpBtn.setAttribute("aria-pressed", appState.showJp ? "true" : "false");
+      jpState.textContent = appState.showJp ? "ON" : "OFF";
+
+      const panelsHost = document.getElementById("tab-panels");
+      panelsHost.innerHTML = "";
+
+      UNITS.forEach((u, idx) => {
+        const sec = document.createElement("section");
+        sec.id = `panel-${u.id}`;
+        sec.setAttribute("role", "tabpanel");
+        sec.setAttribute("aria-labelledby", `tab-${u.id}`);
+        sec.className = "tab-panel";
+        if (activeTab !== idx) sec.hidden = true;
+        sec.appendChild(buildUnitPanel(u, idx));
+        panelsHost.appendChild(sec);
+      });
+
+      const subSec = document.createElement("section");
+      subSec.id = "panel-submit";
+      subSec.setAttribute("role", "tabpanel");
+      subSec.setAttribute("aria-labelledby", "tab-submit");
+      subSec.className = "tab-panel";
+      if (activeTab !== 3) subSec.hidden = true;
+      subSec.appendChild(buildSubmitPanel());
+      panelsHost.appendChild(subSec);
+
+      syncHeaderStats();
+    }
+
+    function syncHeaderStats() {
+      const pct = calcMastery();
+      const pill = document.getElementById("mastery-pill");
+      if (pill) pill.textContent = `${pct}%`;
+
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        const selected = idx === activeTab;
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.tabIndex = selected ? 0 : -1;
+        const chk = btn.querySelector(".tab-check");
+        if (chk) {
+          if (idx < 3) {
+            chk.hidden = !unitComplete(UNITS[idx].id);
+          } else {
+            chk.hidden = !appState.submitted;
+          }
+        }
+      });
+
+      const submitPctBadge = document.getElementById("submit-percent-badge");
+      if (submitPctBadge) {
+        submitPctBadge.textContent = `${pct}%`;
+        submitPctBadge.classList.toggle("done", pct === 100);
+      }
+      const bar = document.getElementById("mastery-bar-fill");
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function buildUnitPanel(u, idx) {
+      const t = appState.tracks[u.id];
+      const stack = document.createElement("div");
+      stack.className = "panel-stack";
+
+      /* --- STEP 1: LISTEN FIRST --- */
+      const hero = document.createElement("div");
+      hero.className = "listen-hero";
+
+      const fig = document.createElement("figure");
+      fig.className = "scene-figure";
+      const img = document.createElement("img");
+      img.src = u.img;
+      img.alt = u.imgAlt;
+      fig.appendChild(img);
+      hero.appendChild(fig);
+
+      const player = document.createElement("div");
+      player.className = "player-card";
+
+      const headInfo = document.createElement("div");
+      headInfo.innerHTML = `
+        <span class="kicker">${u.kicker}</span>
+        <h2 class="player-title">${u.title}</h2>
+        <p class="player-sub">${u.sub}</p>
+      `;
+      player.appendChild(headInfo);
+
+      const audioEl = document.createElement("audio");
+      audioEl.className = "track-audio";
+      audioEl.controls = true;
+      audioEl.preload = "metadata";
+      audioEl.src = u.audio;
+      audioEl.playbackRate = t.speed;
+      player.appendChild(audioEl);
+
+      const ctrlRow = document.createElement("div");
+      ctrlRow.className = "player-controls";
+
+      const speedGrp = document.createElement("div");
+      speedGrp.className = "speed-group";
+      speedGrp.setAttribute("role", "group");
+      speedGrp.setAttribute("aria-label", "Audio speed");
+      [0.85, 1, 1.15].forEach((spd) => {
+        const sb = document.createElement("button");
+        sb.type = "button";
+        sb.className = "seg-btn";
+        sb.textContent = spd === 1 ? "1.0x" : `${spd}x`;
+        sb.setAttribute("aria-pressed", t.speed === spd ? "true" : "false");
+        sb.addEventListener("click", () => {
+          t.speed = spd;
+          audioEl.playbackRate = spd;
+          saveState();
+          speedGrp.querySelectorAll(".seg-btn").forEach((b) => b.setAttribute("aria-pressed", b === sb ? "true" : "false"));
+        });
+        speedGrp.appendChild(sb);
+      });
+      ctrlRow.appendChild(speedGrp);
+
+      const scriptBox = document.createElement("div");
+      scriptBox.className = "script-box";
+      scriptBox.hidden = !t.scriptOpen;
+      scriptBox.innerHTML = u.scriptHtml;
+
+      const scriptBtn = document.createElement("button");
+      scriptBtn.type = "button";
+      scriptBtn.className = "btn-ghost-dark";
+      scriptBtn.setAttribute("aria-pressed", t.scriptOpen ? "true" : "false");
+      scriptBtn.textContent = t.scriptOpen ? "🙈 Hide Script" : "📄 Show Script";
+      scriptBtn.addEventListener("click", () => {
+        t.scriptOpen = !t.scriptOpen;
+        scriptBox.hidden = !t.scriptOpen;
+        scriptBtn.setAttribute("aria-pressed", t.scriptOpen ? "true" : "false");
+        scriptBtn.textContent = t.scriptOpen ? "🙈 Hide Script" : "📄 Show Script";
+        saveState();
+      });
+      ctrlRow.appendChild(scriptBtn);
+      player.appendChild(ctrlRow);
+      hero.appendChild(player);
+      stack.appendChild(hero);
+      stack.appendChild(scriptBox);
+
+      /* --- STEP 2: MATCH PHRASE TO MEANING --- */
+      const matchCard = document.createElement("section");
+      matchCard.className = "section-card";
+      matchCard.setAttribute("aria-label", "Match Phrase to Meaning");
+
+      let selectedLeft = null;
+      let selectedRight = null;
+
+      const mHead = document.createElement("div");
+      mHead.className = "section-head";
+      mHead.innerHTML = `
+        <div>
+          <span class="kicker">Step 2 · Interactive Matching</span>
+          <h2 class="section-title">Match Phrase to Meaning</h2>
+          <p class="section-lead">Tap 🔊 to hear the phrase, then match each English phrase to its meaning.</p>
+          <p class="jp-hint" lang="ja">🔊で発音を聴いて、英語フレーズと意味をペアにしよう。</p>
+        </div>
+      `;
+
+      const mBadges = document.createElement("div");
+      mBadges.className = "head-badges";
+
+      const matchScorePill = document.createElement("span");
+      matchScorePill.className = "score-pill";
+
+      const streakPill = document.createElement("span");
+      streakPill.className = "streak-pill";
+
+      const vocabToggleBtn = document.createElement("button");
+      vocabToggleBtn.type = "button";
+      vocabToggleBtn.className = "btn-subtle";
+      vocabToggleBtn.setAttribute("aria-expanded", t.vocabOpen ? "true" : "false");
+      vocabToggleBtn.textContent = t.vocabOpen ? "Hide All 8 Phrases" : "View All 8 Phrases";
+
+      mBadges.appendChild(streakPill);
+      mBadges.appendChild(matchScorePill);
+      mBadges.appendChild(vocabToggleBtn);
+      mHead.appendChild(mBadges);
+      matchCard.appendChild(mHead);
+
+      const roundBar = document.createElement("div");
+      roundBar.className = "round-bar";
+      const roundLabel = document.createElement("span");
+      const resetMatchBtn = document.createElement("button");
+      resetMatchBtn.type = "button";
+      resetMatchBtn.className = "btn-subtle";
+      resetMatchBtn.textContent = "↻ Play Again";
+      roundBar.appendChild(roundLabel);
+      roundBar.appendChild(resetMatchBtn);
+      matchCard.appendChild(roundBar);
+
+      const matchBoard = document.createElement("div");
+      matchBoard.className = "match-board";
+      matchCard.appendChild(matchBoard);
+
+      const matchFeedback = document.createElement("div");
+      matchFeedback.className = "feedback-banner";
+      matchFeedback.hidden = true;
+      matchCard.appendChild(matchFeedback);
+
+      const celebrateStrip = document.createElement("div");
+      celebrateStrip.className = "celebrate-strip";
+      celebrateStrip.innerHTML = `
+        <div class="celebrate-left">
+          <img src="stickers/prof-david-celebrate.png" alt="David celebrating" class="celebrate-avatar" />
+          <div>
+            <p class="celebrate-title">8 / 8 Matched!</p>
+            <p class="celebrate-sub">Nice work. Review all 8 key phrases below anytime or jump to the Listening Check.</p>
+          </div>
+        </div>
+      `;
+      matchCard.appendChild(celebrateStrip);
+
+      const vocabReview = document.createElement("div");
+      vocabReview.className = "vocab-review";
+      vocabReview.hidden = !t.vocabOpen;
+      const vGrid = document.createElement("div");
+      vGrid.className = "vocab-grid";
+      u.vocab.forEach((v) => {
+        const vc = document.createElement("div");
+        vc.className = "vocab-card";
+        const top = document.createElement("div");
+        top.className = "vocab-card-top";
+        const term = document.createElement("span");
+        term.className = "vocab-term";
+        term.textContent = v.phrase;
+        const sb = document.createElement("button");
+        sb.type = "button";
+        sb.className = "audio-chip-btn";
+        sb.setAttribute("aria-label", `Listen to ${v.phrase}`);
+        sb.textContent = "🔊";
+        sb.addEventListener("click", () => playVocabAudio(v.audio, sb));
+        top.appendChild(term);
+        top.appendChild(sb);
+        vc.appendChild(top);
+
+        const mean = document.createElement("div");
+        mean.className = "vocab-meaning";
+        mean.textContent = v.en;
+        vc.appendChild(mean);
+
+        const jp = document.createElement("p");
+        jp.className = "jp-hint";
+        jp.lang = "ja";
+        jp.textContent = v.jp;
+        vc.appendChild(jp);
+
+        const ex = document.createElement("div");
+        ex.className = "vocab-ex";
+        ex.textContent = v.ex;
+        vc.appendChild(ex);
+
+        vGrid.appendChild(vc);
+      });
+      vocabReview.appendChild(vGrid);
+      matchCard.appendChild(vocabReview);
+
+      vocabToggleBtn.addEventListener("click", () => {
+        t.vocabOpen = !t.vocabOpen;
+        vocabReview.hidden = !t.vocabOpen;
+        vocabToggleBtn.setAttribute("aria-expanded", t.vocabOpen ? "true" : "false");
+        vocabToggleBtn.textContent = t.vocabOpen ? "Hide All 8 Phrases" : "View All 8 Phrases";
+        saveState();
+      });
+
+      function renderMatchStage() {
+        const matchedCount = t.matched.length;
+        const allDone = matchedCount >= u.vocab.length;
+        matchScorePill.textContent = `${matchedCount} / ${u.vocab.length}`;
+        matchScorePill.classList.toggle("done", allDone);
+        streakPill.textContent = `🔥 Streak: ${t.streak}`;
+
+        if (allDone) {
+          roundLabel.textContent = "Round 2 / 2 Complete";
+          matchBoard.hidden = true;
+          celebrateStrip.hidden = false;
+          if (!t.matchAllDone) {
+            t.matchAllDone = true;
+            t.vocabOpen = true;
+            vocabReview.hidden = false;
+            vocabToggleBtn.setAttribute("aria-expanded", "true");
+            vocabToggleBtn.textContent = "Hide All 8 Phrases";
+            saveState();
+          }
+          syncHeaderStats();
+          return;
+        }
+
+        celebrateStrip.hidden = true;
+        matchBoard.hidden = false;
+
+        const rIdx = t.round === 1 ? 1 : 0;
+        roundLabel.textContent = `Round ${rIdx + 1} / 2 · Tap a phrase, then its meaning`;
+        const roundSpec = t.roundOrder[rIdx];
+
+        matchBoard.innerHTML = "";
+        const leftCol = document.createElement("div");
+        leftCol.className = "match-col";
+        leftCol.innerHTML = `<span class="match-col-label">Phrase (Tap 🔊 to hear)</span>`;
+
+        const rightCol = document.createElement("div");
+        rightCol.className = "match-col";
+        rightCol.innerHTML = `<span class="match-col-label">Meaning</span>`;
+
+        roundSpec.left.forEach((vIdx) => {
+          const item = u.vocab[vIdx];
+          const isMatched = t.matched.includes(vIdx);
+          const row = document.createElement("div");
+          row.className = "match-row";
+
+          const audioBtn = document.createElement("button");
+          audioBtn.type = "button";
+          audioBtn.className = "audio-chip-btn";
+          audioBtn.setAttribute("aria-label", `Listen to ${item.phrase}`);
+          audioBtn.textContent = "🔊";
+          audioBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            playVocabAudio(item.audio, audioBtn);
+          });
+
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "match-tile";
+          if (isMatched) {
+            tile.classList.add("matched");
+            tile.disabled = true;
+          }
+          if (selectedLeft === vIdx) tile.classList.add("selected");
+          tile.textContent = item.phrase;
+          tile.addEventListener("click", () => {
+            if (isMatched) return;
+            selectedLeft = selectedLeft === vIdx ? null : vIdx;
+            matchFeedback.hidden = true;
+            tryCheckPair();
+          });
+
+          row.appendChild(audioBtn);
+          row.appendChild(tile);
+          leftCol.appendChild(row);
+        });
+
+        roundSpec.right.forEach((vIdx) => {
+          const item = u.vocab[vIdx];
+          const isMatched = t.matched.includes(vIdx);
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "match-tile meaning-tile";
+          if (isMatched) {
+            tile.classList.add("matched");
+            tile.disabled = true;
+          }
+          if (selectedRight === vIdx) tile.classList.add("selected");
+
+          const enSpan = document.createElement("span");
+          enSpan.textContent = item.en;
+          tile.appendChild(enSpan);
+
+          const jpHint = document.createElement("span");
+          jpHint.className = "jp-hint";
+          jpHint.lang = "ja";
+          jpHint.textContent = item.jp;
+          tile.appendChild(jpHint);
+
+          tile.addEventListener("click", () => {
+            if (isMatched) return;
+            selectedRight = selectedRight === vIdx ? null : vIdx;
+            matchFeedback.hidden = true;
+            tryCheckPair();
+          });
+
+          rightCol.appendChild(tile);
+        });
+
+        matchBoard.appendChild(leftCol);
+        matchBoard.appendChild(rightCol);
+        syncHeaderStats();
+      }
+
+      function tryCheckPair() {
+        if (selectedLeft === null || selectedRight === null) {
+          renderMatchStage();
+          return;
+        }
+        const phraseItem = u.vocab[selectedLeft];
+        if (selectedLeft === selectedRight) {
+          t.matched.push(selectedLeft);
+          t.streak += 1;
+          playVocabAudio(phraseItem.audio, null);
+          matchFeedback.className = "feedback-banner ok";
+          matchFeedback.innerHTML = `<strong>✓ Matched!</strong> &ldquo;${phraseItem.phrase}&rdquo; = ${phraseItem.en}.`;
+          matchFeedback.hidden = false;
+          announce(`Matched ${phraseItem.phrase}`);
+
+          selectedLeft = null;
+          selectedRight = null;
+
+          const r0Done = t.roundOrder[0].left.every((vIdx) => t.matched.includes(vIdx));
+          if (t.round === 0 && r0Done && t.matched.length < u.vocab.length) {
+            t.round = 1;
+          }
+          saveState();
+          renderMatchStage();
+        } else {
+          t.streak = 0;
+          saveState();
+          matchFeedback.className = "feedback-banner bad";
+          matchFeedback.innerHTML = `
+            <strong>Not a match yet.</strong> Focus on <em>&ldquo;${phraseItem.phrase}&rdquo;</em>: ${phraseItem.clue}
+            <span class="jp-hint" lang="ja">${phraseItem.clueJp}</span>
+          `;
+          matchFeedback.hidden = false;
+          selectedLeft = null;
+          selectedRight = null;
+          renderMatchStage();
+        }
+      }
+
+      resetMatchBtn.addEventListener("click", () => {
+        t.matched = [];
+        t.round = 0;
+        t.streak = 0;
+        t.matchAllDone = false;
+        t.roundOrder = buildShuffledRounds(u);
+        selectedLeft = null;
+        selectedRight = null;
+        matchFeedback.hidden = true;
+        saveState();
+        renderMatchStage();
+      });
+
+      renderMatchStage();
+      stack.appendChild(matchCard);
+
+      /* --- STEP 3: LISTENING CHECK + FILL IN THE BLANK --- */
+      const checkCard = document.createElement("section");
+      checkCard.className = "section-card";
+      checkCard.setAttribute("aria-label", "Listening Check");
+
+      const cHead = document.createElement("div");
+      cHead.className = "section-head";
+      cHead.innerHTML = `
+        <div>
+          <span class="kicker">Step 3 · Listening Check &amp; Phrases</span>
+          <h2 class="section-title">Check Your Understanding</h2>
+          <p class="section-lead">Answer all 5 items. If you miss one, read the clue and try again!</p>
+          <p class="jp-hint" lang="ja">5問すべて解いてみよう。間違えてもヒントを読んで再挑戦できます。</p>
+        </div>
+      `;
+      const checkPill = document.createElement("span");
+      checkPill.className = "score-pill";
+      cHead.appendChild(checkPill);
+      checkCard.appendChild(cHead);
+
+      const qList = document.createElement("div");
+      qList.className = "quiz-list";
+
+      function updateCheckPill() {
+        const solvedCount = t.checkSolved.length;
+        checkPill.textContent = `${solvedCount} / ${u.checks.length}`;
+        checkPill.classList.toggle("done", solvedCount >= u.checks.length);
+        syncHeaderStats();
+      }
+
+      u.checks.forEach((chk, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        const isSolved = t.checkSolved.includes(qIdx);
+        if (isSolved) card.classList.add("solved");
+
+        const top = document.createElement("div");
+        top.className = "q-top";
+        const typeEl = document.createElement("span");
+        typeEl.className = "q-type";
+        typeEl.textContent = chk.type === "fitb" ? "Fill in the Blank" : "Comprehension Check";
+        top.appendChild(typeEl);
+        card.appendChild(top);
+
+        const promptEl = document.createElement("p");
+        promptEl.className = "q-prompt";
+        promptEl.textContent = chk.prompt;
+        card.appendChild(promptEl);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = chk.type === "fitb" ? "q-opts fitb-opts" : "q-opts";
+
+        const fb = document.createElement("div");
+        fb.className = "feedback-banner";
+        fb.hidden = true;
+
+        function showFeedback(isRight, optIdx) {
+          if (isRight) {
+            fb.className = "feedback-banner ok";
+            fb.innerHTML = `
+              <strong>✓ Correct!</strong> ${chk.exp}
+              <span class="jp-hint" lang="ja">${chk.expJp}</span>
+            `;
+          } else {
+            fb.className = "feedback-banner bad";
+            const hint = chk.wrongHints[optIdx] || "Listen again and look for the exact clue.";
+            const hintJp = (chk.wrongHintsJp && chk.wrongHintsJp[optIdx]) || "";
+            fb.innerHTML = `
+              <strong>Try again:</strong> ${hint}
+              <span class="jp-hint" lang="ja">${hintJp}</span>
+            `;
+          }
+          fb.hidden = false;
+        }
+
+        chk.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = optText;
+
+          if (isSolved) {
+            btn.disabled = true;
+            if (oIdx === chk.ans) btn.classList.add("picked-right");
+          } else if (t.checkLastPick[qIdx] === oIdx) {
+            btn.classList.add("picked-wrong");
+          }
+
+          btn.addEventListener("click", () => {
+            if (t.checkSolved.includes(qIdx)) return;
+            if (oIdx === chk.ans) {
+              t.checkSolved.push(qIdx);
+              delete t.checkLastPick[qIdx];
+              card.classList.add("solved");
+              optsWrap.querySelectorAll(".opt-btn").forEach((ob, oi) => {
+                ob.disabled = true;
+                ob.classList.remove("picked-wrong");
+                if (oi === chk.ans) ob.classList.add("picked-right");
+              });
+              showFeedback(true, oIdx);
+              announce("Correct answer");
+            } else {
+              t.checkLastPick[qIdx] = oIdx;
+              optsWrap.querySelectorAll(".opt-btn").forEach((ob) => ob.classList.remove("picked-wrong"));
+              btn.classList.add("picked-wrong");
+              showFeedback(false, oIdx);
+              announce("Not quite, try again");
+            }
+            saveState();
+            updateCheckPill();
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(fb);
+
+        if (isSolved) {
+          showFeedback(true, chk.ans);
+        } else if (typeof t.checkLastPick[qIdx] === "number") {
+          showFeedback(false, t.checkLastPick[qIdx]);
+        }
+
+        qList.appendChild(card);
+      });
+
+      updateCheckPill();
+      checkCard.appendChild(qList);
+      stack.appendChild(checkCard);
+
+      const footer = document.createElement("div");
+      footer.className = "panel-footer";
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "btn-duo btn-duo-blue";
+      nextBtn.textContent = u.nextLabel;
+      nextBtn.addEventListener("click", () => switchTab(idx + 1));
+      footer.appendChild(nextBtn);
+      stack.appendChild(footer);
+
+      return stack;
+    }
+
+    function buildSubmitPanel() {
+      const stack = document.createElement("div");
+      stack.className = "panel-stack";
+
+      const card = document.createElement("section");
+      card.className = "section-card";
+
+      const pct = calcMastery();
+      const head = document.createElement("div");
+      head.className = "section-head";
+      head.innerHTML = `
+        <div>
+          <span class="kicker">Completion Credit</span>
+          <h2 class="section-title">Submit Your Score to David</h2>
+          <p class="section-lead">Complete the 6 parts across Tabs 1–3, then send or copy your receipt for Padlet / class credit.</p>
+          <p class="jp-hint" lang="ja">タブ1〜3の6つの課題を完了して、名前と学籍番号を入力して提出しよう。</p>
+        </div>
+        <span id="submit-percent-badge" class="score-pill ${pct === 100 ? "done" : ""}">${pct}%</span>
+      `;
+      card.appendChild(head);
+
+      const track = document.createElement("div");
+      track.className = "mastery-track";
+      track.innerHTML = `<div id="mastery-bar-fill" class="mastery-bar-fill" style="width:${pct}%"></div>`;
+      card.appendChild(track);
+
+      const mGrid = document.createElement("div");
+      mGrid.className = "milestone-grid";
+
+      UNITS.forEach((u, idx) => {
+        const t = appState.tracks[u.id];
+
+        const m1 = document.createElement("button");
+        m1.type = "button";
+        const m1Done = t.matched.length >= u.vocab.length;
+        m1.className = `milestone-item ${m1Done ? "done" : ""}`;
+        m1.innerHTML = `
+          <span class="milestone-label">${idx + 1}A. ${u.tabLabel}: Phrase Match</span>
+          <span class="milestone-status">${m1Done ? "✓ Done" : `${t.matched.length} / ${u.vocab.length}`}</span>
+        `;
+        m1.addEventListener("click", () => switchTab(idx));
+        mGrid.appendChild(m1);
+
+        const m2 = document.createElement("button");
+        m2.type = "button";
+        const m2Done = t.checkSolved.length >= u.checks.length;
+        m2.className = `milestone-item ${m2Done ? "done" : ""}`;
+        m2.innerHTML = `
+          <span class="milestone-label">${idx + 1}B. ${u.tabLabel}: Listening Check</span>
+          <span class="milestone-status">${m2Done ? "✓ Done" : `${t.checkSolved.length} / ${u.checks.length}`}</span>
+        `;
+        m2.addEventListener("click", () => switchTab(idx));
+        mGrid.appendChild(m2);
+      });
+      card.appendChild(mGrid);
+
+      const form = document.createElement("form");
+      form.noValidate = true;
+      form.innerHTML = `
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="stu-name" class="field-label">Full Name *</label>
+            <input id="stu-name" class="field-input" type="text" placeholder="e.g. Yui Tanaka" value="${escapeAttr(appState.student.name)}" required />
+          </div>
+          <div class="field-group">
+            <label for="stu-id" class="field-label">Student ID *</label>
+            <input id="stu-id" class="field-input" type="text" placeholder="e.g. KGU-2026-042" value="${escapeAttr(appState.student.id)}" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="stu-share" class="field-label">One sentence to share in class (optional)</label>
+          <input id="stu-share" class="field-input" type="text" placeholder="e.g. Ordering coffee caught me off guard at first, but now it is no big deal!" value="${escapeAttr(appState.student.share)}" />
+        </div>
+      `;
+
+      const errBanner = document.createElement("div");
+      errBanner.className = "feedback-banner bad";
+      errBanner.hidden = true;
+      form.appendChild(errBanner);
+
+      const submitBtn = document.createElement("button");
+      submitBtn.type = "submit";
+      submitBtn.className = "btn-duo btn-duo-green";
+      submitBtn.textContent = "✓ Generate Submission Receipt";
+      form.appendChild(submitBtn);
+
+      const receiptCard = document.createElement("div");
+      receiptCard.className = "receipt-card";
+      receiptCard.hidden = !appState.submitted;
+
+      function renderReceipt() {
+        const name = appState.student.name || "Student";
+        const sid = appState.student.id || "N/A";
+        const totalMatch = UNITS.reduce((acc, u) => acc + appState.tracks[u.id].matched.length, 0);
+        const totalCheck = UNITS.reduce((acc, u) => acc + appState.tracks[u.id].checkSolved.length, 0);
+        const curPct = calcMastery();
+        const shareTxt = appState.student.share ? ` • Sentence: "${appState.student.share}"` : "";
+        const receiptText = `David's English Class Listening Practice | ${name} (${sid}) | Progress: ${curPct}% | Phrase Match: ${totalMatch}/24 | Checks: ${totalCheck}/15 | ${appState.submittedAt}${shareTxt}`;
+
+        receiptCard.innerHTML = `
+          <div class="receipt-top">
+            <img src="stickers/prof-david-bravo.png" alt="David giving thumbs up" class="receipt-avatar" />
+            <div>
+              <span class="receipt-badge">✓ Recorded for Class</span>
+              <h3 class="receipt-title">${escapeHtml(name)} (${escapeHtml(sid)}) · ${curPct}% Complete</h3>
+              <p class="receipt-meta">Phrase Match: ${totalMatch}/24 &bull; Listening Checks: ${totalCheck}/15 &bull; ${escapeHtml(appState.submittedAt)}</p>
+              ${appState.student.share ? `<p class="receipt-meta"><strong>Class Sentence:</strong> &ldquo;${escapeHtml(appState.student.share)}&rdquo;</p>` : ""}
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="copy-receipt-btn" class="btn-duo btn-duo-blue">📋 Copy Receipt for Padlet</button>
+            <a id="email-receipt-btn" class="btn-duo btn-duo-ghost" style="text-decoration:none;" href="mailto:davidgoeb@gmail.com?subject=${encodeURIComponent(`Listening Practice: ${name} (${sid})`)}&body=${encodeURIComponent(receiptText)}">✉️ Email to David</a>
+            <span id="copy-status" class="copy-status"></span>
+          </div>
+        `;
+        receiptCard.hidden = false;
+
+        const copyBtn = receiptCard.querySelector("#copy-receipt-btn");
+        const statusEl = receiptCard.querySelector("#copy-status");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(receiptText).then(() => {
+                statusEl.textContent = "Copied! Paste onto Padlet.";
+              }).catch(() => {
+                statusEl.textContent = "Copy ready above.";
+              });
+            } else {
+              statusEl.textContent = receiptText;
+            }
+          });
+        }
+      }
+
+      if (appState.submitted) renderReceipt();
+
+      form.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const nameVal = form.querySelector("#stu-name").value.trim();
+        const idVal = form.querySelector("#stu-id").value.trim();
+        const shareVal = form.querySelector("#stu-share").value.trim();
+        appState.student = { name: nameVal, id: idVal, share: shareVal };
+
+        if (!nameVal || !idVal) {
+          errBanner.textContent = "Please enter your Full Name and Student ID before submitting.";
+          errBanner.hidden = false;
+          saveState();
+          return;
+        }
+        errBanner.hidden = true;
+        appState.submitted = true;
+        appState.submittedAt = new Date().toLocaleString();
+        saveState();
+        renderReceipt();
+        syncHeaderStats();
+        announce("Submission receipt generated");
+      });
+
+      card.appendChild(form);
+      card.appendChild(receiptCard);
+
+      const footRow = document.createElement("div");
+      footRow.style.display = "flex";
+      footRow.style.justifyContent = "space-between";
+      footRow.style.alignItems = "center";
+      footRow.style.paddingTop = "6px";
+      footRow.innerHTML = `<span style="font-size:0.78rem;color:var(--ink-muted);">University Listening Practice · CEFR B1+</span>`;
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "reset-btn";
+      resetBtn.textContent = "Reset All Progress";
+      resetBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        const fresh = loadState();
+        Object.assign(appState, fresh);
+        switchTab(0);
+        renderAll();
+      });
+      footRow.appendChild(resetBtn);
+      card.appendChild(footRow);
+
+      stack.appendChild(card);
+      return stack;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(s) {
+      return escapeHtml(s);
+    }
+
+    function switchTab(idx) {
+      activeTab = Math.max(0, Math.min(3, idx));
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("jp-hint-toggle").addEventListener("click", () => {
+      appState.showJp = !appState.showJp;
+      document.body.classList.toggle("show-jp", appState.showJp);
+      const btn = document.getElementById("jp-hint-toggle");
+      const st = document.getElementById("jp-toggle-state");
+      btn.setAttribute("aria-pressed", appState.showJp ? "true" : "false");
+      st.textContent = appState.showJp ? "ON" : "OFF";
+      saveState();
+    });
+
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => switchTab(idx));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = (idx + 1) % tabBtns.length;
+          switchTab(next);
+          document.querySelectorAll(".tab-btn")[next].focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = (idx - 1 + tabBtns.length) % tabBtns.length;
+          switchTab(prev);
+          document.querySelectorAll(".tab-btn")[prev].focus();
+        }
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
