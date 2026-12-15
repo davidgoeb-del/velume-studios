@@ -335,6 +335,18 @@
       gap: 8px;
     }
 
+    .player-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-rewind.flashed {
+      background: rgba(59, 130, 246, 0.35);
+      border-color: var(--blue);
+    }
+
     .speed-group {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.08);
@@ -406,6 +418,82 @@
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 5px;
+    }
+
+    button.hl-tap {
+      display: inline;
+      font: inherit;
+      font-weight: 700;
+      line-height: inherit;
+      border: none;
+      border-bottom: 2px dotted currentColor;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.15s, background-color 0.15s;
+    }
+
+    button.hl-tap:hover {
+      filter: brightness(0.96);
+    }
+
+    button.hl-tap.active,
+    button.hl-tap.playing {
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+
+    .script-preview {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-tint);
+      border: 1.5px solid var(--blue-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .script-preview[hidden] { display: none; }
+
+    .script-preview-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .script-preview-phrase {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+    }
+
+    .script-preview-en {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .script-preview-jp {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .script-preview-close {
+      min-width: 32px;
+      min-height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--slate);
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .script-preview-close:hover {
+      background: rgba(15, 23, 42, 0.08);
     }
 
     /* Section Card Wrapper */
@@ -1015,8 +1103,13 @@
       .jp-toggle-btn,
       .seg-btn,
       .btn-ghost-dark,
-      .btn-subtle {
+      .btn-subtle,
+      .script-preview-close {
         min-height: 40px;
+      }
+
+      .script-preview-close {
+        min-width: 40px;
       }
 
       .panel-footer .btn-duo {
@@ -1131,10 +1224,11 @@
         audio: "audio/main_story.mp3",
         nextLabel: "Next: Listening for Info →",
         scriptHtml: `
-          <p>During my first week studying abroad in the U.S., I walked into a small <span class="hl">neighborhood</span> coffee shop before my morning class. The barista looked up, smiled, and said, &ldquo;Hey there! How&rsquo;s it going? What can I get <span class="cs">for ya</span>?&rdquo;</p>
-          <p>Honestly, it completely <span class="hl">caught me off guard</span>. In my textbooks, &ldquo;How are you?&rdquo; was always a real question, so I <span class="cs">kinda</span> <span class="hl">froze up</span> trying to think of a <span class="hl">proper answer</span> about my week. <span class="hl">Meanwhile</span>, there were three people waiting behind me in line!</p>
-          <p>I <span class="hl">ended up</span> just smiling and saying, &ldquo;Good, thanks! Just a medium iced latte.&rdquo; The barista laughed warmly and said, &ldquo;Awesome, coming right up.&rdquo; Later, my American roommate told me it was <span class="hl">no big deal</span>. In the U.S., &ldquo;How&rsquo;s it going?&rdquo; at a counter is really just a friendly way to say hello. You can just say, &ldquo;Good, thanks!&rdquo; or &ldquo;Pretty good, how about you?&rdquo; Once I understood that, ordering coffee became my favorite part of the morning.</p>
-          <p class="script-legend"><strong>Blue</strong> = natural fast speech (<em>kind of &rarr; kinda</em>, <em>for you &rarr; for ya</em>) &bull; <strong>Amber</strong> = key phrase</p>
+          <p>During my first week studying abroad in the U.S., I walked into a small <span class="hl" data-vocab="neighborhood">neighborhood</span> coffee shop before my morning class. The barista looked up, smiled, and said, &ldquo;Hey there! How&rsquo;s it going? What can I get <span class="cs" data-vocab="for_ya">for ya</span>?&rdquo;</p>
+          <p>Honestly, it completely <span class="hl" data-vocab="caught_off_guard">caught me off guard</span>. In my textbooks, &ldquo;How are you?&rdquo; was always a real question, so I <span class="cs" data-vocab="kinda_froze_up">kinda</span> <span class="hl" data-vocab="kinda_froze_up">froze up</span> trying to think of a <span class="hl" data-vocab="proper_answer">proper answer</span> about my week. <span class="hl" data-vocab="meanwhile">Meanwhile</span>, there were three people waiting behind me in line!</p>
+          <p>I <span class="hl" data-vocab="ended_up">ended up</span> just smiling and saying, &ldquo;Good, thanks! Just a medium iced latte.&rdquo; The barista laughed warmly and said, &ldquo;Awesome, coming right up.&rdquo; Later, my American roommate told me it was <span class="hl" data-vocab="no_big_deal">no big deal</span>. In the U.S., &ldquo;How&rsquo;s it going?&rdquo; at a counter is really just a friendly way to say hello. You can just say, &ldquo;Good, thanks!&rdquo; or &ldquo;Pretty good, how about you?&rdquo; Once I understood that, ordering coffee became my favorite part of the morning.</p>
+          <p class="script-legend"><strong>Blue</strong> = natural fast speech (<em>kind of &rarr; kinda</em>, <em>for you &rarr; for ya</em>) &bull; <strong>Amber</strong> = key phrase &bull; Tap any highlighted phrase to hear it and see its meaning.</p>
+          <p class="jp-hint script-legend" lang="ja" style="margin-top:4px;">ハイライトされた表現をタップすると音声と意味が見られます。</p>
         `,
         vocab: [
           {
@@ -1334,9 +1428,11 @@
         audio: "audio/4th_of_july.mp3",
         nextLabel: "Next: Listening to Instructions →",
         scriptHtml: `
-          <p>Every year on July fourth, the night sky across America lights up with <span class="hl">fireworks</span>. It&rsquo;s Independence Day, America&rsquo;s birthday. Back in the 1770s, Britain ruled the thirteen American <span class="hl">colonies</span> and charged high <span class="hl">taxes</span>. The problem? Americans <span class="hl">had no voice</span> in the British government.</p>
-          <p>So on July fourth, 1776, American leaders <span class="hl">declared independence</span> and <span class="hl">broke away from</span> Britain. Britain didn&rsquo;t just let them go. Americans <span class="hl">fought a long, tough war</span>, the Revolutionary War, to win their freedom.</p>
-          <p>Today, July fourth feels a bit like a big summer matsuri. Families grill burgers, watch parades, and <span class="hl">hang out</span> together under the fireworks. If you&rsquo;re in the U.S. in July, go check it out!</p>
+          <p>Every year on July fourth, the night sky across America lights up with <span class="hl" data-vocab="fireworks">fireworks</span>. It&rsquo;s Independence Day, America&rsquo;s birthday. Back in the 1770s, Britain ruled the thirteen American <span class="hl" data-vocab="colonies">colonies</span> and charged high <span class="hl" data-vocab="taxes">taxes</span>. The problem? Americans <span class="hl" data-vocab="had_no_voice">had no voice</span> in the British government.</p>
+          <p>So on July fourth, 1776, American leaders <span class="hl" data-vocab="declared_independence">declared independence</span> and <span class="hl" data-vocab="broke_away_from">broke away from</span> Britain. Britain didn&rsquo;t just let them go. Americans <span class="hl" data-vocab="fought_a_tough_war">fought a long, tough war</span>, the Revolutionary War, to win their freedom.</p>
+          <p>Today, July fourth feels a bit like a big summer matsuri. Families grill burgers, watch parades, and <span class="hl" data-vocab="hang_out">hang out</span> together under the fireworks. If you&rsquo;re in the U.S. in July, go check it out!</p>
+          <p class="script-legend">Tap any highlighted phrase to hear it and see its meaning.</p>
+          <p class="jp-hint script-legend" lang="ja" style="margin-top:4px;">ハイライトされた表現をタップすると音声と意味が見られます。</p>
         `,
         vocab: [
           {
@@ -1536,9 +1632,11 @@
         audio: "audio/how_to_tip.mp3",
         nextLabel: "Next: Submit Score →",
         scriptHtml: `
-          <p>For a lot of Japanese students, tipping in America is the <span class="hl">weirdest</span> part of <span class="hl">eating out</span>. In Japan, leaving extra money on the table feels strange. In the U.S., it&rsquo;s how <span class="hl">servers</span> actually <span class="hl">make their living</span>.</p>
-          <p>Here&rsquo;s the <span class="hl">cheat code</span> so you don&rsquo;t <span class="hl">stress out</span>. At a sit-down restaurant, wait for the bill, check the <span class="hl">subtotal</span> before tax, and add around 18 to 20 percent for good service. If you&rsquo;re paying by card, the screen usually gives you easy percentage buttons.</p>
-          <p>At a coffee shop, tipping is <span class="hl">totally optional</span>. Drop a dollar in the jar if you feel like it, or just <span class="hl">skip it</span>. <span class="hl">No big deal</span>!</p>
+          <p>For a lot of Japanese students, tipping in America is the <span class="hl" data-vocab="weirdest">weirdest</span> part of <span class="hl" data-vocab="eating_out">eating out</span>. In Japan, leaving extra money on the table feels strange. In the U.S., it&rsquo;s how <span class="hl" data-vocab="servers">servers</span> actually <span class="hl" data-vocab="make_a_living">make their living</span>.</p>
+          <p>Here&rsquo;s the <span class="hl" data-vocab="cheat_code">cheat code</span> so you don&rsquo;t <span class="hl" data-vocab="stress_out">stress out</span>. At a sit-down restaurant, wait for the bill, check the <span class="hl" data-vocab="subtotal">subtotal</span> before tax, and add around 18 to 20 percent for good service. If you&rsquo;re paying by card, the screen usually gives you easy percentage buttons.</p>
+          <p>At a coffee shop, tipping is <span class="hl" data-vocab="totally_optional">totally optional</span>. Drop a dollar in the jar if you feel like it, or just <span class="hl">skip it</span>. <span class="hl">No big deal</span>!</p>
+          <p class="script-legend">Tap any highlighted phrase to hear it and see its meaning.</p>
+          <p class="jp-hint script-legend" lang="ja" style="margin-top:4px;">ハイライトされた表現をタップすると音声と意味が見られます。</p>
         `,
         vocab: [
           {
@@ -1963,6 +2061,71 @@
       scriptBox.hidden = !t.scriptOpen;
       scriptBox.innerHTML = u.scriptHtml;
 
+      const scriptPreview = document.createElement("div");
+      scriptPreview.className = "script-preview";
+      scriptPreview.hidden = true;
+      scriptPreview.setAttribute("role", "region");
+      scriptPreview.setAttribute("aria-label", "Selected phrase meaning");
+      scriptBox.appendChild(scriptPreview);
+
+      let activeScriptVocab = null;
+
+      function openScriptVocab(v, triggerBtn) {
+        activeScriptVocab = v;
+        scriptBox.querySelectorAll(".hl-tap").forEach((b) => {
+          b.classList.toggle("active", b === triggerBtn);
+        });
+        scriptPreview.innerHTML = `
+          <button type="button" class="audio-btn" aria-label="Play ${escapeAttr(v.phrase)}">🔊</button>
+          <div class="script-preview-body">
+            <div class="script-preview-phrase">${escapeHtml(v.phrase)}</div>
+            <p class="script-preview-en">${escapeHtml(v.en)}</p>
+            <p class="script-preview-jp jp-hint" lang="ja">${escapeHtml(v.jp)}</p>
+          </div>
+          <button type="button" class="script-preview-close" aria-label="Close meaning">&times;</button>
+        `;
+        const replayBtn = scriptPreview.querySelector(".audio-btn");
+        replayBtn.addEventListener("click", () => playVocabAudio(v.audio, replayBtn));
+        scriptPreview.querySelector(".script-preview-close").addEventListener("click", () => {
+          scriptPreview.hidden = true;
+          activeScriptVocab = null;
+          scriptBox.querySelectorAll(".hl-tap.active").forEach((b) => b.classList.remove("active"));
+        });
+        scriptPreview.hidden = false;
+        playVocabAudio(v.audio, triggerBtn);
+        announce(`${v.phrase}: ${v.en}`);
+      }
+
+      scriptBox.querySelectorAll("[data-vocab]").forEach((span) => {
+        const vid = span.dataset.vocab;
+        const v = u.vocab.find((x) => x.id === vid);
+        if (!v) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `${span.className} hl-tap`;
+        btn.dataset.vocab = vid;
+        btn.textContent = span.textContent;
+        btn.setAttribute("aria-label", `Hear ${v.phrase} and see meaning`);
+        btn.addEventListener("click", () => openScriptVocab(v, btn));
+        span.replaceWith(btn);
+      });
+
+      const actionsRow = document.createElement("div");
+      actionsRow.className = "player-actions";
+
+      const rewindBtn = document.createElement("button");
+      rewindBtn.type = "button";
+      rewindBtn.className = "btn-ghost-dark btn-rewind";
+      rewindBtn.setAttribute("aria-label", "Rewind 5 seconds");
+      rewindBtn.textContent = "↺ -5s";
+      rewindBtn.addEventListener("click", () => {
+        audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 5);
+        rewindBtn.classList.add("flashed");
+        setTimeout(() => rewindBtn.classList.remove("flashed"), 180);
+        announce("Rewound 5 seconds");
+      });
+      actionsRow.appendChild(rewindBtn);
+
       const scriptBtn = document.createElement("button");
       scriptBtn.type = "button";
       scriptBtn.className = "btn-ghost-dark";
@@ -1975,7 +2138,8 @@
         scriptBtn.textContent = t.scriptOpen ? "🙈 Hide Script" : "📄 Show Script";
         saveState();
       });
-      ctrlRow.appendChild(scriptBtn);
+      actionsRow.appendChild(scriptBtn);
+      ctrlRow.appendChild(actionsRow);
       player.appendChild(ctrlRow);
       hero.appendChild(player);
       stack.appendChild(hero);
