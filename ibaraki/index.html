@@ -164,6 +164,19 @@
   </header>
 
   <main class="wrap">
+    <section class="card">
+      <h2 class="section-title">Warm-Up: Which Way Do You Like to Study?</h2>
+      <p class="section-lead">Tap your favorite way to study and tell your partner why!</p>
+      <div class="jp-note">好きな勉強スタイルを1つタップして、パートナーに理由を話しましょう！</div>
+      <div id="warmupGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+        <button type="button" class="opt-btn" style="padding:8px;text-align:center;" onclick="pickStudy(this,'A. Quiet Library')"><img src="images/study_a.jpg" alt="Quiet Library" style="width:100%;height:88px;object-fit:cover;border-radius:8px;margin-bottom:6px;"><strong>A. Quiet Library</strong></button>
+        <button type="button" class="opt-btn" style="padding:8px;text-align:center;" onclick="pickStudy(this,'B. Busy Cafe')"><img src="images/study_b.jpg" alt="Busy Cafe" style="width:100%;height:88px;object-fit:cover;border-radius:8px;margin-bottom:6px;"><strong>B. Busy Café</strong></button>
+        <button type="button" class="opt-btn" style="padding:8px;text-align:center;" onclick="pickStudy(this,'C. Music + Headphones')"><img src="images/study_c.jpg" alt="Music + Headphones" style="width:100%;height:88px;object-fit:cover;border-radius:8px;margin-bottom:6px;"><strong>C. Headphones</strong></button>
+        <button type="button" class="opt-btn" style="padding:8px;text-align:center;" onclick="pickStudy(this,'D. With a Friend')"><img src="images/study_d.jpg" alt="With a Friend" style="width:100%;height:88px;object-fit:cover;border-radius:8px;margin-bottom:6px;"><strong>D. With a Friend</strong></button>
+      </div>
+      <div id="warmupMsg" class="q-feedback" style="margin-top:8px;"></div>
+    </section>
+
     <section class="hero">
       <div class="hero-eyebrow">Unit 3 • Read &amp; Listen</div>
       <h2>Learning to the Sound of Music?</h2>
@@ -227,6 +240,14 @@
   </main>
 
   <script>
+    function pickStudy(btn, label) {
+      document.querySelectorAll("#warmupGrid button").forEach(b => b.classList.remove("correct"));
+      btn.classList.add("correct");
+      const msg = document.getElementById("warmupMsg");
+      msg.textContent = "Picked: " + label + " — now tell your partner WHY!";
+      msg.style.color = "#438000";
+    }
+
     const vocabData = {
       memory: { en: "the ability to remember things", jp: "記憶力・記憶" },
       certain: { en: "specific, particular", jp: "特定の・ある" },
