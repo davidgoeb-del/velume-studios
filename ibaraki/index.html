@@ -92,7 +92,13 @@
     .progress-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; cursor: pointer; }
     .progress-bar { height: 100%; width: 0%; background: var(--green); transition: width 0.1s linear; }
     .time-row { display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; margin-top: 6px; font-variant-numeric: tabular-nums; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(26, 34, 45, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
     .section-title { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
     .section-lead { margin: 0 0 14px; font-size: 13px; color: var(--ink-muted); }
     .jp-note { display: none; font-size: 12px; color: var(--blue-dark); background: var(--blue-tint); border: 1px solid var(--blue-border); padding: 8px 12px; border-radius: var(--radius-sm); margin-bottom: 12px; }
@@ -224,6 +230,11 @@
       <h2 class="section-title">2. Check Your Understanding</h2>
       <p class="section-lead">Answer these 4 quick questions based on the reading.</p>
       <div class="jp-note">本文の内容に合う答えを4つ選びましょう。</div>
+      <div style="display:grid;gap:8px;margin-bottom:14px;font-size:13px;">
+        <div style="background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #FDE68A;"><strong>🇨🇦 Canada Study:</strong> Quiet, soft music helps vocab (for good memories).</div>
+        <div style="background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #FDE68A;"><strong>🇬🇧🇸🇪 U.K. &amp; Sweden:</strong> Any background music hurts creative problem solving.</div>
+        <div style="background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #FDE68A;"><strong>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Edinburgh Study:</strong> Songs &amp; rhymes help memory through structure and beats.</div>
+      </div>
       <div id="quizWrap"></div>
     </section>
 
@@ -248,12 +259,14 @@
 
     <section class="card">
       <h2 class="section-title">4. Finish &amp; Show David</h2>
-      <p class="section-lead">Tap below when you finish to see your completion card.</p>
+      <p class="section-lead">Write your 2-sentence study plan, then tap below to see your completion card.</p>
+      <textarea id="planInput" rows="3" placeholder="Example: I study best in a quiet place because I need to concentrate. I will use songs to repeat new vocabulary." style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);font:inherit;font-size:15px;margin-bottom:12px;resize:vertical;"></textarea>
       <button class="primary-btn" id="finishBtn" type="button">Complete Lesson Check</button>
       <div class="receipt" id="receipt">
         <img src="stickers/prof-david-celebrate.png" alt="Celebrate" />
         <h3 style="margin:0 0 6px;">Great job today!</h3>
         <p id="receiptText" style="margin:0; font-size:14px;"></p>
+        <p id="receiptPlan" style="margin:8px 0 0; font-size:13px; color:#438000; font-style:italic;"></p>
       </div>
     </section>
   </main>
@@ -287,10 +300,10 @@
     ];
 
     const quizItems = [
-      { q: "1. (Paragraph 2) Quiet background music might help...", opts: ["you learn vocabulary.", "you solve hard math problems.", "students with poor memories."], ans: 0, hint: "Check Paragraph 2 (Canadian study)." },
-      { q: "2. (Paragraph 3) Don't listen to background music...", opts: ["when you sing the alphabet.", "when you want to solve problems.", "when you take a break."], ans: 1, hint: "Check Paragraph 3 (U.K. & Sweden study)." },
-      { q: "3. (Paragraph 4) You can remember information like the alphabet...", opts: ["with noisy, angry music.", "with rhymes and songs.", "by studying in a loud café."], ans: 1, hint: "Check Paragraph 4 (Edinburgh study)." },
-      { q: "4. (Paragraph 5) What is the writer's final study plan?", opts: ["Listen to loud rock music.", "Quiet place for hard info + songs for vocab.", "Never listen to music again."], ans: 1, hint: "Check Paragraph 5." }
+      { q: "1. (Paragraph 2) Quiet background music might help...", opts: ["you learn vocabulary.", "you solve hard math problems.", "students with poor memories."], ans: 0, hint: "Check Paragraph 2 (Canadian study).", why: "Why: The Canadian study showed soft, gentle music helps students with good memories learn vocabulary, while noisy music hurts." },
+      { q: "2. (Paragraph 3) Don't listen to background music...", opts: ["when you sing the alphabet.", "when you want to solve problems.", "when you take a break."], ans: 1, hint: "Check Paragraph 3 (U.K. & Sweden study).", why: "Why: In the U.K. and Sweden study, any background music hurt creative problem solving, even though quiet conversation was OK." },
+      { q: "3. (Paragraph 4) You can remember information like the alphabet...", opts: ["with noisy, angry music.", "with rhymes and songs.", "by studying in a loud café."], ans: 1, hint: "Check Paragraph 4 (Edinburgh study).", why: "Why: It's the structure—repeating sounds and beats (like the ABC song) gives your memory a pattern to hold onto." },
+      { q: "4. (Paragraph 5) What is the writer's final study plan?", opts: ["Listen to loud rock music.", "Quiet place for hard info + songs for vocab.", "Never listen to music again."], ans: 1, hint: "Check Paragraph 5.", why: "Why: A quiet place helps you concentrate on difficult information, and songs/rhymes help you remember new vocabulary." }
     ];
 
     let matchScore = 0, quizScore = 0;
@@ -395,7 +408,7 @@
           card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
           if (oi === item.ans) {
             btn.classList.add("correct");
-            fb.textContent = "Nice! Correct.";
+            fb.textContent = "✓ Correct! " + item.why;
             fb.style.color = "#438000";
             solvedQuiz.add(qi);
           } else {
@@ -415,6 +428,8 @@
     document.getElementById("finishBtn").addEventListener("click", () => {
       const pct = Math.round(((matchScore + quizScore) / totalPoints) * 100);
       document.getElementById("receiptText").textContent = `You scored ${matchScore + quizScore} / ${totalPoints} (${pct}%). Show this screen to David!`;
+      const plan = document.getElementById("planInput").value.trim();
+      document.getElementById("receiptPlan").textContent = plan ? `Your Study Plan: "${plan}"` : "";
       document.getElementById("receipt").classList.add("open");
     });
 
