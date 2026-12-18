@@ -246,15 +246,19 @@
     </section>
 
     <section class="card" style="background:#EFF9FF;border-color:#A5DDFB;">
-      <h2 class="section-title">Bonus: 30-Second Partner Challenge</h2>
-      <p class="section-lead">Tap a vibe, then tell your partner your study plan in 2 sentences!</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <h2 class="section-title">Bonus: 30-Second Speaking Timer</h2>
+      <p class="section-lead">1. Pick your study vibe. 2. Tap Start. 3. Tell your partner why in 30 seconds!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🎧 Lo-Fi Beats</button>
         <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🌧️ Rain Sounds</button>
         <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🎻 Classical</button>
         <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🤫 Total Silence</button>
       </div>
-      <div style="font-size:13px;color:var(--ink-muted);">Use at least 2 words: <strong>concentrate</strong>, <strong>background</strong>, <strong>quiet</strong>, <strong>repeat</strong>.</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button type="button" class="play-btn" id="timerBtn" onclick="startTimer30()">▶ Start 30s Timer</button>
+        <span id="timerDisp" style="font-size:20px;font-weight:800;color:#0F84BD;font-variant-numeric:tabular-nums;">0:30</span>
+      </div>
+      <div style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Try to use 2 words: <strong>concentrate</strong>, <strong>background</strong>, <strong>quiet</strong>, <strong>repeat</strong>.</div>
     </section>
 
     <section class="card">
@@ -272,6 +276,25 @@
   </main>
 
   <script>
+    let timerId = null;
+    function startTimer30() {
+      clearInterval(timerId);
+      let s = 30;
+      const disp = document.getElementById("timerDisp");
+      const btn = document.getElementById("timerBtn");
+      btn.textContent = "⏳ Running...";
+      disp.textContent = "0:30";
+      timerId = setInterval(() => {
+        s--;
+        disp.textContent = "0:" + String(s).padStart(2, "0");
+        if (s <= 0) {
+          clearInterval(timerId);
+          disp.textContent = "Time's up!";
+          btn.textContent = "↺ Restart 30s";
+        }
+      }, 1000);
+    }
+
     function pickStudy(btn, label) {
       document.querySelectorAll("#warmupGrid button").forEach(b => b.classList.remove("correct"));
       btn.classList.add("correct");
