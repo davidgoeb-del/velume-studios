@@ -165,7 +165,7 @@
   </header>
 
   <main class="wrap">
-    <section class="card">
+    <section class="card" style="background:#EFF9FF;border-color:#A5DDFB;">
       <h2 class="section-title">Warm-Up: Which Way Do You Like to Study?</h2>
       <p class="section-lead">Tap your favorite way to study and tell your partner why!</p>
       <div class="jp-note">好きな勉強スタイルを1つタップして、パートナーに理由を話しましょう！</div>
@@ -213,25 +213,37 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" style="background:#F1FAE5;border-color:#B7E47A;">
       <h2 class="section-title">1. Match Word to Meaning</h2>
       <p class="section-lead">Choose the best meaning for each key word from the reading.</p>
       <div class="jp-note">本文に出てきた重要単語の意味を選びましょう。</div>
       <div class="match-grid" id="matchGrid"></div>
     </section>
 
-    <section class="card">
+    <section class="card" style="background:#FFFBEB;border-color:#FCD34D;">
       <h2 class="section-title">2. Check Your Understanding</h2>
       <p class="section-lead">Answer these 4 quick questions based on the reading.</p>
       <div class="jp-note">本文の内容に合う答えを4つ選びましょう。</div>
       <div id="quizWrap"></div>
     </section>
 
-    <section class="card">
+    <section class="card" style="background:#F5F3FF;border-color:#DDD6FE;">
       <h2 class="section-title">3. Quick Flashcard Game</h2>
       <p class="section-lead">Tap a card to flip it! Test your partner on all 6 words.</p>
       <div class="jp-note">カードをタップすると意味がめくれます。ペアでクイズを出し合いましょう！</div>
       <div id="flashGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;"></div>
+    </section>
+
+    <section class="card" style="background:#EFF9FF;border-color:#A5DDFB;">
+      <h2 class="section-title">Bonus: 30-Second Partner Challenge</h2>
+      <p class="section-lead">Tap a vibe, then tell your partner your study plan in 2 sentences!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🎧 Lo-Fi Beats</button>
+        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🌧️ Rain Sounds</button>
+        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🎻 Classical</button>
+        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🤫 Total Silence</button>
+      </div>
+      <div style="font-size:13px;color:var(--ink-muted);">Use at least 2 words: <strong>concentrate</strong>, <strong>background</strong>, <strong>quiet</strong>, <strong>repeat</strong>.</div>
     </section>
 
     <section class="card">
