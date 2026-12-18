@@ -3,67 +3,360 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>David’s English Class: Ibaraki University</title>
+  <title>David’s English Class: Learning to the Sound of Music?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #F5F7F2;
+      --surface: #FFFFFF;
+      --subtle: #F8FAFC;
+      --green: #58A700;
+      --green-dark: #438000;
+      --green-tint: #F1FAE5;
+      --green-border: #B7E47A;
+      --blue: #1CB0F6;
+      --blue-dark: #0F84BD;
+      --blue-tint: #EFF9FF;
+      --blue-border: #A5DDFB;
+      --coral: #D63A46;
+      --coral-tint: #FDF2F3;
+      --coral-border: #F5BCC1;
+      --slate: #1E293B;
+      --slate-deep: #0F172A;
+      --ink: #1A222D;
+      --ink-muted: #526071;
+      --border: #E2E7DF;
+      --radius-sm: 0.625rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.25rem;
+    }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #F5F7F2;
-      color: #1A222D;
+      background: var(--bg);
+      color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .card {
-      background: #FFFFFF;
-      border: 1px solid #E2E7DF;
-      border-radius: 16px;
-      max-width: 480px;
-      width: 100%;
-      padding: 32px 24px;
-      text-align: center;
+    button, input { font: inherit; }
+    button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
     }
-    .sticker {
-      width: 112px;
-      height: auto;
-      margin: 0 auto 16px;
-      display: block;
+    .topbar-inner {
+      max-width: 640px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #58A700;
-      margin-bottom: 8px;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .brand-title { font-size: 15px; font-weight: 800; margin: 0; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .jp-btn {
+      min-height: 40px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 12px; font-weight: 700; color: var(--ink);
     }
-    h1 {
-      font-size: 22px;
-      font-weight: 800;
-      margin: 0 0 12px;
-      color: #1A222D;
+    .jp-btn.active { background: var(--blue-tint); border-color: var(--blue-border); color: var(--blue-dark); }
+    .score-pill {
+      min-height: 40px; display: inline-flex; align-items: center; padding: 0 12px;
+      border-radius: 999px; background: var(--green-tint); border: 1px solid var(--green-border);
+      color: var(--green-dark); font-size: 13px; font-weight: 800;
     }
-    p {
-      margin: 0;
-      color: #526071;
-      font-size: 15px;
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 18px; }
+    .hero {
+      background: linear-gradient(135deg, var(--slate) 0%, var(--slate-deep) 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 20px;
     }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #93C5FD; margin-bottom: 4px; }
+    .hero h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+    .hero p { margin: 0 0 14px; font-size: 13px; color: #CBD5E1; }
+    .player-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .play-btn {
+      min-height: 42px; padding: 8px 18px; border-radius: 999px; border: none;
+      background: var(--green); color: #fff; font-weight: 800; font-size: 14px;
+    }
+    .ctrl-btn {
+      min-height: 40px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+      color: #fff; font-size: 12px; font-weight: 700;
+    }
+    .ctrl-btn.active { background: var(--blue); border-color: var(--blue); }
+    .progress-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; cursor: pointer; }
+    .progress-bar { height: 100%; width: 0%; background: var(--green); transition: width 0.1s linear; }
+    .time-row { display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
+    .section-title { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+    .section-lead { margin: 0 0 14px; font-size: 13px; color: var(--ink-muted); }
+    .jp-note { display: none; font-size: 12px; color: var(--blue-dark); background: var(--blue-tint); border: 1px solid var(--blue-border); padding: 8px 12px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+    body.show-jp .jp-note { display: block; }
+    .transcript-toggle {
+      width: 100%; min-height: 42px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--subtle);
+      font-weight: 700; font-size: 14px; color: var(--ink);
+    }
+    .transcript-body { display: none; margin-top: 14px; font-size: 15px; line-height: 1.7; }
+    .transcript-body.open { display: block; }
+    .transcript-body p { margin: 0 0 12px; }
+    .vocab-hl {
+      background: var(--blue-tint); color: var(--blue-dark); border-bottom: 2px solid var(--blue);
+      padding: 1px 4px; border-radius: 4px; font-weight: 700; cursor: pointer;
+    }
+    .vocab-popup {
+      display: none; margin-top: 10px; padding: 12px; border-radius: var(--radius-sm);
+      background: var(--green-tint); border: 1px solid var(--green-border); font-size: 13px;
+    }
+    .vocab-popup.open { display: block; }
+    .match-grid { display: flex; flex-direction: column; gap: 10px; }
+    .match-row {
+      display: flex; flex-direction: column; gap: 8px; padding: 12px;
+      border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--subtle);
+    }
+    .match-word { font-weight: 800; font-size: 15px; color: var(--ink); }
+    .match-select {
+      width: 100%; min-height: 42px; padding: 8px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; font-size: 15px;
+    }
+    .q-card { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 12px; background: var(--subtle); }
+    .q-title { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
+    .opt-btn {
+      width: 100%; min-height: 42px; text-align: left; padding: 10px 12px; margin-bottom: 8px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border); background: #fff;
+      font-size: 14px; color: var(--ink);
+    }
+    .opt-btn.correct { background: var(--green-tint); border-color: var(--green); color: var(--green-dark); font-weight: 700; }
+    .opt-btn.wrong { background: var(--coral-tint); border-color: var(--coral); color: var(--coral); }
+    .q-feedback { font-size: 13px; margin-top: 4px; font-weight: 600; }
+    .primary-btn {
+      width: 100%; min-height: 46px; border-radius: var(--radius-md); border: none;
+      background: var(--green); color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .receipt {
+      display: none; margin-top: 14px; padding: 16px; border-radius: var(--radius-md);
+      background: var(--green-tint); border: 1px solid var(--green-border); text-align: center;
+    }
+    .receipt.open { display: block; }
+    .receipt img { width: 88px; margin: 0 auto 8px; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="sticker" src="stickers/prof-david-waving.png" alt="David waving" />
-    <div class="eyebrow">David’s English Class</div>
-    <h1>Ibaraki University Lesson Companion</h1>
-    <p>Today’s interactive lesson materials are being prepared and will appear here shortly.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="stickers/prof-david-waving.png" alt="David" />
+        <div>
+          <h1 class="brand-title">David’s English Class</h1>
+          <div class="brand-sub">Ibaraki University • TOEIC 450–500</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="jp-btn" id="jpToggle" type="button">🇯🇵 日本語ヒント</button>
+        <div class="score-pill" id="scorePill">0%</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-eyebrow">Unit 3 • Read &amp; Listen</div>
+      <h2>Learning to the Sound of Music?</h2>
+      <p>Listen to the 5-paragraph story, tap highlighted words for meanings, and check your understanding below.</p>
+      <div class="player-controls">
+        <button class="play-btn" id="playBtn" type="button">▶ Play Audio</button>
+        <button class="ctrl-btn" id="rewBtn" type="button">↺ -5s</button>
+        <button class="ctrl-btn speed-btn" data-rate="0.85" type="button">0.85x</button>
+        <button class="ctrl-btn speed-btn active" data-rate="1" type="button">1.0x</button>
+        <button class="ctrl-btn speed-btn" data-rate="1.15" type="button">1.15x</button>
+      </div>
+      <div class="progress-wrap" id="progWrap"><div class="progress-bar" id="progBar"></div></div>
+      <div class="time-row"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+      <audio id="audio" src="audio/music_story.mp3" preload="metadata"></audio>
+    </section>
+
+    <section class="card">
+      <button class="transcript-toggle" id="transToggle" type="button">📖 Show / Hide Reading Text</button>
+      <div class="transcript-body" id="transBody">
+        <div class="jp-note">青い単語をタップすると英語と日本語の意味が見られます。</div>
+        <p><strong>1.</strong> What’s the best way to study for a big test? And what’s the best way to remember information? I have an important test next week and want to try something new, maybe music. The research on music and <span class="vocab-hl" data-w="memory">memory</span> is interesting. Music can help you learn and remember in <span class="vocab-hl" data-w="certain">certain</span> ways.</p>
+        <p><strong>2. Listening to background music:</strong> Music in the <span class="vocab-hl" data-w="background">background</span> may help learning, but it depends on the person and the music. One Canadian study shows that students with good memories learn vocabulary words better when they listen to <span class="vocab-hl" data-w="quiet">quiet</span> music. Students with poor memories do worse. The kind of music is also important. It should be soft and gentle. Even people with good memories learn and remember less if they listen to <span class="vocab-hl" data-w="noisy">noisy</span>, angry music.</p>
+        <p><strong>3. Solving problems:</strong> Another study in the U.K. and Sweden looks at music and <span class="vocab-hl" data-w="solving">solving</span> problems. In the study, they ask people to solve a problem and think creatively. If there is any background music at all, people do worse on the task. But when people work with background conversation, it does not hurt their problem solving. If you have to <span class="vocab-hl" data-w="concentrate">concentrate</span>, background noise may be OK, but music hurts rather than helps.</p>
+        <p><strong>4. Using rhymes and songs:</strong> Certain kinds of music <span class="vocab-hl" data-w="actually">actually</span> help us remember information. Songs and rhymes are very good at this. In a study at the University of Edinburgh, students learned words in Hungarian much more quickly when they put them in a song. It’s not the music itself; it’s the structure. Songs <span class="vocab-hl" data-w="repeat">repeat</span> both sounds and beats. The end of each line in a song often has the same sound, or rhyme. The rhyme helps your memory.</p>
+        <p><strong>5.</strong> What is the best plan to study for my test? I think a quiet place will help me learn difficult information, and I’ll make a song to help me learn my new vocabulary words. What study plan do you think is best for you?</p>
+        <div class="vocab-popup" id="vocabPopup"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">1. Match Word to Meaning</h2>
+      <p class="section-lead">Choose the best meaning for each key word from the reading.</p>
+      <div class="jp-note">本文に出てきた重要単語の意味を選びましょう。</div>
+      <div class="match-grid" id="matchGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">2. Check Your Understanding</h2>
+      <p class="section-lead">Answer these 4 quick questions based on the reading.</p>
+      <div class="jp-note">本文の内容に合う答えを4つ選びましょう。</div>
+      <div id="quizWrap"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">3. Finish &amp; Show David</h2>
+      <p class="section-lead">Tap below when you finish to see your completion card.</p>
+      <button class="primary-btn" id="finishBtn" type="button">Complete Lesson Check</button>
+      <div class="receipt" id="receipt">
+        <img src="stickers/prof-david-celebrate.png" alt="Celebrate" />
+        <h3 style="margin:0 0 6px;">Great job today!</h3>
+        <p id="receiptText" style="margin:0; font-size:14px;"></p>
+      </div>
+    </section>
   </main>
+
+  <script>
+    const vocabData = {
+      memory: { en: "the ability to remember things", jp: "記憶力・記憶" },
+      certain: { en: "specific, particular", jp: "特定の・ある" },
+      background: { en: "playing softly behind what you are doing", jp: "背景（BGM）" },
+      quiet: { en: "not loud, calm", jp: "静かな" },
+      noisy: { en: "loud and distracting", jp: "うるさい・騒がしい" },
+      solving: { en: "finding the answer to a problem", jp: "解決すること" },
+      concentrate: { en: "focus your attention", jp: "集中する" },
+      actually: { en: "really, in fact", jp: "実際に・実は" },
+      repeat: { en: "say or do again", jp: "繰り返す" }
+    };
+
+    const matchItems = [
+      { word: "concentrate", ans: "focus your attention", opts: ["focus your attention", "make a loud noise", "forget quickly"] },
+      { word: "background", ans: "playing softly behind what you do", opts: ["playing softly behind what you do", "the main test", "a song ending"] },
+      { word: "repeat", ans: "say or do again", opts: ["say or do again", "stop immediately", "write quietly"] },
+      { word: "memory", ans: "the ability to remember", opts: ["the ability to remember", "a type of instrument", "creative drawing"] }
+    ];
+
+    const quizItems = [
+      { q: "1. Quiet background music might help...", opts: ["you learn vocabulary.", "you solve hard math problems.", "students with poor memories."], ans: 0, hint: "Check Paragraph 2 (Canadian study)." },
+      { q: "2. Don't listen to background music...", opts: ["when you sing the alphabet.", "when you want to solve problems.", "when you take a break."], ans: 1, hint: "Check Paragraph 3 (U.K. & Sweden study)." },
+      { q: "3. You can remember information like the alphabet...", opts: ["with noisy, angry music.", "with rhymes and songs.", "by studying in a loud café."], ans: 1, hint: "Check Paragraph 4 (Edinburgh study)." },
+      { q: "4. What is the writer's final study plan?", opts: ["Listen to loud rock music.", "Quiet place for hard info + songs for vocab.", "Never listen to music again."], ans: 1, hint: "Check Paragraph 5." }
+    ];
+
+    let matchScore = 0, quizScore = 0;
+    const totalPoints = matchItems.length + quizItems.length;
+
+    function updateScore() {
+      const pct = Math.round(((matchScore + quizScore) / totalPoints) * 100);
+      document.getElementById("scorePill").textContent = pct + "%";
+    }
+
+    document.getElementById("jpToggle").addEventListener("click", (e) => {
+      document.body.classList.toggle("show-jp");
+      e.target.classList.toggle("active");
+    });
+
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const progBar = document.getElementById("progBar");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
+    const fmt = s => isNaN(s) ? "0:00" : Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) { audio.play(); playBtn.textContent = "⏸ Pause"; }
+      else { audio.pause(); playBtn.textContent = "▶ Play Audio"; }
+    });
+    document.getElementById("rewBtn").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 5); });
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+      });
+    });
+    audio.addEventListener("loadedmetadata", () => { durTime.textContent = fmt(audio.duration); });
+    audio.addEventListener("timeupdate", () => {
+      curTime.textContent = fmt(audio.currentTime);
+      if (audio.duration) progBar.style.width = (audio.currentTime / audio.duration * 100) + "%";
+    });
+    audio.addEventListener("ended", () => { playBtn.textContent = "▶ Play Audio"; });
+    document.getElementById("progWrap").addEventListener("click", (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      if (audio.duration) audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    });
+
+    document.getElementById("transToggle").addEventListener("click", () => {
+      document.getElementById("transBody").classList.toggle("open");
+    });
+    document.querySelectorAll(".vocab-hl").forEach(el => {
+      el.addEventListener("click", () => {
+        const d = vocabData[el.dataset.w];
+        const pop = document.getElementById("vocabPopup");
+        pop.innerHTML = `<strong>${el.dataset.w}</strong>: ${d.en} <br><span style="color:#438000;">🇯🇵 ${d.jp}</span>`;
+        pop.classList.add("open");
+      });
+    });
+
+    const matchGrid = document.getElementById("matchGrid");
+    matchItems.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+      row.innerHTML = `<div class="match-word">${idx + 1}. ${item.word}</div>`;
+      const sel = document.createElement("select");
+      sel.className = "match-select";
+      sel.innerHTML = `<option value="">-- Choose meaning --</option>` + item.opts.map(o => `<option value="${o}">${o}</option>`).join("");
+      sel.addEventListener("change", () => {
+        matchScore = Array.from(document.querySelectorAll(".match-select")).filter((s, i) => s.value === matchItems[i].ans).length;
+        sel.style.borderColor = sel.value === item.ans ? "#58A700" : "#D63A46";
+        updateScore();
+      });
+      row.appendChild(sel);
+      matchGrid.appendChild(row);
+    });
+
+    const quizWrap = document.getElementById("quizWrap");
+    const solvedQuiz = new Set();
+    quizItems.forEach((item, qi) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.innerHTML = `<div class="q-title">${item.q}</div>`;
+      const fb = document.createElement("div");
+      fb.className = "q-feedback";
+      item.opts.forEach((opt, oi) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+          if (oi === item.ans) {
+            btn.classList.add("correct");
+            fb.textContent = "Nice! Correct.";
+            fb.style.color = "#438000";
+            solvedQuiz.add(qi);
+          } else {
+            btn.classList.add("wrong");
+            fb.textContent = "Not quite. Hint: " + item.hint;
+            fb.style.color = "#D63A46";
+          }
+          quizScore = solvedQuiz.size;
+          updateScore();
+        });
+        card.appendChild(btn);
+      });
+      card.appendChild(fb);
+      quizWrap.appendChild(card);
+    });
+
+    document.getElementById("finishBtn").addEventListener("click", () => {
+      const pct = Math.round(((matchScore + quizScore) / totalPoints) * 100);
+      document.getElementById("receiptText").textContent = `You scored ${matchScore + quizScore} / ${totalPoints} (${pct}%). Show this screen to David!`;
+      document.getElementById("receipt").classList.add("open");
+    });
+  </script>
 </body>
 </html>
