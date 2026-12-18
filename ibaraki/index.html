@@ -269,6 +269,11 @@
         <p><strong>Jessa:</strong> Smart! Then you get your people-watching and I get total quiet. Deal!</p>
       </div>
       <div id="dialQuiz" style="margin-top:14px;"></div>
+      <div style="margin-top:16px;">
+        <h3 style="margin:0 0 6px;font-size:15px;font-weight:800;">Who Is It? Match Josh or Jessa</h3>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted);">Match each study preference or idea to the right person.</p>
+        <div id="dialMatch" class="match-grid"></div>
+      </div>
     </section>
 
     <section class="card">
@@ -504,9 +509,11 @@
     dAudio.addEventListener("ended", () => { dPlayBtn.textContent = "▶ Play Dialogue"; });
 
     const dialQuestions = [
-      { q: "1. What does Josh like to do when he studies?", opts: ["Study in total silence.", "Listen to music and watch people.", "Study alone at home."], ans: 1 },
-      { q: "2. Why does Jessa say no to a busy café?", opts: ["She doesn't like coffee.", "She needs it quiet to concentrate.", "It is too far from campus."], ans: 1 },
-      { q: "3. What is their compromise?", opts: ["Go to a library.", "Go to a popular bookstore + Jessa wears noise-canceling headphones.", "Study separately."], ans: 1 }
+      { q: "1. When is Josh and Jessa's big test?", opts: ["Tomorrow morning.", "Next week.", "Next month."], ans: 1 },
+      { q: "2. What does Josh like to do when he studies?", opts: ["Study in total silence.", "Listen to music and watch people.", "Study alone at home."], ans: 1 },
+      { q: "3. Why does Jessa say no to a busy café?", opts: ["She doesn't like coffee.", "She needs it quiet to concentrate.", "It is too far from campus."], ans: 1 },
+      { q: "4. Why does a popular bookstore work for both of them?", opts: ["It sells cheap coffee.", "It has people to watch, and it is still pretty quiet.", "It is open 24 hours."], ans: 1 },
+      { q: "5. What will Jessa do if the bookstore gets too loud?", opts: ["Go back to her dorm.", "Wear her noise-canceling headphones.", "Ask people to be quiet."], ans: 1 }
     ];
     const dialQuiz = document.getElementById("dialQuiz");
     dialQuestions.forEach(item => {
@@ -536,6 +543,28 @@
       });
       card.appendChild(fb);
       dialQuiz.appendChild(card);
+    });
+
+    const dialMatchItems = [
+      { trait: "Loves listening to music while studying", ans: "Josh" },
+      { trait: "Needs quiet so she can concentrate", ans: "Jessa" },
+      { trait: "Suggests going to a busy café at first", ans: "Josh" },
+      { trait: "Will wear noise-canceling headphones if it gets loud", ans: "Jessa" },
+      { trait: "Enjoys watching people around campus", ans: "Josh" }
+    ];
+    const dialMatch = document.getElementById("dialMatch");
+    dialMatchItems.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+      row.innerHTML = `<div class="match-word">${idx + 1}. ${item.trait}</div>`;
+      const sel = document.createElement("select");
+      sel.className = "match-select";
+      sel.innerHTML = `<option value="">-- Choose Josh or Jessa --</option><option value="Josh">Josh</option><option value="Jessa">Jessa</option>`;
+      sel.addEventListener("change", () => {
+        sel.style.borderColor = sel.value === item.ans ? "#58A700" : "#D63A46";
+      });
+      row.appendChild(sel);
+      dialMatch.appendChild(row);
     });
 
     const flashWords = ["memory", "background", "quiet", "noisy", "concentrate", "repeat"];
