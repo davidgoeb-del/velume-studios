@@ -94,10 +94,20 @@
     .time-row { display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; margin-top: 6px; font-variant-numeric: tabular-nums; }
     .card {
       background: var(--surface);
-      border: 1px solid rgba(26, 34, 45, 0.08);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(26, 34, 45, 0.09);
+      border-top: 4px solid #16243D;
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .part-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0F84BD;
+      margin-bottom: 6px;
     }
     .section-title { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
     .section-lead { margin: 0 0 14px; font-size: 13px; color: var(--ink-muted); }
@@ -171,8 +181,9 @@
   </header>
 
   <main class="wrap">
-    <section class="card" style="background:#EFF9FF;border-color:#A5DDFB;">
-      <h2 class="section-title">Warm-Up: Which Way Do You Like to Study?</h2>
+    <section class="card" style="border-top-color:#0F84BD;">
+      <div class="part-badge">Part 1 • Warm-Up</div>
+      <h2 class="section-title">Which Way Do You Like to Study?</h2>
       <p class="section-lead">Tap your favorite way to study and tell your partner why!</p>
       <div class="jp-note">好きな勉強スタイルを1つタップして、パートナーに理由を話しましょう！</div>
       <div id="warmupGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
@@ -184,8 +195,9 @@
       <div id="warmupMsg" class="q-feedback" style="margin-top:8px;"></div>
     </section>
 
-    <section class="card">
-      <h2 class="section-title">Textbook Page (pp. 42–43)</h2>
+    <section class="card" style="border-top-color:#16243D;">
+      <div class="part-badge">Part 2 • Textbook Spread (pp. 42–43)</div>
+      <h2 class="section-title">Learning to the Sound of Music?</h2>
       <p class="section-lead">Look at Stephen Wiltshire’s photo and follow along with the reading.</p>
       <img src="images/book_page.png" alt="Learning to the Sound of Music textbook pages 42-43" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border);" />
     </section>
@@ -219,29 +231,33 @@
       </div>
     </section>
 
-    <section class="card" style="background:#F1FAE5;border-color:#B7E47A;">
-      <h2 class="section-title">1. Match Word to Meaning</h2>
+    <section class="card" style="border-top-color:#58A700;">
+      <div class="part-badge">Part 3 • Vocabulary in Context</div>
+      <h2 class="section-title">Match Word to Meaning</h2>
       <p class="section-lead">Choose the best meaning for each key word from the reading.</p>
       <div class="jp-note">本文に出てきた重要単語の意味を選びましょう。</div>
       <div class="match-grid" id="matchGrid"></div>
     </section>
 
-    <section class="card" style="background:#FFFBEB;border-color:#FCD34D;">
-      <h2 class="section-title">2. Check Your Understanding</h2>
+    <section class="card" style="border-top-color:#D97706;">
+      <div class="part-badge">Part 4 • Reading Comprehension</div>
+      <h2 class="section-title">Check Your Understanding</h2>
       <p class="section-lead">Answer these 8 quick questions (2 per paragraph) based on the reading.</p>
       <div class="jp-note">本文の内容に合う答えを8つ選びましょう。</div>
       <div id="quizWrap"></div>
     </section>
 
-    <section class="card" style="background:#F5F3FF;border-color:#DDD6FE;">
-      <h2 class="section-title">3. Quick Flashcard Game</h2>
+    <section class="card" style="border-top-color:#7C3AED;">
+      <div class="part-badge">Part 5 • Active Recall</div>
+      <h2 class="section-title">Quick Flashcard Game</h2>
       <p class="section-lead">Tap a card to flip it! Test your partner on all 6 words.</p>
       <div class="jp-note">カードをタップすると意味がめくれます。ペアでクイズを出し合いましょう！</div>
       <div id="flashGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;"></div>
     </section>
 
-    <section class="card" style="background:#EFF9FF;border-color:#A5DDFB;">
-      <h2 class="section-title">Bonus Listening: Campus Walk</h2>
+    <section class="card" style="border-top-color:#0F84BD;">
+      <div class="part-badge">Part 6 • Bonus Listening</div>
+      <h2 class="section-title">Campus Walk: Josh &amp; Jessa</h2>
       <p class="section-lead">Listen to Josh and Jessa decide where to study. What is their compromise?</p>
       <div class="jp-note">2人の会話を聞いて、どこでどうやって勉強することにしたか聞き取りましょう。</div>
       <img src="images/campus_walk.jpg" alt="Two students walking on campus" style="width:100%;height:auto;border-radius:12px;margin-bottom:12px;border:1px solid #A5DDFB;" />
@@ -276,8 +292,9 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="section-title">4. Finish &amp; Show David</h2>
+    <section class="card" style="border-top-color:#58A700;">
+      <div class="part-badge">Part 7 • Output &amp; Wrap-Up</div>
+      <h2 class="section-title">Your Study Plan &amp; Completion</h2>
       <p class="section-lead">Write your 2-sentence study plan, then tap below to see your completion card.</p>
       <textarea id="planInput" rows="3" placeholder="Example: I study best in a quiet place because I need to concentrate. I will use songs to repeat new vocabulary." style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);font:inherit;font-size:15px;margin-bottom:12px;resize:vertical;"></textarea>
       <button class="primary-btn" id="finishBtn" type="button">Complete Lesson Check</button>
