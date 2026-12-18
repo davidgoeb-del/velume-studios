@@ -104,7 +104,8 @@
     }
     .transcript-body { display: none; margin-top: 14px; font-size: 15px; line-height: 1.7; }
     .transcript-body.open { display: block; }
-    .transcript-body p { margin: 0 0 12px; }
+    .transcript-body p { margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; transition: background 0.2s; }
+    .transcript-body p.active-para { background: #FFFBEB; border-left: 4px solid #F59E0B; }
     .vocab-hl {
       background: var(--blue-tint); color: var(--blue-dark); border-bottom: 2px solid var(--blue);
       padding: 1px 4px; border-radius: 4px; font-weight: 700; cursor: pointer;
@@ -295,8 +296,14 @@
     const fmt = s => isNaN(s) ? "0:00" : Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
 
     playBtn.addEventListener("click", () => {
-      if (audio.paused) { audio.play(); playBtn.textContent = "⏸ Pause"; }
-      else { audio.pause(); playBtn.textContent = "▶ Play Audio"; }
+      if (audio.paused) {
+        audio.play();
+        playBtn.textContent = "⏸ Pause";
+        document.getElementById("transBody").classList.add("open");
+      } else {
+        audio.pause();
+        playBtn.textContent = "▶ Play Audio";
+      }
     });
     document.getElementById("rewBtn").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 5); });
     document.querySelectorAll(".speed-btn").forEach(btn => {
@@ -307,9 +314,16 @@
       });
     });
     audio.addEventListener("loadedmetadata", () => { durTime.textContent = fmt(audio.duration); });
+    const paras = Array.from(document.querySelectorAll("#transBody p"));
+    const pWeights = [0.13, 0.37, 0.62, 0.88, 1.0];
     audio.addEventListener("timeupdate", () => {
       curTime.textContent = fmt(audio.currentTime);
-      if (audio.duration) progBar.style.width = (audio.currentTime / audio.duration * 100) + "%";
+      if (audio.duration) {
+        const ratio = audio.currentTime / audio.duration;
+        progBar.style.width = (ratio * 100) + "%";
+        const idx = pWeights.findIndex(w => ratio <= w);
+        paras.forEach((p, i) => p.classList.toggle("active-para", i === (idx === -1 ? 4 : idx)));
+      }
     });
     audio.addEventListener("ended", () => { playBtn.textContent = "▶ Play Audio"; });
     document.getElementById("progWrap").addEventListener("click", (e) => {
