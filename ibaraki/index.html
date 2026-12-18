@@ -250,7 +250,18 @@
       <p class="section-lead">Listen to Josh and Jessa decide where to study. What is their compromise?</p>
       <div class="jp-note">2人の会話を聞いて、どこでどうやって勉強することにしたか聞き取りましょう。</div>
       <img src="images/campus_walk.jpg" alt="Two students walking on campus" style="width:100%;height:auto;border-radius:12px;margin-bottom:12px;border:1px solid #A5DDFB;" />
-      <audio controls src="audio/campus_dialogue.mp3" style="width:100%;margin-bottom:10px;"></audio>
+      <div style="background:#0F172A;color:#fff;border-radius:14px;padding:14px;margin-bottom:12px;">
+        <div class="player-controls" style="margin-bottom:8px;">
+          <button class="play-btn" id="dPlayBtn" type="button">▶ Play Dialogue</button>
+          <button class="ctrl-btn" id="dRewBtn" type="button">↺ -5s</button>
+          <button class="ctrl-btn d-speed" data-rate="0.85" type="button">0.85x</button>
+          <button class="ctrl-btn d-speed active" data-rate="1" type="button">1.0x</button>
+          <button class="ctrl-btn d-speed" data-rate="1.15" type="button">1.15x</button>
+        </div>
+        <div class="progress-wrap" id="dProgWrap"><div class="progress-bar" id="dProgBar"></div></div>
+        <div class="time-row"><span id="dCurTime">0:00</span><span id="dDurTime">0:00</span></div>
+        <audio id="dAudio" src="audio/campus_dialogue.mp3" preload="metadata"></audio>
+      </div>
       <button class="transcript-toggle" type="button" onclick="document.getElementById('dialTrans').classList.toggle('open')">💬 Show / Hide Dialogue</button>
       <div class="transcript-body" id="dialTrans">
         <p><strong>Josh:</strong> Hey! We have a big test next week. What are we gonna do after class?</p>
@@ -258,9 +269,9 @@
         <p><strong>Josh:</strong> I really love listening to some good music and watching people when I study. Maybe a busy café?</p>
         <p><strong>Jessa:</strong> I don’t know... I like it to be a little bit more quiet so I can concentrate.</p>
         <p><strong>Josh:</strong> Oh, good point. What if we go to that popular bookstore near campus?</p>
-        <p><strong>Jessa:</strong> Wait, a bookstore? There are lots of people to watch, and it’s still super quiet!</p>
-        <p><strong>Josh:</strong> Exactly! And I can wear my noise-canceling headphones for my music. Deal?</p>
-        <p><strong>Jessa:</strong> Deal! Let’s grab a table.</p>
+        <p><strong>Jessa:</strong> Wait, a bookstore? There are lots of people for you to watch, and it’s still pretty quiet!</p>
+        <p><strong>Josh:</strong> Exactly! And if it gets too loud, you can wear your noise-canceling headphones.</p>
+        <p><strong>Jessa:</strong> Smart! Then you get your people-watching and I get total quiet. Deal!</p>
       </div>
     </section>
 
@@ -462,6 +473,39 @@
       document.getElementById("receiptPlan").textContent = plan ? `Your Study Plan: "${plan}"` : "";
       document.getElementById("receipt").classList.add("open");
     });
+
+    const dAudio = document.getElementById("dAudio");
+    const dPlayBtn = document.getElementById("dPlayBtn");
+    const dLines = Array.from(document.querySelectorAll("#dialTrans p"));
+    dPlayBtn.addEventListener("click", () => {
+      if (dAudio.paused) {
+        dAudio.play();
+        dPlayBtn.textContent = "⏸ Pause";
+        document.getElementById("dialTrans").classList.add("open");
+      } else {
+        dAudio.pause();
+        dPlayBtn.textContent = "▶ Play Dialogue";
+      }
+    });
+    document.getElementById("dRewBtn").addEventListener("click", () => { dAudio.currentTime = Math.max(0, dAudio.currentTime - 5); });
+    document.querySelectorAll(".d-speed").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".d-speed").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        dAudio.playbackRate = parseFloat(btn.dataset.rate);
+      });
+    });
+    dAudio.addEventListener("loadedmetadata", () => { document.getElementById("dDurTime").textContent = fmt(dAudio.duration); });
+    dAudio.addEventListener("timeupdate", () => {
+      document.getElementById("dCurTime").textContent = fmt(dAudio.currentTime);
+      if (dAudio.duration) {
+        const r = dAudio.currentTime / dAudio.duration;
+        document.getElementById("dProgBar").style.width = (r * 100) + "%";
+        const idx = Math.min(dLines.length - 1, Math.floor(r * dLines.length));
+        dLines.forEach((p, i) => p.classList.toggle("active-para", i === idx));
+      }
+    });
+    dAudio.addEventListener("ended", () => { dPlayBtn.textContent = "▶ Play Dialogue"; });
 
     const flashWords = ["memory", "background", "quiet", "noisy", "concentrate", "repeat"];
     const flashGrid = document.getElementById("flashGrid");
