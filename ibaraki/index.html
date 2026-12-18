@@ -208,7 +208,14 @@
     </section>
 
     <section class="card">
-      <h2 class="section-title">3. Finish &amp; Show David</h2>
+      <h2 class="section-title">3. Quick Flashcard Game</h2>
+      <p class="section-lead">Tap a card to flip it! Test your partner on all 6 words.</p>
+      <div class="jp-note">カードをタップすると意味がめくれます。ペアでクイズを出し合いましょう！</div>
+      <div id="flashGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">4. Finish &amp; Show David</h2>
       <p class="section-lead">Tap below when you finish to see your completion card.</p>
       <button class="primary-btn" id="finishBtn" type="button">Complete Lesson Check</button>
       <div class="receipt" id="receipt">
@@ -356,6 +363,29 @@
       const pct = Math.round(((matchScore + quizScore) / totalPoints) * 100);
       document.getElementById("receiptText").textContent = `You scored ${matchScore + quizScore} / ${totalPoints} (${pct}%). Show this screen to David!`;
       document.getElementById("receipt").classList.add("open");
+    });
+
+    const flashWords = ["memory", "background", "quiet", "noisy", "concentrate", "repeat"];
+    const flashGrid = document.getElementById("flashGrid");
+    flashWords.forEach(w => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.style.cssText = "min-height:84px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--subtle);font-weight:800;font-size:15px;color:var(--ink);transition:all 0.15s;";
+      btn.textContent = w;
+      let flipped = false;
+      btn.addEventListener("click", () => {
+        flipped = !flipped;
+        if (flipped) {
+          btn.style.background = "var(--blue-tint)";
+          btn.style.borderColor = "var(--blue)";
+          btn.innerHTML = `<div style="font-size:13px;color:var(--blue-dark);">${vocabData[w].en}</div><div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">${vocabData[w].jp}</div>`;
+        } else {
+          btn.style.background = "var(--subtle)";
+          btn.style.borderColor = "var(--border)";
+          btn.textContent = w;
+        }
+      });
+      flashGrid.appendChild(btn);
     });
   </script>
 </body>
