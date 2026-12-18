@@ -228,7 +228,7 @@
 
     <section class="card" style="background:#FFFBEB;border-color:#FCD34D;">
       <h2 class="section-title">2. Check Your Understanding</h2>
-      <p class="section-lead">Answer these 4 quick questions based on the reading.</p>
+      <p class="section-lead">Answer these 8 quick questions (2 per paragraph) based on the reading.</p>
       <div class="jp-note">本文の内容に合う答えを4つ選びましょう。</div>
       <div style="display:grid;gap:8px;margin-bottom:14px;font-size:13px;">
         <div style="background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #FDE68A;"><strong>🇨🇦 Canada Study:</strong> Quiet, soft music helps vocab (for good memories).</div>
@@ -246,19 +246,22 @@
     </section>
 
     <section class="card" style="background:#EFF9FF;border-color:#A5DDFB;">
-      <h2 class="section-title">Bonus: 30-Second Speaking Timer</h2>
-      <p class="section-lead">1. Pick your study vibe. 2. Tap Start. 3. Tell your partner why in 30 seconds!</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🎧 Lo-Fi Beats</button>
-        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🌧️ Rain Sounds</button>
-        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🎻 Classical</button>
-        <button type="button" class="jp-btn" onclick="this.classList.toggle('active')">🤫 Total Silence</button>
+      <h2 class="section-title">Bonus Listening: Campus Walk</h2>
+      <p class="section-lead">Listen to Josh and Jessa decide where to study. What is their compromise?</p>
+      <div class="jp-note">2人の会話を聞いて、どこでどうやって勉強することにしたか聞き取りましょう。</div>
+      <img src="images/campus_walk.jpg" alt="Two students walking on campus" style="width:100%;height:auto;border-radius:12px;margin-bottom:12px;border:1px solid #A5DDFB;" />
+      <audio controls src="audio/campus_dialogue.mp3" style="width:100%;margin-bottom:10px;"></audio>
+      <button class="transcript-toggle" type="button" onclick="document.getElementById('dialTrans').classList.toggle('open')">💬 Show / Hide Dialogue</button>
+      <div class="transcript-body" id="dialTrans">
+        <p><strong>Josh:</strong> Hey! We have a big test next week. What are we gonna do after class?</p>
+        <p><strong>Jessa:</strong> We should probably study. Where do you want to go?</p>
+        <p><strong>Josh:</strong> I really love listening to some good music and watching people when I study. Maybe a busy café?</p>
+        <p><strong>Jessa:</strong> I don’t know... I like it to be a little bit more quiet so I can concentrate.</p>
+        <p><strong>Josh:</strong> Oh, good point. What if we go to that popular bookstore near campus?</p>
+        <p><strong>Jessa:</strong> Wait, a bookstore? There are lots of people to watch, and it’s still super quiet!</p>
+        <p><strong>Josh:</strong> Exactly! And I can wear my noise-canceling headphones for my music. Deal?</p>
+        <p><strong>Jessa:</strong> Deal! Let’s grab a table.</p>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <button type="button" class="play-btn" id="timerBtn" onclick="startTimer30()">▶ Start 30s Timer</button>
-        <span id="timerDisp" style="font-size:20px;font-weight:800;color:#0F84BD;font-variant-numeric:tabular-nums;">0:30</span>
-      </div>
-      <div style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Try to use 2 words: <strong>concentrate</strong>, <strong>background</strong>, <strong>quiet</strong>, <strong>repeat</strong>.</div>
     </section>
 
     <section class="card">
@@ -323,10 +326,14 @@
     ];
 
     const quizItems = [
-      { q: "1. (Paragraph 2) Quiet background music might help...", opts: ["you learn vocabulary.", "you solve hard math problems.", "students with poor memories."], ans: 0, hint: "Check Paragraph 2 (Canadian study).", why: "Why: The Canadian study showed soft, gentle music helps students with good memories learn vocabulary, while noisy music hurts." },
-      { q: "2. (Paragraph 3) Don't listen to background music...", opts: ["when you sing the alphabet.", "when you want to solve problems.", "when you take a break."], ans: 1, hint: "Check Paragraph 3 (U.K. & Sweden study).", why: "Why: In the U.K. and Sweden study, any background music hurt creative problem solving, even though quiet conversation was OK." },
-      { q: "3. (Paragraph 4) You can remember information like the alphabet...", opts: ["with noisy, angry music.", "with rhymes and songs.", "by studying in a loud café."], ans: 1, hint: "Check Paragraph 4 (Edinburgh study).", why: "Why: It's the structure—repeating sounds and beats (like the ABC song) gives your memory a pattern to hold onto." },
-      { q: "4. (Paragraph 5) What is the writer's final study plan?", opts: ["Listen to loud rock music.", "Quiet place for hard info + songs for vocab.", "Never listen to music again."], ans: 1, hint: "Check Paragraph 5.", why: "Why: A quiet place helps you concentrate on difficult information, and songs/rhymes help you remember new vocabulary." }
+      { q: "1. (Paragraph 2 • Main Idea) Quiet background music might help...", opts: ["you learn vocabulary.", "you solve hard math problems.", "students with poor memories."], ans: 0, hint: "Check Paragraph 2 (Canadian study).", why: "The Canadian study showed soft, gentle music helps students with good memories learn vocabulary." },
+      { q: "2. (Paragraph 2 • Detail) What kind of music hurts learning even for good memories?", opts: ["Soft classical music.", "Noisy, angry music.", "Slow instrumental music."], ans: 1, hint: "Check the last sentence of Paragraph 2.", why: "Even people with good memories learn and remember less if they listen to noisy, angry music." },
+      { q: "3. (Paragraph 3 • Main Idea) Don't listen to background music...", opts: ["when you sing the alphabet.", "when you want to solve problems.", "when you take a break."], ans: 1, hint: "Check Paragraph 3 (U.K. & Sweden study).", why: "In the U.K. and Sweden study, any background music hurt creative problem solving." },
+      { q: "4. (Paragraph 3 • Detail) What kind of sound did NOT hurt problem solving?", opts: ["Background conversation.", "Loud pop music.", "Heavy metal."], ans: 0, hint: "Check the middle of Paragraph 3.", why: "When people work with background conversation, it does not hurt their problem solving." },
+      { q: "5. (Paragraph 4 • Main Idea) You can remember information like the alphabet...", opts: ["with noisy, angry music.", "with rhymes and songs.", "by studying in a loud café."], ans: 1, hint: "Check Paragraph 4 (Edinburgh study).", why: "Songs and rhymes use structure, repeated sounds, and beats to help your memory." },
+      { q: "6. (Paragraph 4 • Detail) In the Edinburgh study, what language did students learn faster in a song?", opts: ["Japanese.", "Hungarian.", "Spanish."], ans: 1, hint: "Check sentence 3 of Paragraph 4.", why: "Students at the University of Edinburgh learned Hungarian words much more quickly in a song." },
+      { q: "7. (Paragraph 5 • Main Idea) What is the writer's final study plan?", opts: ["Listen to loud rock music.", "Quiet place for hard info + songs for vocab.", "Never listen to music again."], ans: 1, hint: "Check Paragraph 5.", why: "A quiet place helps you concentrate on difficult info, and songs help you remember new vocab." },
+      { q: "8. (Paragraph 5 • Detail) Why will the writer make a song?", opts: ["To learn new vocabulary words.", "To fall asleep faster.", "To entertain friends."], ans: 0, hint: "Check the second sentence of Paragraph 5.", why: "The writer says: 'I'll make a song to help me learn my new vocabulary words.'" }
     ];
 
     let matchScore = 0, quizScore = 0;
