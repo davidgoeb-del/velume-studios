@@ -229,12 +229,7 @@
     <section class="card" style="background:#FFFBEB;border-color:#FCD34D;">
       <h2 class="section-title">2. Check Your Understanding</h2>
       <p class="section-lead">Answer these 8 quick questions (2 per paragraph) based on the reading.</p>
-      <div class="jp-note">本文の内容に合う答えを4つ選びましょう。</div>
-      <div style="display:grid;gap:8px;margin-bottom:14px;font-size:13px;">
-        <div style="background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #FDE68A;"><strong>🇨🇦 Canada Study:</strong> Quiet, soft music helps vocab (for good memories).</div>
-        <div style="background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #FDE68A;"><strong>🇬🇧🇸🇪 U.K. &amp; Sweden:</strong> Any background music hurts creative problem solving.</div>
-        <div style="background:#fff;padding:10px 12px;border-radius:10px;border:1px solid #FDE68A;"><strong>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Edinburgh Study:</strong> Songs &amp; rhymes help memory through structure and beats.</div>
-      </div>
+      <div class="jp-note">本文の内容に合う答えを8つ選びましょう。</div>
       <div id="quizWrap"></div>
     </section>
 
@@ -273,6 +268,7 @@
         <p><strong>Josh:</strong> Exactly! And if it gets too loud, you can wear your noise-canceling headphones.</p>
         <p><strong>Jessa:</strong> Smart! Then you get your people-watching and I get total quiet. Deal!</p>
       </div>
+      <div id="dialQuiz" style="margin-top:14px;"></div>
     </section>
 
     <section class="card">
@@ -506,6 +502,41 @@
       }
     });
     dAudio.addEventListener("ended", () => { dPlayBtn.textContent = "▶ Play Dialogue"; });
+
+    const dialQuestions = [
+      { q: "1. What does Josh like to do when he studies?", opts: ["Study in total silence.", "Listen to music and watch people.", "Study alone at home."], ans: 1 },
+      { q: "2. Why does Jessa say no to a busy café?", opts: ["She doesn't like coffee.", "She needs it quiet to concentrate.", "It is too far from campus."], ans: 1 },
+      { q: "3. What is their compromise?", opts: ["Go to a library.", "Go to a popular bookstore + Jessa wears noise-canceling headphones.", "Study separately."], ans: 1 }
+    ];
+    const dialQuiz = document.getElementById("dialQuiz");
+    dialQuestions.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.innerHTML = `<div class="q-title">${item.q}</div>`;
+      const fb = document.createElement("div");
+      fb.className = "q-feedback";
+      item.opts.forEach((opt, oi) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+          if (oi === item.ans) {
+            btn.classList.add("correct");
+            fb.textContent = "✓ Correct!";
+            fb.style.color = "#438000";
+          } else {
+            btn.classList.add("wrong");
+            fb.textContent = "Listen again and try another choice.";
+            fb.style.color = "#D63A46";
+          }
+        });
+        card.appendChild(btn);
+      });
+      card.appendChild(fb);
+      dialQuiz.appendChild(card);
+    });
 
     const flashWords = ["memory", "background", "quiet", "noisy", "concentrate", "repeat"];
     const flashGrid = document.getElementById("flashGrid");
