@@ -2,185 +2,206 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Velume Studios</title>
-  <meta name="description" content="Velume Studios. Ambient software projects.">
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="style.css?v=3">
+  <meta name="description" content="Velume Studios. Ambient software projects and soundscapes.">
+  <meta name="theme-color" content="#0f0f0e">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161513'/%3E%3Cpath d='M19 19 L32 46 L45 19' fill='none' stroke='%23f4f1ea' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
-<body>
-  <!-- Fullscreen Interactive Canvas -->
-  <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+<body data-mood="day">
+  <main class="viewport">
+    <div class="room-stage" id="roomStage">
+      <img
+        src="./assets/room/room-white-concrete.jpg"
+        alt="Velume Studios whitewashed concrete loft with olive tree, wooden bench, guitar case, and speaker"
+        class="room-plate"
+        width="1344"
+        height="756"
+        loading="eager"
+      >
 
-  <!-- Pinned Top Brand Header -->
-  <header class="brand-container">
-    <span class="shimmer-text">Velume Studios</span>
-    <div class="contact-widget-wrapper" id="contact-widget-wrapper">
-      <button class="contact-link-btn" onclick="copyEmailToClipboard()" aria-label="Copy contact email hello@velumestudios.com" title="Copy hello@velumestudios.com">
-        hello@velumestudios.com
-      </button>
-      <span class="contact-toast" id="contact-toast" aria-hidden="true">Copied to clipboard</span>
+      <div class="film-grain" aria-hidden="true"></div>
+      <div class="room-vignette" aria-hidden="true"></div>
+
+      <!-- Bare-Wall Studio Typography -->
+      <header class="wall-brand">
+        <h1 class="wall-title">Velume Studios</h1>
+
+        <div class="contact-widget-wrapper">
+          <button
+            type="button"
+            class="wall-contact-btn"
+            onclick="copyEmailToClipboard()"
+            aria-label="Copy contact email hello@velumestudios.com"
+            title="Copy hello@velumestudios.com"
+          >
+            hello@velumestudios.com
+          </button>
+          <span class="contact-toast" id="contact-toast" role="status" aria-live="polite" aria-hidden="true">
+            copied
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="wall-meta-btn"
+          id="projectsWallBtn"
+          onclick="toggleProjectsMenu()"
+          aria-expanded="false"
+          aria-controls="projectsMenu"
+        >
+          projects
+        </button>
+
+        <!-- Centered Transparent Bare-Wall Drop-Down -->
+        <div class="wall-projects" id="projectsMenu" aria-hidden="true" inert>
+            <div class="project-item" id="item-lumora">
+              <button
+                type="button"
+                class="project-item-title"
+                onclick="toggleProjectDetail('lumora')"
+                aria-expanded="false"
+                aria-controls="desc-lumora"
+              >
+                LUMORA
+              </button>
+              <div class="project-detail" id="desc-lumora" aria-hidden="true">
+                <div class="project-detail-inner">
+                  <p class="project-description">A groundbreaking suite of three apps that unlocks the real nuance, humor, and culture behind American English—crafted with authentic native audio and chill lo-fi tracks.</p>
+                  <div class="project-links-row">
+                    <a href="lumora/" target="_blank" rel="noopener noreferrer" class="project-launch-link">Enter Suite &#8599;</a>
+                    <a href="https://apps.apple.com/app/lumora-american-english/id6791710672" target="_blank" rel="noopener noreferrer" class="project-launch-link is-secondary" title="Download Lumora on the Apple App Store">App Store &#8599;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-item" id="item-japanese-in-3-words">
+              <button
+                type="button"
+                class="project-item-title"
+                onclick="toggleProjectDetail('japanese-in-3-words')"
+                aria-expanded="false"
+                aria-controls="desc-japanese-in-3-words"
+              >
+                JAPANESE IN 3 WORDS
+              </button>
+              <div class="project-detail" id="desc-japanese-in-3-words" aria-hidden="true">
+                <div class="project-detail-inner">
+                  <p class="project-description">Master everyday Japanese in three-beat conversational chunks with dual native audio, politeness register badges, cultural notes, and interactive kana drills.</p>
+                  <div class="project-links-row">
+                    <a href="japanese-in-3-words/" target="_blank" rel="noopener noreferrer" class="project-launch-link">Launch App &#8599;</a>
+                    <a href="https://apps.apple.com/app/id6838622226" target="_blank" rel="noopener noreferrer" class="project-launch-link is-secondary" title="Download Japanese in 3 Words on the Apple App Store">App Store &#8599;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-item" id="item-matte">
+              <button
+                type="button"
+                class="project-item-title"
+                onclick="toggleProjectDetail('matte')"
+                aria-expanded="false"
+                aria-controls="desc-matte"
+              >
+                VELUME MATTE
+              </button>
+              <div class="project-detail" id="desc-matte" aria-hidden="true">
+                <div class="project-detail-inner">
+                  <p class="project-description">Frame your photos with clean white borders and gallery mats without cropping away your composition. Choose classic ratios, paper tones, and vintage label tape while listening to built-in lo-fi tracks.</p>
+                  <div class="project-links-row">
+                    <a href="velume-matte/" target="_blank" rel="noopener noreferrer" class="project-launch-link">Launch App &#8599;</a>
+                    <a href="https://apps.apple.com/app/id6808384129" target="_blank" rel="noopener noreferrer" class="project-launch-link is-secondary" title="Download Velume Matte on the Apple App Store">App Store &#8599;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-item" id="item-love-let-go">
+              <button
+                type="button"
+                class="project-item-title"
+                onclick="toggleProjectDetail('love-let-go')"
+                aria-expanded="false"
+                aria-controls="desc-love-let-go"
+              >
+                LOVE &amp; LET GO
+              </button>
+              <div class="project-detail" id="desc-love-let-go" aria-hidden="true">
+                <div class="project-detail-inner">
+                  <p class="project-description">Keep the memory, release the clutter. A compassionate, tactile ritual to honor sentimental items and let go of physical clutter guilt-free through archival keepsakes.</p>
+                  <div class="project-links-row">
+                    <a href="love-and-let-go/" target="_blank" rel="noopener noreferrer" class="project-launch-link">Launch App &#8599;</a>
+                    <a href="https://apps.apple.com/app/id6812902136" target="_blank" rel="noopener noreferrer" class="project-launch-link is-secondary" title="Download Love &amp; Let Go on the Apple App Store">App Store &#8599;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </header>
+
+      <!-- Subtle Floor Shadow at the base of the speaker (reddish idle -> bluish playing) -->
+      <div class="audio-glow" id="audioGlow" aria-hidden="true"></div>
+
+      <!-- Physical Room Hotspots -->
+      <button
+        type="button"
+        class="hotspot skylight-hotspot"
+        id="skylightBtn"
+        onclick="cycleRoomMood()"
+        aria-label="Shift studio daylight"
+        title="Shift studio lighting"
+      ></button>
+
+      <button
+        type="button"
+        class="hotspot book-hotspot"
+        id="benchBookBtn"
+        onclick="toggleProjectsMenu()"
+        aria-label="Open sample projects"
+        title="Projects"
+      ></button>
+
+      <button
+        type="button"
+        class="hotspot speaker-hotspot"
+        id="speakerBtn"
+        onclick="handleQuickPlay()"
+        aria-label="Play or pause music"
+      ></button>
     </div>
-  </header>
+  </main>
 
-  <!-- Soundscape Widget (Bottom Left) -->
-  <div class="soundscape-widget-wrapper" id="soundscape-widget-wrapper">
-    <!-- Expanded Tracks List (Vertical stacking, flows upward) -->
-    <div class="soundscape-menu" id="soundscape-menu" aria-hidden="true">
-      <!-- Marigold Lofi -->
-      <button class="soundscape-btn" id="sbtn-marigold" onclick="selectTrack('marigold')" aria-label="Play Marigold Lofi">
-        <span class="track-abbr">mgd</span>
-        <span class="tooltip">Marigold Lofi</span>
-        <span class="soundscape-btn-dot" id="dot-marigold" style="display:none;">
-          <span class="ping-wave"></span>
-          <span class="core-dot"></span>
-        </span>
-      </button>
+  <audio id="audioPlayer" preload="metadata"></audio>
 
-      <!-- Not My Sun (Smokey Jazz) -->
-      <button class="soundscape-btn" id="sbtn-notmysun" onclick="selectTrack('notmysun')" aria-label="Play Not My Sun (Smokey Jazz)">
-        <span class="track-abbr">nms</span>
-        <span class="tooltip">Not My Sun (Smokey Jazz)</span>
-        <span class="soundscape-btn-dot" id="dot-notmysun" style="display:none;">
-          <span class="ping-wave"></span>
-          <span class="core-dot"></span>
-        </span>
-      </button>
-
-      <!-- Wet Pavement Zen -->
-      <button class="soundscape-btn" id="sbtn-wetpavement" onclick="selectTrack('wetpavement')" aria-label="Play Wet Pavement Zen">
-        <span class="track-abbr">wp</span>
-        <span class="tooltip">Wet Pavement Zen</span>
-        <span class="soundscape-btn-dot" id="dot-wetpavement" style="display:none;">
-          <span class="ping-wave"></span>
-          <span class="core-dot"></span>
-        </span>
-      </button>
-
-      <!-- Stonewater Hymn -->
-      <button class="soundscape-btn" id="sbtn-stonewater" onclick="selectTrack('stonewater')" aria-label="Play Stonewater Hymn">
-        <span class="track-abbr">sh</span>
-        <span class="tooltip">Stonewater Hymn</span>
-        <span class="soundscape-btn-dot" id="dot-stonewater" style="display:none;">
-          <span class="ping-wave"></span>
-          <span class="core-dot"></span>
-        </span>
-      </button>
-      
-      <!-- Velvet Pressure -->
-      <button class="soundscape-btn" id="sbtn-velvet" onclick="selectTrack('velvet')" aria-label="Play Velvet Pressure">
-        <span class="track-abbr">vp</span>
-        <span class="tooltip">Velvet Pressure</span>
-        <span class="soundscape-btn-dot" id="dot-velvet" style="display:none;">
-          <span class="ping-wave"></span>
-          <span class="core-dot"></span>
-        </span>
-      </button>
-      
-      <!-- Harmonic Safety -->
-      <button class="soundscape-btn" id="sbtn-harmonic" onclick="selectTrack('harmonic')" aria-label="Play Harmonic Safety">
-        <span class="track-abbr">hs</span>
-        <span class="tooltip">Harmonic Safety</span>
-        <span class="soundscape-btn-dot" id="dot-harmonic" style="display:none;">
-          <span class="ping-wave"></span>
-          <span class="core-dot"></span>
-        </span>
-      </button>
+  <!-- Exact davidgoeb.com Sleek Translucent Mini-CD Listening Sleeve -->
+  <aside class="cd-sleeve" id="cdSleeve" aria-hidden="true" inert>
+    <div class="cd-sleeve-top">
+      <div class="mini-disc" id="miniDisc" aria-hidden="true"></div>
+      <div class="cd-now">
+        <span class="cd-now-title" id="cdNowTitle">Marigold — Lowfi Remix</span>
+        <span class="cd-now-time" id="cdNowTime">0:00 / 0:00</span>
+      </div>
+      <button class="cd-sleeve-close" id="cdSleeveClose" type="button" onclick="closeCdSleeve()" aria-label="Close player">&times;</button>
     </div>
 
-    <!-- Toggle Button -->
-    <button class="soundscape-toggle-btn" id="soundscape-toggle" onclick="toggleWidgetMenu()" aria-label="Background Music Menu" title="Choose Background Music">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="toggle-icon">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-      <span class="tooltip">Soundscapes</span>
+    <button class="cd-progress" id="cdProgress" type="button" aria-label="Seek track">
+      <span class="cd-progress-fill" id="cdProgressFill"></span>
     </button>
-  </div>
 
-  <!-- Projects Widget (Bottom Right) -->
-  <div class="project-widget-wrapper" id="project-widget-wrapper">
-    <div class="project-menu" id="project-menu" aria-hidden="true">
-      
-      <!-- Project Item: Lumora Suite -->
-      <div class="project-item" id="item-lumora">
-        <button class="project-item-title" onclick="toggleProjectDetail('lumora')" aria-expanded="false" aria-controls="desc-lumora">
-          LUMORA
-        </button>
-        <div class="project-detail" id="desc-lumora" aria-hidden="true">
-          <div class="project-detail-inner">
-            <p class="project-description">A groundbreaking suite of three apps that unlocks the real nuance, humor, and culture behind American English—crafted with authentic native audio and chill lo-fi tracks.</p>
-            <div style="display: flex; gap: 14px; align-items: center; margin-top: 6px;">
-              <a href="lumora/" target="_blank" class="project-launch-link">Enter Suite ↗</a>
-              <a href="https://apps.apple.com/app/lumora-american-english/id6791710672" target="_blank" rel="noopener noreferrer" class="project-launch-link" style="opacity: 0.85;" title="Download Lumora on the Apple App Store">App Store ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project Item: Velume Matte -->
-      <div class="project-item" id="item-matte">
-        <button class="project-item-title" onclick="toggleProjectDetail('matte')" aria-expanded="false" aria-controls="desc-matte">
-          VELUME MATTE
-        </button>
-        <div class="project-detail" id="desc-matte" aria-hidden="true">
-          <div class="project-detail-inner">
-            <p class="project-description">Frame your photos with clean white borders and gallery mats without cropping away your composition. Choose classic ratios, paper tones, and vintage label tape while listening to built-in lo-fi tracks.</p>
-            <div style="display: flex; gap: 14px; align-items: center; margin-top: 6px;">
-              <a href="velume-matte/" target="_blank" class="project-launch-link">Launch App ↗</a>
-              <a href="https://apps.apple.com/app/id6808384129" target="_blank" rel="noopener noreferrer" class="project-launch-link" style="opacity: 0.85;" title="Download Velume Matte on the Apple App Store">App Store ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project Item: Love & Let Go -->
-      <div class="project-item" id="item-love-let-go">
-        <button class="project-item-title" onclick="toggleProjectDetail('love-let-go')" aria-expanded="false" aria-controls="desc-love-let-go">
-          LOVE &amp; LET GO
-        </button>
-        <div class="project-detail" id="desc-love-let-go" aria-hidden="true">
-          <div class="project-detail-inner">
-            <p class="project-description">Keep the memory, release the clutter. A compassionate, tactile ritual to honor sentimental items and let go of physical clutter guilt-free through archival keepsakes.</p>
-            <div style="display: flex; gap: 14px; align-items: center; margin-top: 6px;">
-              <a href="love-and-let-go/" target="_blank" class="project-launch-link">Launch App ↗</a>
-              <a href="https://apps.apple.com/app/id6812902136" target="_blank" rel="noopener noreferrer" class="project-launch-link" style="opacity: 0.85;" title="Download Love &amp; Let Go on the Apple App Store">App Store ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project Item: Japanese in 3 Words -->
-      <div class="project-item" id="item-japanese-in-3-words">
-        <button class="project-item-title" onclick="toggleProjectDetail('japanese-in-3-words')" aria-expanded="false" aria-controls="desc-japanese-in-3-words">
-          JAPANESE IN 3 WORDS
-        </button>
-        <div class="project-detail" id="desc-japanese-in-3-words" aria-hidden="true">
-          <div class="project-detail-inner">
-            <p class="project-description">Master everyday Japanese in three-beat conversational chunks with dual native audio, politeness register badges, cultural notes, and interactive kana drills.</p>
-            <div style="display: flex; gap: 14px; align-items: center; margin-top: 6px;">
-              <a href="japanese-in-3-words/" target="_blank" class="project-launch-link">Launch App ↗</a>
-              <a href="https://apps.apple.com/app/id6838622226" target="_blank" rel="noopener noreferrer" class="project-launch-link" style="opacity: 0.85;" title="Download Japanese in 3 Words on the Apple App Store">App Store ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div class="cd-controls">
+      <button class="cd-ctrl-btn" id="cdPrevBtn" type="button" onclick="prevTrack()" aria-label="Previous track">&#9664;&#9664;</button>
+      <button class="cd-ctrl-btn cd-play-btn" id="cdPlayBtn" type="button" onclick="togglePlayPause()" aria-label="Play or pause">&#9654;</button>
+      <button class="cd-ctrl-btn" id="cdNextBtn" type="button" onclick="nextTrack()" aria-label="Next track">&#9654;&#9654;</button>
     </div>
 
-    <!-- Toggle Button -->
-    <button class="project-toggle-btn" id="project-toggle" onclick="toggleProjectMenu()" aria-label="Projects Menu" title="Browse Projects">
-      FROM THE STUDIO
-    </button>
-  </div>
+    <ul class="track-list" id="trackList"></ul>
+  </aside>
 
-  <!-- JavaScript -->
-  <script src="script.js"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

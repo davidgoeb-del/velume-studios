@@ -1,446 +1,640 @@
-/* ==========================================================================
-   VELUME STUDIOS - CORE ATMOSPHERIC SYSTEM
-   ========================================================================== */
-
-:root {
-  --bg-color: #030008;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --primary-accent: #a78bfa;
-  --active-accent: #10b981;
-  --glass-blur: blur(20px);
-  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ==========================================================================
-   CINEMATIC VIEWPORT RESET
-   ========================================================================== */
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+:root {
+  --bg: #0f0f0e;
+  --ink: #f4f1ea;
+  --ink-muted: rgba(244, 241, 234, 0.62);
+  --surface: rgba(18, 18, 16, 0.84);
+  --border: rgba(244, 241, 234, 0.16);
+}
+
+html,
+body {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  overscroll-behavior: none;
-  touch-action: none;
-  background-color: var(--bg-color);
-  color: var(--color-text-primary);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  user-select: none;
-  -webkit-user-select: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  position: relative;
+:where(a, button):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
-/* Fullscreen Background Canvas */
-#aurora-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
+/* ==========================================================================
+   16:9 LOCKED STUDIO STAGE
+   ========================================================================== */
+
+.viewport {
+  width: 100%;
   height: 100dvh;
-  z-index: 0;
-  touch-action: none;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #1a1917 0%, #0b0b0a 100%);
+}
+
+.room-stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+  user-select: none;
+}
+
+.room-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   pointer-events: none;
+  -webkit-user-drag: none;
+  transition: filter 1.2s ease;
+}
+
+body[data-mood="amber"] .room-plate {
+  filter: sepia(0.16) brightness(0.95) saturate(1.06);
+}
+
+body[data-mood="night"] .room-plate {
+  filter: brightness(0.72) contrast(1.04) saturate(0.9);
+}
+
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.room-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(10, 9, 8, 0.22) 100%);
+  transition: background 1.2s ease;
+}
+
+body[data-mood="night"] .room-vignette {
+  background: radial-gradient(circle at 50% 38%, rgba(255, 214, 158, 0.05) 0%, rgba(10, 9, 8, 0.44) 100%);
 }
 
 /* ==========================================================================
-   PINNED TOP BRAND CONTAINER
+   BARE WALL TYPOGRAPHY
    ========================================================================== */
 
-.brand-container {
+.wall-brand {
   position: absolute;
-  top: 5.5rem;
   left: 50%;
+  top: 21.5%;
   transform: translateX(-50%);
-  z-index: 10;
-  text-align: center;
-  pointer-events: auto;
-}
-
-/* Magical Shimmer Text Effect (Matches other apps in ecosystem) */
-.shimmer-text {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(1.8rem, 5vw, 3.4rem);
-  font-weight: 300;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  background: linear-gradient(
-    95deg,
-    #f8fafc 0%,
-    #f8fafc 30%,
-    #ab6bff 48%,
-    #c38cff 52%,
-    #ab6bff 56%,
-    #f8fafc 70%,
-    #f8fafc 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: textShimmer 4.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-  display: inline-block;
-  transition: var(--transition);
-}
-
-.shimmer-text:hover {
-  filter: drop-shadow(0 0 12px rgba(171, 107, 255, 0.4));
-  transform: scale(1.01);
-}
-
-/* ==========================================================================
-   ANIMATIONS & MOTION
-   ========================================================================== */
-
-@keyframes textShimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
-}
-
-/* Reduced Motion Override */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-  .shimmer-text {
-    background: none;
-    -webkit-text-fill-color: #f8fafc;
-    text-fill-color: #f8fafc;
-  }
-}
-
-/* ==========================================================================
-   ISOLATED FLOATING CORNER WIDGETS
-   ========================================================================== */
-
-/* --- Soundscape Widget (Bottom Left) --- */
-.soundscape-widget-wrapper {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 999;
+  z-index: 7;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  pointer-events: none; /* Let canvas ripples pass through empty areas */
-}
-
-.soundscape-toggle-btn {
-  position: relative;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(10, 5, 20, 0.45);
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto; /* Enable clicks */
-  touch-action: manipulation;
-}
-
-.soundscape-toggle-btn:hover {
-  color: #fff;
-  background: rgba(12, 6, 24, 0.6);
-  border-color: rgba(255, 255, 255, 0.15);
-  transform: scale(1.08);
-}
-
-.soundscape-toggle-btn:active {
-  transform: scale(0.96);
-}
-
-/* Music active closed state */
-.soundscape-toggle-btn.playing {
-  background: rgba(16, 185, 129, 0.08);
-  border-color: rgba(16, 185, 129, 0.2);
-  color: var(--active-accent);
-}
-
-.soundscape-toggle-btn.playing svg {
-  animation: pulse-slow 2s infinite ease-in-out;
-}
-
-/* Expanded state for wrapper */
-.soundscape-widget-wrapper.expanded .soundscape-toggle-btn {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #fff;
-}
-
-.soundscape-menu {
-  display: flex;
-  flex-direction: column;
+  text-align: center;
   gap: 6px;
-  background: rgba(10, 5, 20, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 25px;
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  padding: 6px;
-  opacity: 0;
-  transform: translateY(10px) scale(0.95);
-  pointer-events: none;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  width: min(380px, 88vw);
 }
 
-.soundscape-widget-wrapper.expanded .soundscape-menu {
+.wall-title {
+  font-size: clamp(14px, 1.55vw, 21px);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  text-transform: uppercase;
+  color: rgba(34, 30, 26, 0.74);
+  white-space: nowrap;
+  transition: color 0.8s ease;
+}
+
+body[data-mood="night"] .wall-title {
+  color: rgba(244, 241, 234, 0.84);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.contact-widget-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wall-contact-btn,
+.wall-meta-btn {
+  background: none;
+  border: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: clamp(10px, 0.82vw, 11.5px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  text-transform: lowercase;
+  color: rgba(34, 30, 26, 0.62);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.wall-meta-btn {
+  margin-top: 2px;
+  color: rgba(34, 30, 26, 0.78);
+}
+
+.wall-contact-btn:hover,
+.wall-meta-btn:hover,
+.wall-meta-btn[aria-expanded="true"] {
+  color: rgba(20, 17, 14, 0.96);
+}
+
+body[data-mood="night"] .wall-contact-btn {
+  color: rgba(244, 241, 234, 0.66);
+}
+
+body[data-mood="night"] .wall-meta-btn {
+  color: rgba(244, 241, 234, 0.82);
+}
+
+body[data-mood="night"] .wall-contact-btn:hover,
+body[data-mood="night"] .wall-meta-btn:hover,
+body[data-mood="night"] .wall-meta-btn[aria-expanded="true"] {
+  color: #ffffff;
+}
+
+.contact-toast {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 15, 13, 0.82);
+  color: var(--ink);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.contact-toast.show {
   opacity: 1;
-  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   PHYSICAL ROOM HOTSPOTS & SHELF LISTEN CONTROL
+   ========================================================================== */
+
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 6;
+}
+
+.hotspot:focus-visible {
+  outline: 2px solid rgba(34, 30, 26, 0.7);
+  outline-offset: 2px;
+}
+
+body[data-mood="night"] .hotspot:focus-visible {
+  outline-color: rgba(244, 241, 234, 0.8);
+}
+
+.skylight-hotspot {
+  left: 31%;
+  top: 0%;
+  width: 38%;
+  height: 11%;
+}
+
+.book-hotspot {
+  left: 33.5%;
+  top: 70.5%;
+  width: 7.5%;
+  height: 6%;
+}
+
+/* Wooden speaker next to the guitar case */
+.speaker-hotspot {
+  left: 80.5%;
+  top: 71%;
+  width: 6%;
+  height: 13%;
+}
+
+/* Floor shadow at the base of the speaker (reddish idle -> bluish playing) */
+.audio-glow {
+  position: absolute;
+  left: 83.5%;
+  top: 84.5%;
+  width: 11%;
+  height: 8%;
+  transform: translate(-50%, -50%) scaleY(0.4);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(215, 58, 48, 0.36) 0%,
+    rgba(215, 58, 48, 0.14) 50%,
+    transparent 76%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.6s ease, background 0.6s ease;
+  z-index: 2;
+}
+
+.audio-glow.is-playing {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(96, 165, 250, 0.42) 0%,
+    rgba(59, 130, 246, 0.16) 50%,
+    transparent 76%
+  );
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .audio-glow.is-playing {
+    animation: warmBreathe 4.2s ease-in-out infinite;
+  }
+}
+
+@keyframes warmBreathe {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Quiet bottom-right privacy link (opens in new tab) */
+.room-privacy-link {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  z-index: 6;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: rgba(34, 30, 26, 0.42);
+  text-decoration: none;
+  padding: 4px 6px;
+  transition: color 0.2s ease;
+}
+
+.room-privacy-link:hover {
+  color: rgba(20, 17, 14, 0.85);
+}
+
+body[data-mood="night"] .room-privacy-link {
+  color: rgba(244, 241, 234, 0.45);
+}
+
+body[data-mood="night"] .room-privacy-link:hover {
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.hud-play-icon {
+  font-size: 9px;
+  line-height: 1;
+}
+
+.eq-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.wall-listen-btn.is-playing .hud-play-icon {
+  display: none;
+}
+
+.wall-listen-btn.is-playing .eq-bars {
+  display: inline-flex;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2px;
+  height: 10px;
+  background: currentColor;
+  border-radius: 1px;
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wall-listen-btn.is-playing .eq-bars i:nth-child(1) {
+    animation: eqPulse 0.8s ease-in-out infinite alternate;
+  }
+  .wall-listen-btn.is-playing .eq-bars i:nth-child(2) {
+    animation: eqPulse 0.6s ease-in-out 0.2s infinite alternate;
+  }
+  .wall-listen-btn.is-playing .eq-bars i:nth-child(3) {
+    animation: eqPulse 0.9s ease-in-out 0.1s infinite alternate;
+  }
+}
+
+@keyframes eqPulse {
+  from {
+    transform: scaleY(0.28);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   EXACT DAVIDGOEB.COM SLEEK TRANSLUCENT MINI-CD LISTENING SLEEVE
+   ========================================================================== */
+
+.cd-sleeve {
+  position: fixed;
+  left: 50%;
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  width: min(320px, 88vw);
+  background: rgba(16, 15, 13, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  z-index: 50;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+.cd-sleeve.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
   pointer-events: auto;
 }
 
-.soundscape-btn {
-  position: relative;
+.cd-sleeve-top {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mini-disc {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
   border-radius: 50%;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto; /* Enable clicks */
-  touch-action: manipulation;
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  background:
+    radial-gradient(circle, rgba(16, 15, 13, 0.95) 0 19%, rgba(244, 241, 234, 0.35) 20% 24%, transparent 25%),
+    conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(170, 210, 255, 0.12),
+      rgba(255, 255, 255, 0.34),
+      rgba(255, 215, 175, 0.16),
+      rgba(255, 255, 255, 0.22)
+    );
 }
 
-.soundscape-btn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
+@media (prefers-reduced-motion: no-preference) {
+  .mini-disc.is-spinning {
+    animation: spin 3.2s linear infinite;
+  }
 }
 
-.soundscape-btn.active {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
-  color: #fff;
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.soundscape-btn.active.playing {
-  background: rgba(16, 185, 129, 0.08);
-  border-color: rgba(16, 185, 129, 0.2);
-  color: var(--active-accent);
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
-}
-
-.track-abbr {
-  font-family: inherit;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.soundscape-btn:hover .track-abbr {
-  transform: scale(1.08);
-}
-
-.soundscape-btn.active.playing .track-abbr {
-  animation: spin-slow 6s linear infinite;
-  color: var(--active-accent);
-  display: inline-block;
-}
-
-.soundscape-btn.error {
-  background: rgba(245, 158, 11, 0.08);
-  border-color: rgba(245, 158, 11, 0.2);
-  color: #f59e0b;
-}
-
-/* Radar ping active dot styling */
-.soundscape-btn-dot {
-  position: absolute;
-  bottom: 0px;
-  right: 0px;
-  width: 6px;
-  height: 6px;
+.cd-now {
+  flex: 1;
+  min-width: 0;
   display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.soundscape-btn-dot .ping-wave {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background-color: #34d399;
-  opacity: 0.75;
-  animation: dot-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-.soundscape-btn-dot .core-dot {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background-color: #10b981;
-}
-
-/* Tooltip overlay styling */
-.soundscape-btn .tooltip,
-.soundscape-toggle-btn .tooltip {
-  visibility: hidden;
-  background-color: rgba(10, 5, 20, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-text-primary);
-  text-align: center;
-  padding: 4px 8px;
-  border-radius: 6px;
-  position: absolute;
-  z-index: 1000;
-  left: 48px;
-  top: 50%;
-  transform: translateY(-50%) scale(0.9);
-  opacity: 0;
-  font-family: inherit;
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
+.cd-now-title {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.soundscape-btn:hover .tooltip,
-.soundscape-toggle-btn:hover .tooltip {
-  visibility: visible;
-  opacity: 1;
-  transform: translateY(-50%) scale(1);
+.cd-now-time {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-
-/* --- Projects Widget (Bottom Right) --- */
-.project-widget-wrapper {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  width: 280px;
-  pointer-events: none; /* Let canvas ripples pass through empty areas */
+.cd-sleeve-close {
+  background: none;
+  border: 0;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
 }
 
-.project-toggle-btn {
-  position: relative;
+.cd-sleeve-close:hover {
+  color: var(--ink);
+}
+
+.cd-progress {
+  width: 100%;
+  height: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(244, 241, 234, 0.16);
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.cd-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--ink);
+}
+
+.cd-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.cd-ctrl-btn {
+  background: none;
+  border: 0;
+  color: rgba(244, 241, 234, 0.65);
+  font-size: 11px;
+  letter-spacing: -1px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto; /* Enable clicks */
-  touch-action: manipulation;
+  padding: 4px 6px;
+  transition: color 0.2s ease, transform 0.15s ease;
 }
 
-.project-toggle-btn:hover {
-  color: #fff;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+.cd-ctrl-btn:hover {
+  color: var(--ink);
 }
 
-.project-toggle-btn:active {
-  transform: scale(0.98);
+.cd-play-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 234, 0.28);
+  color: var(--ink);
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0;
 }
 
-.project-widget-wrapper.expanded .project-toggle-btn {
-  color: #fff;
-  text-shadow: 0 0 12px rgba(167, 139, 250, 0.45);
+.cd-play-btn:hover {
+  border-color: rgba(244, 241, 234, 0.65);
 }
 
-.project-menu {
+.track-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 8px 12px;
-  width: 100%;
-  opacity: 0;
-  transform: translateY(15px);
-  pointer-events: none;
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 2px;
+  border-top: 1px solid rgba(244, 241, 234, 0.1);
+  padding-top: 8px;
 }
 
-.project-widget-wrapper.expanded .project-menu {
+.track-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: rgba(244, 241, 234, 0.72);
+  font-size: 12px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.track-btn:hover {
+  background: rgba(244, 241, 234, 0.07);
+  color: var(--ink);
+}
+
+.track-btn.is-active {
+  background: rgba(244, 241, 234, 0.12);
+  color: var(--ink);
+}
+
+.track-num {
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   TRANSPARENT BARE-WALL DROP-DOWN PROJECTS ACCORDION
+   ========================================================================== */
+
+.wall-projects {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.35s;
+}
+
+.wall-projects.is-open {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+  visibility: visible;
 }
 
 .project-item {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  width: 100%;
+  align-items: center;
 }
 
 .project-item-title {
   background: transparent;
-  border: none;
-  outline: none;
-  color: var(--color-text-secondary);
+  border: 0;
+  padding: 4px 10px;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: clamp(11px, 0.92vw, 12.5px);
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
   text-transform: uppercase;
+  color: rgba(34, 30, 26, 0.66);
+  text-align: center;
   cursor: pointer;
-  padding: 6px 0;
-  width: 100%;
-  text-align: right;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-  pointer-events: auto;
-  touch-action: manipulation;
+  transition: color 0.25s ease;
 }
 
-.project-item-title:hover {
-  color: #fff;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
-}
-
+.project-item-title:hover,
 .project-item.expanded .project-item-title {
-  color: #fff;
-  text-shadow: 0 0 12px rgba(167, 139, 250, 0.45);
+  color: rgba(18, 15, 12, 0.98);
 }
 
-/* Accordion Drawer CSS Grid transition */
+body[data-mood="night"] .project-item-title {
+  color: rgba(244, 241, 234, 0.72);
+}
+
+body[data-mood="night"] .project-item-title:hover,
+body[data-mood="night"] .project-item.expanded .project-item-title {
+  color: #ffffff;
+}
+
 .project-detail {
   display: grid;
   grid-template-rows: 0fr;
@@ -448,7 +642,7 @@ body {
   overflow: hidden;
   width: 100%;
   transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.35s ease;
+              opacity 0.3s ease;
 }
 
 .project-item.expanded .project-detail {
@@ -460,194 +654,102 @@ body {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  padding-top: 8px;
-  padding-bottom: 2px;
+  align-items: center;
+  padding: 4px 0 8px;
 }
 
 .project-description {
-  font-size: 0.72rem;
-  line-height: 1.45;
-  color: var(--color-text-secondary);
-  text-align: right;
-  margin-bottom: 10px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  font-size: clamp(11px, 0.84vw, 12px);
+  line-height: 1.5;
+  color: rgba(34, 30, 26, 0.78);
+  text-align: center;
+  max-width: 340px;
+  margin-bottom: 8px;
+}
+
+body[data-mood="night"] .project-description {
+  color: rgba(244, 241, 234, 0.84);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.project-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
 .project-launch-link {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.72rem;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  color: var(--primary-accent);
+  letter-spacing: 0.08em;
+  color: rgba(24, 20, 17, 0.92);
   text-decoration: none;
-  padding: 4px 0;
-  transition: all 0.2s ease;
-  pointer-events: auto;
-  touch-action: manipulation;
+  border-bottom: 1px solid rgba(24, 20, 17, 0.32);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-launch-link.is-secondary {
+  color: rgba(34, 30, 26, 0.68);
+  border-bottom-color: rgba(34, 30, 26, 0.2);
 }
 
 .project-launch-link:hover {
-  color: #fff;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  color: #000000;
+  border-bottom-color: #000000;
 }
 
-.project-launch-link:active {
-  transform: scale(0.97);
+body[data-mood="night"] .project-launch-link {
+  color: #f4f1ea;
+  border-bottom-color: rgba(244, 241, 234, 0.38);
 }
 
-
-/* --- Shared Animations --- */
-@keyframes spin-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+body[data-mood="night"] .project-launch-link.is-secondary {
+  color: rgba(244, 241, 234, 0.72);
 }
 
-@keyframes pulse-slow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 0.75;
-  }
+body[data-mood="night"] .project-launch-link:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
 }
 
-@keyframes dot-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  100% {
-    transform: scale(2.5);
-    opacity: 0;
-  }
-}
+/* ==========================================================================
+   PORTRAIT MOBILE CROP
+   ========================================================================== */
 
-
-/* --- Contact Widget (Under Pinned Title) --- */
-.contact-widget-wrapper {
-  margin-top: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  pointer-events: none;
-}
-
-.contact-link-btn {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 6px 12px;
-  opacity: 0.55;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              text-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto;
-  touch-action: manipulation;
-}
-
-.contact-link-btn:hover {
-  color: #fff;
-  opacity: 0.9;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
-}
-
-.contact-toast {
-  position: absolute;
-  bottom: 28px; /* Appears directly above the button text inside brand-container */
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--active-accent); /* emerald green */
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-  white-space: nowrap;
-}
-
-.contact-toast.show {
-  opacity: 0.95;
-  transform: translateY(0);
-}
-
-
-/* --- Responsive Layout (Mobile overrides) --- */
-@media (max-width: 600px) {
-  .soundscape-widget-wrapper {
-    bottom: 28px;
-    left: 20px;
-    gap: 12px;
+@media (max-width: 720px) and (orientation: portrait) {
+  .room-stage {
+    width: 100vw;
+    height: 100dvh;
+    box-shadow: none;
   }
 
-  .soundscape-toggle-btn {
-    width: 46px;
-    height: 46px;
+  .room-plate {
+    object-fit: cover;
+    object-position: 84% center;
   }
 
-  .soundscape-btn {
-    width: 42px;
-    height: 42px;
-  }
-  
-  .project-widget-wrapper {
-    bottom: 28px;
-    right: 20px;
-    width: 240px;
-    gap: 12px;
+  .audio-glow {
+    display: none;
   }
 
-  .project-toggle-btn {
-    height: 46px;
-    font-size: 0.78rem;
+  .wall-brand {
+    top: 19%;
+    width: 90%;
   }
 
-  .project-menu {
-    padding: 12px;
-    gap: 12px;
+  .wall-title {
+    font-size: 16px;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
   }
 
-  .project-item-title {
-    font-size: 0.82rem;
-    padding: 8px 0;
+  .wall-projects {
+    width: min(300px, 86vw);
   }
 
-  .project-description {
-    font-size: 0.72rem;
-    line-height: 1.5;
-  }
-
-  .project-launch-link {
-    font-size: 0.72rem;
-    padding: 6px 0;
-  }
-
-  .contact-widget-wrapper {
-    margin-top: 0.8rem;
-  }
-
-  .contact-link-btn {
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    padding: 6px 0;
-  }
-
-  .contact-toast {
-    bottom: 24px;
-    font-size: 0.58rem;
+  .hotspot {
+    display: none;
   }
 }
-
