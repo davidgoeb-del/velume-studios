@@ -87,6 +87,14 @@ function toggleProjectDetail(projectId) {
   }
 }
 
+function openCdSleeve() {
+  if (!cdSleeve) return;
+  closeProjectsMenu();
+  cdSleeve.classList.add('is-open');
+  cdSleeve.setAttribute('aria-hidden', 'false');
+  cdSleeve.inert = false;
+}
+
 function closeCdSleeve() {
   if (!cdSleeve) return;
   cdSleeve.classList.remove('is-open');
@@ -145,6 +153,11 @@ function playTrack(idx) {
 function handleQuickPlay() {
   if (activeTrackIndex === -1) {
     playTrack(0);
+    openCdSleeve();
+    return;
+  }
+  if (cdSleeve && !cdSleeve.classList.contains('is-open')) {
+    openCdSleeve();
   } else {
     togglePlayPause();
   }

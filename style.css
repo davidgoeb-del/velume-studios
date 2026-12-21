@@ -112,18 +112,18 @@ body[data-mood="night"] .room-vignette {
 }
 
 .wall-title {
-  font-size: clamp(14px, 1.55vw, 21px);
+  font-size: clamp(15px, 1.65vw, 22px);
   font-weight: 500;
   letter-spacing: 0.36em;
   text-indent: 0.36em;
   text-transform: uppercase;
-  color: rgba(34, 30, 26, 0.74);
+  color: rgba(18, 15, 12, 0.90);
   white-space: nowrap;
   transition: color 0.8s ease;
 }
 
 body[data-mood="night"] .wall-title {
-  color: rgba(244, 241, 234, 0.84);
+  color: rgba(244, 241, 234, 0.92);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
@@ -138,22 +138,22 @@ body[data-mood="night"] .wall-title {
 .wall-meta-btn {
   background: none;
   border: 0;
-  padding: 2px 8px;
+  padding: 3px 8px;
   border-radius: 4px;
   font-family: inherit;
-  font-size: clamp(10px, 0.82vw, 11.5px);
+  font-size: clamp(10.5px, 0.88vw, 12px);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-indent: 0.18em;
   text-transform: lowercase;
-  color: rgba(34, 30, 26, 0.62);
+  color: rgba(18, 15, 12, 0.78);
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .wall-meta-btn {
   margin-top: 2px;
-  color: rgba(34, 30, 26, 0.78);
+  color: rgba(18, 15, 12, 0.88);
 }
 
 .wall-contact-btn:hover,
@@ -610,12 +610,12 @@ body[data-mood="night"] .room-privacy-link:hover {
   border: 0;
   padding: 4px 10px;
   font-family: inherit;
-  font-size: clamp(11px, 0.92vw, 12.5px);
+  font-size: clamp(11.5px, 0.95vw, 13px);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-indent: 0.18em;
   text-transform: uppercase;
-  color: rgba(34, 30, 26, 0.66);
+  color: rgba(18, 15, 12, 0.84);
   text-align: center;
   cursor: pointer;
   transition: color 0.25s ease;
@@ -659,9 +659,9 @@ body[data-mood="night"] .project-item.expanded .project-item-title {
 }
 
 .project-description {
-  font-size: clamp(11px, 0.84vw, 12px);
+  font-size: clamp(11.5px, 0.88vw, 12.5px);
   line-height: 1.5;
-  color: rgba(34, 30, 26, 0.78);
+  color: rgba(18, 15, 12, 0.88);
   text-align: center;
   max-width: 340px;
   margin-bottom: 8px;
@@ -731,25 +731,49 @@ body[data-mood="night"] .project-launch-link:hover {
   }
 
   .audio-glow {
-    display: none;
+    left: 81%;
+    top: 83.2%;
+    width: 24%;
+    height: 6%;
   }
 
   .wall-brand {
-    top: 19%;
+    top: 17%;
     width: 90%;
   }
 
   .wall-title {
-    font-size: 16px;
+    font-size: 18px;
     letter-spacing: 0.28em;
     text-indent: 0.28em;
   }
 
+  .wall-contact-btn,
+  .wall-meta-btn {
+    font-size: 12px;
+  }
+
   .wall-projects {
-    width: min(300px, 86vw);
+    width: min(310px, 88vw);
+  }
+
+  .project-item-title {
+    font-size: 12.5px;
+  }
+
+  .project-description {
+    font-size: 12.5px;
   }
 
   .hotspot {
     display: none;
+  }
+
+  .speaker-hotspot {
+    display: block;
+    left: 72%;
+    top: 71%;
+    width: 18%;
+    height: 14%;
   }
 }
