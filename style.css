@@ -100,7 +100,7 @@ body[data-mood="night"] .room-vignette {
 .wall-brand {
   position: absolute;
   left: 50%;
-  top: 21.5%;
+  top: 23%;
   transform: translateX(-50%);
   z-index: 7;
   display: flex;
@@ -738,7 +738,7 @@ body[data-mood="night"] .project-launch-link:hover {
   }
 
   .wall-brand {
-    top: 17%;
+    top: 24.5%;
     width: 90%;
   }
 

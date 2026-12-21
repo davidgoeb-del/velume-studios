@@ -153,11 +153,6 @@ function playTrack(idx) {
 function handleQuickPlay() {
   if (activeTrackIndex === -1) {
     playTrack(0);
-    openCdSleeve();
-    return;
-  }
-  if (cdSleeve && !cdSleeve.classList.contains('is-open')) {
-    openCdSleeve();
   } else {
     togglePlayPause();
   }
