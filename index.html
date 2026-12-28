@@ -15,14 +15,16 @@
   <main class="viewport">
     <div class="room-stage" id="roomStage">
       <img
-        src="./assets/room/room-white-concrete.jpg"
-        alt="Velume Studios whitewashed concrete loft with olive tree, wooden bench, guitar case, and speaker"
+        src="./assets/room/room-akari-day.jpg"
+        alt="Velume Studios whitewashed concrete loft with olive tree, wooden bench, Akari paper floor lamp, guitar case, and speaker"
         class="room-plate"
         width="1344"
         height="756"
         loading="eager"
       >
 
+      <div class="akari-wash" aria-hidden="true"></div>
+      <div class="akari-glow" aria-hidden="true"></div>
       <div class="film-grain" aria-hidden="true"></div>
       <div class="room-vignette" aria-hidden="true"></div>
 
@@ -164,6 +166,15 @@
         onclick="toggleProjectsMenu()"
         aria-label="Open sample projects"
         title="Projects"
+      ></button>
+
+      <button
+        type="button"
+        class="hotspot lamp-hotspot"
+        id="lampBtn"
+        onclick="cycleRoomMood()"
+        aria-label="Toggle Akari floor lamp and lighting mood"
+        title="Toggle lamp lighting"
       ></button>
 
       <button
