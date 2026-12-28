@@ -32,7 +32,17 @@ const audioGlow = document.getElementById('audioGlow');
 const projectsMenu = document.getElementById('projectsMenu');
 const projectsWallBtn = document.getElementById('projectsWallBtn');
 
+function getNaturalMoodForClock() {
+  const hour = new Date().getHours();
+  if (hour >= 16 && hour < 19) return 'amber';
+  if (hour >= 19 || hour < 6) return 'night';
+  return 'day';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  const naturalMood = getNaturalMoodForClock();
+  moodIdx = Math.max(0, MOODS.indexOf(naturalMood));
+  document.body.dataset.mood = naturalMood;
   renderTrackList();
   bindEvents();
 });
